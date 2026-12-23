@@ -12,8 +12,8 @@
 /* Miorenne — warm dark with dusty rose and cream accents. */
 
 @theme inline {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
-  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-sans: "Raleway", -apple-system, system-ui, sans-serif;
+  --font-display: "Raleway", serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
