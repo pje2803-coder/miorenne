@@ -11,8 +11,8 @@ import siwoo from "@/assets/official-baek-siwoo.jpg";
 import hajin from "@/assets/official-yu-hajin.jpg";
 
 export const ADMIN_PASSWORD = "b_r071023#&z";
-export const ADMIN_STORAGE_KEY = "velvet.admin.v1";
-export const CUSTOM_AVATAR_PRESETS_KEY = "velvet.avatar-presets.v1";
+export const ADMIN_STORAGE_KEY = "miorenne.admin.v1";
+export const CUSTOM_AVATAR_PRESETS_KEY = "miorenne.avatar-presets.v1";
 
 /** Built-in avatars are stored as "preset:<key>" so saved data survives asset hash changes. */
 export const AVATAR_PRESETS = [
@@ -31,18 +31,18 @@ export const DEFAULT_AVATAR = "preset:snow";
 
 export function isAdminModeEnabled() {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem(ADMIN_STORAGE_KEY) === "1" || localStorage.getItem("velvet.admin.mode") === "1";
+  return localStorage.getItem(ADMIN_STORAGE_KEY) === "1" || localStorage.getItem("miorenne.admin.mode") === "1";
 }
 
 export function setAdminModeEnabled(enabled: boolean) {
   if (typeof window === "undefined") return;
   if (enabled) {
     localStorage.setItem(ADMIN_STORAGE_KEY, "1");
-    localStorage.setItem("velvet.admin.mode", "1");
+    localStorage.setItem("miorenne.admin.mode", "1");
     return;
   }
   localStorage.removeItem(ADMIN_STORAGE_KEY);
-  localStorage.removeItem("velvet.admin.mode");
+  localStorage.removeItem("miorenne.admin.mode");
 }
 
 export function getCustomAvatarPresetMap(): Record<string, string> {

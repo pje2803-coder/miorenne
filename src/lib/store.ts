@@ -183,14 +183,14 @@ export type AppState = {
 };
 
 export const STORAGE_KEYS = {
-  works: "velvet.works.v1",
-  chatsV1: "velvet.chats.v1",
-  chats: "velvet.chats.v2",
-  userPersonas: "velvet.user-personas.v1",
-  settings: "velvet.settings.v1",
-  seeded: "velvet.seeded.v1",
-  deletedIds: "velvet.deleted-work-ids.v1",
-  worksOrder: "velvet.works-order.v1",
+  works: "miorenne.works.v1",
+  chatsV1: "miorenne.chats.v1",
+  chats: "miorenne.chats.v2",
+  userPersonas: "miorenne.user-personas.v1",
+  settings: "miorenne.settings.v1",
+  seeded: "miorenne.seeded.v1",
+  deletedIds: "miorenne.deleted-work-ids.v1",
+  worksOrder: "miorenne.works-order.v1",
 } as const;
 
 const DEFAULT_SETTINGS: Settings = { apiKey: "", model: DEFAULT_MODEL, theme: "dark" };
@@ -521,7 +521,7 @@ export function loadState(): AppState {
     }
   }
   // 비공개 작품: 관리자일 때 Supabase에서 fetch (비동기, 로드 후 state 갱신)
-  const isAdminNow = localStorage.getItem("velvet.admin.v1") === "1";
+  const isAdminNow = localStorage.getItem("miorenne.admin.v1") === "1";
   if (isAdminNow) {
     fetchDraftWorksFromSupabase();
   }

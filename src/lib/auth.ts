@@ -47,10 +47,10 @@ export const CREATOR_ACCOUNT: UserAccount = {
   createdAt: 1700000000000,
 };
 
-const USERS_STORAGE_KEY = "velvet.users.v1";
-const CURRENT_USER_STORAGE_KEY = "velvet.auth.current-user.v1";
-const GUEST_HEARTS_STORAGE_KEY = "velvet.guest-hearts.v1";
-const GUEST_FREE_HEARTS_STORAGE_KEY = "velvet.guest-free-hearts.v1";
+const USERS_STORAGE_KEY = "miorenne.users.v1";
+const CURRENT_USER_STORAGE_KEY = "miorenne.auth.current-user.v1";
+const GUEST_HEARTS_STORAGE_KEY = "miorenne.guest-hearts.v1";
+const GUEST_FREE_HEARTS_STORAGE_KEY = "miorenne.guest-free-hearts.v1";
 const AUTH_EVENT_KEY = "velvet:auth-change";
 
 /** 만료된 무료 하트 제거 */
