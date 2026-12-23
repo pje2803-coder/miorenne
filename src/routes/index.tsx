@@ -376,7 +376,7 @@ function ExplorePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setAttendanceOpen(true)}
-                className="h-8 rounded-full border-sky-500/40 bg-sky-500/10 px-3 text-xs text-sky-300 hover:bg-sky-500/20"
+                className="h-8 rounded-full border-rose-glow/40 bg-rose-glow/10 px-3 text-xs text-rose-glow hover:bg-rose-glow/20"
               >
                 🎁 충전
               </Button>
@@ -567,8 +567,8 @@ function ExplorePage() {
             onClick={() => setSelectedCategory("new")}
             className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "new"
-                ? "border-sky-400/60 bg-sky-500/20 text-sky-200 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-sky-300/40 hover:text-sky-100"
+                ? "border-rose-glow/60 bg-rose-glow/20 text-foreground font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
             }`}
           >
             ✨ 신작
@@ -1009,7 +1009,7 @@ function WorkCard({
             </span>
           )}
           {work.isNew && (
-            <span className="rounded-full bg-sky-500/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
+            <span className="rounded-full bg-rose-glow/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
               ✨ 신작
             </span>
           )}

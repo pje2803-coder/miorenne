@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Heart, Sparkles, Gift } from "lucide-react";
+import { Zap, Sparkles, Gift } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -108,7 +108,7 @@ export function AttendanceModal({
       <DialogContent className="max-w-sm gap-5">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
-            <Heart className="size-4 fill-blue-600 text-blue-600" />
+            <Zap className="size-4 fill-rose-glow text-rose-glow" />
             {title}
           </DialogTitle>
         </DialogHeader>
@@ -150,7 +150,7 @@ export function AttendanceModal({
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-semibold flex items-center gap-1.5">
-                    <Gift className="size-3.5 text-sky-400" />
+                    <Gift className="size-3.5 text-rose-glow" />
                     광고 시청 충전
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
