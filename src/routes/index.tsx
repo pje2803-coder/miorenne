@@ -996,38 +996,21 @@ function WorkCard({
               <GripVertical className="size-2.5" />
               <span>#{index + 1}</span>
             </span>
-          ) : (
-            <span className="rounded-full bg-accent/80 px-1.5 py-0.5 text-[9px] font-medium text-accent-foreground backdrop-blur whitespace-nowrap">
-              {work.customBadge ? work.customBadge : work.isOfficial ? "공식" : work.isSample ? "샘플" : work.createdByMe && isAdmin ? "내 작품" : work.createdByMe ? "오리지널" : "오리지널"}
-            </span>
-          )}
-          <AgeRatingBadge ageRating={work.ageRating ?? "15"} short className="!text-[9px] !px-1.5 !py-0.5" />
+          ) : null}
           {canManage && work.isPinned && (
-            <span className="flex items-center gap-0.5 rounded-full bg-rose-glow/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
-              <Pin className="size-2 fill-current" />
-              고정
-            </span>
+            <span className="text-[13px] drop-shadow backdrop-blur">📌</span>
           )}
           {canManage && work.isPrivate && (
-            <span className="flex items-center gap-0.5 rounded-full bg-zinc-900/90 text-zinc-200 border border-zinc-700/60 px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
-              <EyeOff className="size-2" />
-              비공개
-            </span>
+            <span className="text-[13px] drop-shadow backdrop-blur">🔒</span>
           )}
           {work.isNew && (
-            <span className="rounded-full bg-rose-glow/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
-              ✨ 신작
-            </span>
+            <span className="text-[13px] drop-shadow backdrop-blur">✨</span>
           )}
           {work.isRecommended && (
-            <span className="rounded-full bg-amber-500/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
-              ⭐ 추천작
-            </span>
+            <span className="text-[13px] drop-shadow backdrop-blur">⭐</span>
           )}
           {work.isPopular && (
-            <span className="rounded-full bg-purple-500/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
-              🔥 인기작
-            </span>
+            <span className="text-[13px] drop-shadow backdrop-blur">🔥</span>
           )}
           {canManage && !isReorderMode && (
             <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-10">
