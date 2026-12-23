@@ -382,7 +382,7 @@ function ExplorePage() {
                 onClick={() => setAttendanceOpen(true)}
                 className="h-8 rounded-full border-rose-glow/40 bg-rose-glow/10 px-3 text-xs text-rose-glow hover:bg-rose-glow/20"
               >
-                🎁 충전
+                ⚡ 재화
               </Button>
               </>
             ) : (
@@ -1030,27 +1030,27 @@ function WorkCard({
             </span>
           )}
           {canManage && !isReorderMode && (
-            <div className="flex gap-1 flex-wrap mt-0.5">
+            <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-10">
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
                 className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
-              >✨ 신작</button>
+              >✨신작</button>
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
                 className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-amber-500/80 text-white border-amber-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-400/60"}`}
-              >⭐ 추천</button>
+              >⭐추천</button>
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
                 className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-purple-500/80 text-white border-purple-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-purple-400/60"}`}
-              >🔥 인기</button>
+              >🔥인기</button>
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
                 className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
-              >{work.isPrivate ? "🔒 비공개" : "👁 공개"}</button>
+              >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
             </div>
           )}
         </span>
