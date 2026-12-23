@@ -397,7 +397,7 @@ function ExplorePage() {
                   variant="outline"
                   size="sm"
                   onClick={() => setAuthOpen(true)}
-                  className="h-8 rounded-full border-blue-600/40 bg-card/70 px-2.5 text-xs text-blue-300 hover:bg-blue-600/10 hover:border-blue-600/70"
+                  className="h-8 rounded-full border-rose-glow/40 bg-card/70 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/10 hover:border-rose-glow/70"
                 >
                   <LogIn className="size-3 mr-0.5 text-rose-glow" />
                   로그인
@@ -437,12 +437,12 @@ function ExplorePage() {
             onClick={() => setShowAgeFilters((v) => !v)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
               showAgeFilters
-                ? "border-blue-400/60 bg-blue-500/10 text-pink-100"
-                : "border-border bg-card text-muted-foreground hover:border-blue-400/40 hover:text-blue-300"
+                ? "border-rose-glow/60 bg-rose-glow/10 text-pink-100"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
             }`}
           >
             연령 ·{" "}
-            <span className="font-semibold text-blue-300">
+            <span className="font-semibold text-rose-glow">
               {effectiveSelectedRating === null
                 ? "전체"
                 : effectiveSelectedRating === "all"
@@ -458,12 +458,12 @@ function ExplorePage() {
             onClick={() => setShowCategoryFilters((v) => !v)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
               showCategoryFilters
-                ? "border-blue-500/60 bg-blue-600/10 text-blue-300"
-                : "border-border bg-card text-muted-foreground hover:border-blue-400/40 hover:text-blue-100"
+                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
             }`}
           >
             신작 ·{" "}
-            <span className="font-semibold text-blue-300">
+            <span className="font-semibold text-rose-glow">
               {selectedCategory === "all"
                 ? "전체"
                 : selectedCategory === "new"
@@ -481,8 +481,8 @@ function ExplorePage() {
             onClick={() => setShowKeywordFilters((v) => !v)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
               showKeywordFilters || selectedKeywords.length > 0
-                ? "border-violet-400/60 bg-violet-500/10 text-violet-200"
-                : "border-border bg-card text-muted-foreground hover:border-violet-300/40 hover:text-violet-200"
+                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
             }`}
           >
             🏷️ 키워드{selectedKeywords.length > 0 ? ` · ${selectedKeywords.length}개 선택` : ""}
@@ -506,8 +506,8 @@ function ExplorePage() {
             onClick={() => setSelectedRating(null)}
             className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
               effectiveSelectedRating === null
-                ? "border-blue-400/60 bg-blue-500/20 text-pink-100 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-blue-400/40 hover:text-blue-300"
+                ? "border-rose-glow/60 bg-rose-glow/20 text-pink-100 font-semibold shadow-sm"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
             }`}
           >
             전체
@@ -556,8 +556,8 @@ function ExplorePage() {
             onClick={() => setSelectedCategory("all")}
             className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "all"
-                ? "border-blue-500/60 bg-blue-600/20 text-blue-300 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-blue-400/40 hover:text-blue-100"
+                ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
             }`}
           >
             전체 작품
@@ -617,8 +617,8 @@ function ExplorePage() {
                         }}
                         className={`h-7 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
                           active
-                            ? "border-violet-400/60 bg-violet-500/20 text-violet-200 font-semibold"
-                            : "border-border bg-card text-muted-foreground hover:border-violet-300/40 hover:text-violet-200"
+                            ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold"
+                            : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
                         }`}
                       >
                         {kw}
@@ -685,7 +685,7 @@ function ExplorePage() {
             title="작품 위치 편집"
             caption={`${displayList.length}개 전체`}
             action={
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/20 text-blue-400 border border-blue-600/30 px-2.5 py-0.5 text-xs font-semibold animate-pulse">
+              <span className="inline-flex items-center gap-1 rounded-full bg-rose-glow/20 text-rose-glow border border-rose-glow/30 px-2.5 py-0.5 text-xs font-semibold animate-pulse">
                 <Move className="size-3" /> 위치 편집 중
               </span>
             }
@@ -712,7 +712,7 @@ function ExplorePage() {
                       variant="outline"
                       size="sm"
                       onClick={startReorder}
-                      className="h-7 rounded-full border-blue-600/40 bg-blue-600/10 px-2.5 text-xs text-blue-300 hover:bg-blue-600/20 hover:border-blue-600/70"
+                      className="h-7 rounded-full border-rose-glow/40 bg-rose-glow/10 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/20 hover:border-rose-glow/70"
                       title="작품 카드를 꾹 누르거나 이 버튼을 클릭하여 순서를 편집할 수 있어요"
                     >
                       <ArrowUpDown className="size-3 mr-1 text-rose-glow" />
@@ -749,15 +749,15 @@ function ExplorePage() {
       )}
       {/* Floating Reorder Sticky Bar for Admin */}
       {isReorderMode && (
-        <div className="fixed bottom-20 inset-x-4 z-50 flex items-center justify-between gap-3 rounded-2xl border border-blue-600/50 bg-zinc-950/95 p-3.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4">
+        <div className="fixed bottom-20 inset-x-4 z-50 flex items-center justify-between gap-3 rounded-2xl border border-rose-glow/50 bg-zinc-950/95 p-3.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-blue-600/20 text-rose-glow border border-blue-600/30">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-rose-glow/20 text-rose-glow border border-rose-glow/30">
               <Move className="size-4" />
             </div>
             <div>
               <p className="text-xs font-bold text-foreground flex items-center gap-1.5">
                 <span>작품 위치 편집 중</span>
-                <span className="flex size-2 rounded-full bg-blue-600 animate-pulse" />
+                <span className="flex size-2 rounded-full bg-rose-glow animate-pulse" />
               </p>
               <p className="text-[11px] text-muted-foreground">드래그하거나 화살표를 눌러 위치를 변경하세요</p>
             </div>
@@ -986,7 +986,7 @@ function WorkCard({
         )}
         <span className="absolute left-1.5 top-1.5 flex flex-nowrap items-center gap-0.5 z-10 max-w-[calc(100%-0.75rem)] overflow-x-auto">
           {isReorderMode ? (
-            <span className="flex items-center gap-0.5 rounded-full bg-blue-600 text-white px-1.5 py-0.5 text-[9px] font-bold shadow-md backdrop-blur">
+            <span className="flex items-center gap-0.5 rounded-full bg-rose-glow text-white px-1.5 py-0.5 text-[9px] font-bold shadow-md backdrop-blur">
               <GripVertical className="size-2.5" />
               <span>#{index + 1}</span>
             </span>
@@ -997,7 +997,7 @@ function WorkCard({
           )}
           <AgeRatingBadge ageRating={work.ageRating ?? "15"} short className="!text-[9px] !px-1.5 !py-0.5" />
           {canManage && work.isPinned && (
-            <span className="flex items-center gap-0.5 rounded-full bg-blue-600/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
+            <span className="flex items-center gap-0.5 rounded-full bg-rose-glow/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
               <Pin className="size-2 fill-current" />
               고정
             </span>
@@ -1048,9 +1048,9 @@ function WorkCard({
           }}
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
-          className="absolute inset-x-2 bottom-2 z-30 rounded-xl bg-zinc-950/92 p-2 border border-blue-600/40 flex flex-col items-center gap-1 shadow-2xl backdrop-blur-md"
+          className="absolute inset-x-2 bottom-2 z-30 rounded-xl bg-zinc-950/92 p-2 border border-rose-glow/40 flex flex-col items-center gap-1 shadow-2xl backdrop-blur-md"
         >
-          <span className="text-[10px] font-bold text-blue-400">위치 이동</span>
+          <span className="text-[10px] font-bold text-rose-glow">위치 이동</span>
           <div className="grid grid-cols-3 gap-1">
             <div />
             <button
@@ -1061,7 +1061,7 @@ function WorkCard({
                 e.stopPropagation();
                 onMoveUp?.();
               }}
-              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-blue-600 disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
+              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-rose-glow disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
               title="위로 이동 (2칸 앞)"
               aria-label="위로 이동"
             >
@@ -1077,7 +1077,7 @@ function WorkCard({
                 e.stopPropagation();
                 onMoveLeft?.();
               }}
-              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-blue-600 disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
+              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-rose-glow disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
               title="왼쪽(앞)으로 이동"
               aria-label="왼쪽으로 이동"
             >
@@ -1091,7 +1091,7 @@ function WorkCard({
                 e.stopPropagation();
                 onMoveDown?.();
               }}
-              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-blue-600 disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
+              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-rose-glow disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
               title="아래로 이동 (2칸 뒤)"
               aria-label="아래로 이동"
             >
@@ -1105,7 +1105,7 @@ function WorkCard({
                 e.stopPropagation();
                 onMoveRight?.();
               }}
-              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-blue-600 disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
+              className="flex size-7 items-center justify-center rounded-lg bg-zinc-800 text-white hover:bg-rose-glow disabled:opacity-25 disabled:pointer-events-none transition-colors shadow-xs"
               title="오른쪽(뒤)으로 이동"
               aria-label="오른쪽으로 이동"
             >

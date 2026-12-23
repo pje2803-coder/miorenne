@@ -291,7 +291,7 @@ function MyPage() {
             <div className="space-y-3">
               {/* 행 1: 아바타 + 닉네임 + 로그아웃 */}
               <div className="flex items-center gap-3">
-                <div className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-600/10 border border-blue-600/20 text-rose-glow font-display font-bold text-lg shadow-sm">
+                <div className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-rose-glow/10 border border-rose-glow/20 text-rose-glow font-display font-bold text-lg shadow-sm">
                   {user.avatar ? (
                     <CharacterAvatar avatar={user.avatar} name={user.nickname} className="size-12" />
                   ) : (
@@ -385,7 +385,7 @@ function MyPage() {
               {/* 행 2: 보유 하트 + 충전하기 */}
               {user.role !== "creator" && (
                 <div className="flex items-center gap-2">
-                  <Heart className="size-3.5 shrink-0 fill-blue-600 text-blue-600" />
+                  <Heart className="size-3.5 shrink-0 fill-rose-glow text-blue-600" />
                   <span className="text-xs font-semibold text-rose-glow">보유 하트 {hearts}개</span>
                   <Button
                     type="button"
@@ -400,7 +400,7 @@ function MyPage() {
               )}
               {user.role === "creator" && (
                 <div className="flex items-center gap-1.5">
-                  <Heart className="size-3.5 fill-blue-600 text-blue-600" />
+                  <Heart className="size-3.5 fill-rose-glow text-blue-600" />
                   <span className="text-xs font-semibold text-rose-glow">하트 무제한</span>
                 </div>
               )}
@@ -408,10 +408,10 @@ function MyPage() {
               {/* 행 3: 성인 인증 상태 — 렌더링 제외 (SEO 노출 방지) */}
 
               {user.role === "creator" ? (
-                <div className="rounded-xl border border-blue-600/30 bg-blue-600/5 p-3 text-xs leading-relaxed flex items-start gap-2.5">
+                <div className="rounded-xl border border-rose-glow/30 bg-rose-glow/5 p-3 text-xs leading-relaxed flex items-start gap-2.5">
                   <ShieldCheck className="size-4 shrink-0 text-blue-500 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-blue-300">창작자(작가) 권한 활성화됨</p>
+                    <p className="font-semibold text-rose-glow">창작자(작가) 권한 활성화됨</p>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
                       공식 작품 편집, 기본 아바타 교체 및 창작자 전용 관리 도구를 이용하실 수 있습니다.
                     </p>
@@ -447,7 +447,7 @@ function MyPage() {
                       게스트(손님) 이용 중
                     </h3>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-glow">
-                      <Heart className="size-3.5 fill-blue-600 text-blue-600" />
+                      <Heart className="size-3.5 fill-rose-glow text-blue-600" />
                       남은 하트 {hearts}개
                     </span>
                   </div>
@@ -494,7 +494,7 @@ function MyPage() {
                       if (adminPw === ADMIN_PASSWORD) { quickLoginAsCreator(); setAdminLoginOpen(false); setAdminPw(""); }
                       else setAdminPw("");
                     }}
-                    className="rounded-xl bg-blue-600/20 px-3 py-1.5 text-xs font-semibold text-blue-400 hover:bg-blue-600/30 transition-colors"
+                    className="rounded-xl bg-rose-glow/20 px-3 py-1.5 text-xs font-semibold text-rose-glow hover:bg-rose-glow/30 transition-colors"
                   >
                     확인
                   </button>
@@ -509,7 +509,7 @@ function MyPage() {
         <div className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-border/70 pb-3">
             <div className="flex items-center gap-2">
-              <div className="flex size-7 items-center justify-center rounded-lg bg-blue-600/10 text-rose-glow border border-blue-600/20">
+              <div className="flex size-7 items-center justify-center rounded-lg bg-rose-glow/10 text-rose-glow border border-rose-glow/20">
                 <Settings2 className="size-4" />
               </div>
               <div>
@@ -533,7 +533,7 @@ function MyPage() {
                   </>
                 ) : (
                   <>
-                    <Moon className="size-3 text-blue-400" /> 다크 모드
+                    <Moon className="size-3 text-rose-glow" /> 다크 모드
                   </>
                 )}
               </span>
@@ -548,11 +548,11 @@ function MyPage() {
                 onClick={() => handleThemeChange("dark")}
                 className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
                   theme === "dark"
-                    ? "border-blue-600 bg-blue-600/15 ring-2 ring-blue-600/30 text-foreground font-semibold shadow-xs"
+                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
                     : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
                 }`}
               >
-                <div className="flex size-10 items-center justify-center rounded-full bg-zinc-900 border border-zinc-700 text-blue-400 shadow-sm">
+                <div className="flex size-10 items-center justify-center rounded-full bg-zinc-900 border border-zinc-700 text-rose-glow shadow-sm">
                   <Moon className="size-4" />
                 </div>
                 <div>
@@ -566,7 +566,7 @@ function MyPage() {
                 onClick={() => handleThemeChange("light")}
                 className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
                   theme === "light"
-                    ? "border-blue-600 bg-blue-600/15 ring-2 ring-blue-600/30 text-foreground font-semibold shadow-xs"
+                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
                     : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
                 }`}
               >
@@ -843,7 +843,7 @@ function MyPage() {
             >
               <Heart className="size-3.5 fill-amber-400 text-amber-400" /> 재화관리
             </button>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-600/10 border border-blue-600/30 px-3 py-1 text-xs font-semibold text-rose-glow">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-glow/10 border border-rose-glow/30 px-3 py-1 text-xs font-semibold text-rose-glow">
               <Sparkles className="size-3.5" /> 작가(관리자) 권한 상시 활성화됨
             </span>
           </div>
@@ -902,7 +902,7 @@ function MyPage() {
                         <p className="truncate font-semibold">{w.title}</p>
                         {w.ageRating && <AgeRatingBadge ageRating={w.ageRating} short className="px-1.5 py-0 text-[9px]" />}
                         {w.isPinned && (
-                          <span className="flex items-center gap-0.5 rounded-full bg-blue-600/20 text-blue-400 border border-blue-600/40 px-1.5 py-0 text-[9px] font-semibold">
+                          <span className="flex items-center gap-0.5 rounded-full bg-rose-glow/20 text-rose-glow border border-rose-glow/40 px-1.5 py-0 text-[9px] font-semibold">
                             <Pin className="size-2.5 fill-current" /> 고정
                           </span>
                         )}
@@ -935,7 +935,7 @@ function MyPage() {
                             });
                             toast.success(nextIsOfficial ? "공식 작품으로 변경했어요." : "작가 작품으로 변경했어요.");
                           }}
-                          className={`h-7 rounded-full border px-2.5 text-[11px] font-semibold transition-colors ${w.isOfficial ? "border-blue-600/60 bg-blue-600/20 text-blue-400 hover:bg-blue-600/30" : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"}`}
+                          className={`h-7 rounded-full border px-2.5 text-[11px] font-semibold transition-colors ${w.isOfficial ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow hover:bg-rose-glow/30" : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"}`}
                           title="공식/작가 뱃지 전환"
                         >
                           {w.isOfficial ? "공식" : "작가"}
@@ -968,7 +968,7 @@ function MyPage() {
                         actions.toggleWorkPin(w.id);
                         toast.success(w.isPinned ? "작품 고정을 해제했어요." : "작품을 상단에 고정했어요! 📌");
                       }}
-                      className={w.isPinned ? "text-blue-500 hover:text-blue-400" : "text-muted-foreground hover:text-foreground"}
+                      className={w.isPinned ? "text-blue-500 hover:text-rose-glow" : "text-muted-foreground hover:text-foreground"}
                     >
                       <Pin className="size-4" />
                     </Button>
@@ -1068,7 +1068,7 @@ function MyPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${r.type === "chat" ? "border-sky-500/40 bg-sky-500/10 text-sky-400" : "border-blue-600/40 bg-blue-600/10 text-blue-500"}`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${r.type === "chat" ? "border-sky-500/40 bg-sky-500/10 text-sky-400" : "border-rose-glow/40 bg-rose-glow/10 text-blue-500"}`}>
                         {r.type === "chat" ? "채팅 메시지" : "작품"}
                       </span>
                       <span className="text-[10px] text-muted-foreground">
@@ -1249,7 +1249,7 @@ function MyPage() {
                 if (adminPw === ADMIN_PASSWORD) { quickLoginAsCreator(); setAdminLoginOpen(false); setAdminPw(""); }
                 else setAdminPw("");
               }}
-              className="rounded-xl bg-blue-600/20 px-3 py-1.5 text-xs font-semibold text-blue-400 hover:bg-blue-600/30 transition-colors"
+              className="rounded-xl bg-rose-glow/20 px-3 py-1.5 text-xs font-semibold text-rose-glow hover:bg-rose-glow/30 transition-colors"
             >
               확인
             </button>

@@ -145,7 +145,7 @@ export function AuthDialog({
                   type="button"
                   disabled={loading === "email"}
                   onClick={handleEmailAuth}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-glow px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors disabled:opacity-60"
                 >
                   {loading === "email" ? "처리 중..." : emailTab === "login" ? "로그인" : "가입하기"}
                 </button>

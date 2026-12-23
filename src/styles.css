@@ -64,11 +64,11 @@
 :root,
 .dark {
   --radius: 0.875rem;
-  --background: oklch(0.11 0.012 20);
+  --background: oklch(0.13 0.018 20);
   --foreground: oklch(0.95 0.008 30);
-  --card: oklch(0.155 0.015 20);
+  --card: oklch(0.17 0.02 20);
   --card-foreground: oklch(0.95 0.008 30);
-  --popover: oklch(0.14 0.012 20);
+  --popover: oklch(0.15 0.018 20);
   --popover-foreground: oklch(0.95 0.008 30);
   --primary: #C4848A;
   --primary-foreground: #ffffff;

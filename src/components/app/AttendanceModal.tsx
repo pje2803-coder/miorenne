@@ -115,7 +115,7 @@ export function AttendanceModal({
 
         {/* 부족 안내 */}
         {trigger === "shortage" && mode === "menu" && (
-          <p className="text-sm text-muted-foreground leading-relaxed rounded-lg border border-blue-600/20 bg-blue-600/5 px-3 py-2">
+          <p className="text-sm text-muted-foreground leading-relaxed rounded-lg border border-rose-glow/20 bg-rose-glow/5 px-3 py-2">
             무료 대화 횟수가 부족합니다. 출석체크 또는 광고 시청으로 충전해 주세요.
           </p>
         )}
@@ -124,7 +124,7 @@ export function AttendanceModal({
         {mode === "menu" && (
           <div className="space-y-3">
             {/* 출석체크 */}
-            <div className={`rounded-xl border p-4 space-y-2 ${canAttend ? "border-blue-600/40 bg-blue-600/5" : "border-border bg-muted/20 opacity-60"}`}>
+            <div className={`rounded-xl border p-4 space-y-2 ${canAttend ? "border-rose-glow/40 bg-rose-glow/5" : "border-border bg-muted/20 opacity-60"}`}>
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-semibold flex items-center gap-1.5">

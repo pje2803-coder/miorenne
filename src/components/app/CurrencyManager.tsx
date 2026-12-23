@@ -97,12 +97,12 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
-      <DialogContent className="max-w-lg max-h-[85dvh] overflow-y-auto border-blue-600/30 bg-popover">
+      <DialogContent className="max-w-lg max-h-[85dvh] overflow-y-auto border-rose-glow/30 bg-popover">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base font-bold">
             <Heart className="size-4 fill-blue-500 text-blue-500" />
             재화관리
-            <span className="ml-auto text-[10px] font-normal rounded-full bg-blue-600/20 border border-blue-600/40 px-2 py-0.5 text-blue-300">
+            <span className="ml-auto text-[10px] font-normal rounded-full bg-rose-glow/20 border border-rose-glow/40 px-2 py-0.5 text-rose-glow">
               관리자 전용
             </span>
           </DialogTitle>
@@ -112,7 +112,7 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
           /* ── 잠금 화면 ── */
           <div className="space-y-4 py-2">
             <div className="flex flex-col items-center gap-2 py-4 text-muted-foreground">
-              <Lock className="size-8 text-blue-400" />
+              <Lock className="size-8 text-rose-glow" />
               <p className="text-sm font-semibold text-foreground">관리자 비밀번호를 입력하세요</p>
               <p className="text-xs text-muted-foreground">재화 현황은 관리자 외에 노출되지 않습니다.</p>
             </div>
@@ -144,10 +144,10 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
           /* ── 재화 현황 ── */
           <div className="space-y-4">
             {/* 전체 요약 */}
-            <div className="rounded-xl border border-blue-600/30 bg-blue-600/5 px-4 py-3 flex items-center justify-between">
+            <div className="rounded-xl border border-rose-glow/30 bg-rose-glow/5 px-4 py-3 flex items-center justify-between">
               <div>
                 <p className="text-xs text-muted-foreground">전체 보유 하트 합계</p>
-                <p className="text-2xl font-bold text-blue-300 tabular-nums">
+                <p className="text-2xl font-bold text-rose-glow tabular-nums">
                   <Heart className="inline size-4 fill-blue-500 text-blue-500 mr-1 mb-0.5" />
                   {grandTotal.toLocaleString()}개
                 </p>
@@ -183,7 +183,7 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
                 >
                   {t.icon}
                   {t.label}
-                  <span className={`ml-0.5 tabular-nums ${tab === t.key ? "text-blue-300" : "opacity-60"}`}>
+                  <span className={`ml-0.5 tabular-nums ${tab === t.key ? "text-rose-glow" : "opacity-60"}`}>
                     ({t.count})
                   </span>
                 </button>
@@ -230,7 +230,7 @@ function StatTable({
   stat: SourceStat;
   accent: "rose" | "sky";
 }) {
-  const color = accent === "rose" ? "text-blue-300" : "text-sky-300";
+  const color = accent === "rose" ? "text-rose-glow" : "text-sky-300";
   return (
     <div className="space-y-3">
       <div>

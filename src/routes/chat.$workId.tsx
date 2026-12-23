@@ -1260,7 +1260,7 @@ function ChatRoom({ work, chatId, choosePersonaAtEntry, greetingIndex = 1 }: { w
         onSelect={applyPersona}
       />
       <Dialog open={showGreetingSelector} onOpenChange={(o) => { if (!o) selectGreeting(1); }}>
-        <DialogContent className="max-w-sm border-blue-600/20 bg-popover">
+        <DialogContent className="max-w-sm border-rose-glow/20 bg-popover">
           <DialogHeader>
             <DialogTitle className="font-display text-center">도입부 선택</DialogTitle>
             <DialogDescription className="text-center text-sm text-muted-foreground">
@@ -1279,9 +1279,9 @@ function ChatRoom({ work, chatId, choosePersonaAtEntry, greetingIndex = 1 }: { w
                   key={n}
                   type="button"
                   onClick={() => selectGreeting(n)}
-                  className="rounded-xl border border-border bg-card px-4 py-3 text-left hover:border-blue-600/60 hover:bg-blue-600/5 transition-colors"
+                  className="rounded-xl border border-border bg-card px-4 py-3 text-left hover:border-rose-glow/60 hover:bg-rose-glow/5 transition-colors"
                 >
-                  <span className="text-xs font-semibold text-blue-400 block mb-1">도입부 {n}</span>
+                  <span className="text-xs font-semibold text-rose-glow block mb-1">도입부 {n}</span>
                   <span className="text-sm text-foreground line-clamp-2">{preview}{(map[n] ?? "").length > 60 ? "…" : ""}</span>
                 </button>
               );

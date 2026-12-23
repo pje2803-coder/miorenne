@@ -787,7 +787,7 @@ export function WorkForm({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => set("relationshipSpeed", speed)}
-                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? "border-blue-600 bg-blue-600/20 text-blue-300" : "border-border bg-background text-muted-foreground hover:bg-accent"}`}
+                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? "border-rose-glow bg-rose-glow/20 text-rose-glow" : "border-border bg-background text-muted-foreground hover:bg-accent"}`}
                 >
                   {label}
                 </button>
@@ -804,7 +804,7 @@ export function WorkForm({
                   <h2 className="text-sm font-semibold">
                     이용가 등급 고정 멘트 (관리자 전용 수정)
                   </h2>
-                  <span className="rounded-full bg-blue-600/20 px-2 py-0.5 text-[10px] font-semibold text-blue-400 border border-blue-600/40">
+                  <span className="rounded-full bg-rose-glow/20 px-2 py-0.5 text-[10px] font-semibold text-rose-glow border border-rose-glow/40">
                     관리자 전용 (수정 가능)
                   </span>
                 </div>
@@ -833,7 +833,7 @@ export function WorkForm({
               }
               onChange={(e) => set("customAgeRatingPrompt", e.target.value)}
               rows={4}
-              className="text-xs leading-relaxed border-blue-600/40 focus-visible:ring-blue-600"
+              className="text-xs leading-relaxed border-rose-glow/40 focus-visible:ring-blue-600"
               placeholder="관리자 전용: 이용가 등급 고정 멘트를 입력하세요."
             />
           </section>

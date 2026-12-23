@@ -92,7 +92,7 @@ export function WorkDetailDrawer({
                   </button>
                 )}
                 {isAdmin && safeWork.isPinned && (
-                  <span className="flex items-center gap-0.5 rounded-full bg-blue-600/20 text-blue-400 border border-blue-600/40 px-2 py-0.5 text-[10px] font-semibold">
+                  <span className="flex items-center gap-0.5 rounded-full bg-rose-glow/20 text-rose-glow border border-rose-glow/40 px-2 py-0.5 text-[10px] font-semibold">
                     <Pin className="size-2.5 fill-current" />
                   </span>
                 )}
@@ -315,9 +315,9 @@ export function WorkDetailDrawer({
                 <button
                   type="button"
                   onClick={() => actions.toggleLike(safeWork.id)}
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-colors ${safeWork.liked ? "border-blue-600/60 bg-blue-600/15 text-blue-500" : "border-border bg-card text-muted-foreground hover:text-blue-500"}`}
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-colors ${safeWork.liked ? "border-rose-glow/60 bg-rose-glow/15 text-blue-500" : "border-border bg-card text-muted-foreground hover:text-blue-500"}`}
                 >
-                  <Heart className={`size-6 transition-all ${safeWork.liked ? "fill-blue-600 text-blue-600 scale-110" : ""}`} />
+                  <Heart className={`size-6 transition-all ${safeWork.liked ? "fill-rose-glow text-blue-600 scale-110" : ""}`} />
                 </button>
                 <Button
                   variant="rose"

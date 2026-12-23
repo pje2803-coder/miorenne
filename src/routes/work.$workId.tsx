@@ -91,7 +91,7 @@ function WorkDetailPage() {
               <StickyNote className="size-3 mr-0.5" />{safeWork.adminMemo ? "✓" : ""}
             </button>
             <button type="button" onClick={() => { actions.toggleWorkPin(safeWork.id); toast.success(safeWork.isPinned ? "고정 해제" : "고정됨 📌"); }}
-              className="flex items-center rounded-full bg-blue-600/15 text-blue-400 border border-blue-600/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-blue-600/25 transition-colors">
+              className="flex items-center rounded-full bg-rose-glow/15 text-rose-glow border border-rose-glow/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-rose-glow/25 transition-colors">
               <Pin className="size-3" />
             </button>
             <button type="button" onClick={() => { actions.toggleWorkVisibility(safeWork.id); toast.success(safeWork.isPrivate ? "공개 전환" : "비공개 전환"); }}
@@ -99,7 +99,7 @@ function WorkDetailPage() {
               {safeWork.isPrivate ? <Eye className="size-3" /> : <EyeOff className="size-3" />}
             </button>
             <button type="button" onClick={() => navigate({ to: "/edit/$workId", params: { workId: safeWork.id } })}
-              className="flex items-center rounded-full bg-blue-600/15 text-blue-400 border border-blue-600/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-blue-600/25 transition-colors">
+              className="flex items-center rounded-full bg-rose-glow/15 text-rose-glow border border-rose-glow/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-rose-glow/25 transition-colors">
               <Pencil className="size-3" />
             </button>
             <button type="button" onClick={() => { if (confirm("삭제할까요?")) { actions.deleteWork(safeWork.id); navigate({ to: "/" }); } }}
@@ -187,8 +187,8 @@ function WorkDetailPage() {
                     onClick={() => setSelectedGreeting(i + 1)}
                     className={`flex size-6 items-center justify-center rounded-full text-[11px] font-bold transition-colors ${
                       selectedGreeting === i + 1
-                        ? "bg-blue-600 text-white"
-                        : "bg-card border border-border text-muted-foreground hover:border-blue-600/50"
+                        ? "bg-rose-glow text-white"
+                        : "bg-card border border-border text-muted-foreground hover:border-rose-glow/50"
                     }`}
                   >
                     {i + 1}
