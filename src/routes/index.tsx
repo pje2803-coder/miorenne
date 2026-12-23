@@ -309,6 +309,10 @@ function ExplorePage() {
           likeCount={0}
           isLiked={false}
           onLike={undefined}
+          onToggle={isAdmin ? (id, field) => {
+            const work = works.find(wk => wk.id === id);
+            if (work) actions.saveWork({ ...work, [field]: !work[field as keyof typeof work] });
+          } : undefined}
         />
       );
       // 카드 AD_EVERY개마다 광고 삽입
@@ -868,6 +872,7 @@ function WorkCard({
   likeCount = 0,
   isLiked = false,
   onLike,
+  onToggle,
 }: {
   work: Work;
   index: number;
@@ -887,6 +892,7 @@ function WorkCard({
   likeCount?: number;
   isLiked?: boolean;
   onLike?: (e: React.MouseEvent) => void;
+  onToggle?: (id: string, field: "isNew" | "isRecommended" | "isPopular" | "isPrivate") => void;
 }) {
   const src = resolveAvatar(work.avatar);
   const { reports } = useReportsState();
@@ -1022,6 +1028,30 @@ function WorkCard({
             <span className="rounded-full bg-purple-500/90 text-white px-1.5 py-0.5 text-[9px] font-semibold backdrop-blur shadow-xs whitespace-nowrap">
               🔥 인기작
             </span>
+          )}
+          {canManage && !isReorderMode && (
+            <div className="flex gap-1 flex-wrap mt-0.5">
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
+                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
+              >✨ 신작</button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
+                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-amber-500/80 text-white border-amber-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-400/60"}`}
+              >⭐ 추천</button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
+                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-purple-500/80 text-white border-purple-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-purple-400/60"}`}
+              >🔥 인기</button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
+                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
+              >{work.isPrivate ? "🔒 비공개" : "👁 공개"}</button>
+            </div>
           )}
         </span>
         <div className="absolute inset-x-0 bottom-0 p-3">
