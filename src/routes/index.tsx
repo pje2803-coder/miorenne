@@ -68,10 +68,10 @@ function ExplorePage() {
   useEffect(() => {
     const check = () => setIsAdmin(isAdminModeEnabled() && getCurrentUser()?.role === "creator");
     check();
-    window.addEventListener("velvet:auth-change", check);
+    window.addEventListener("miorenne:auth-change", check);
     window.addEventListener("storage", check);
     return () => {
-      window.removeEventListener("velvet:auth-change", check);
+      window.removeEventListener("miorenne:auth-change", check);
       window.removeEventListener("storage", check);
     };
   }, []);
@@ -279,7 +279,7 @@ function ExplorePage() {
           work={w}
           index={i}
           totalCount={list.length}
-          canManage={isAdmin}
+          canManage={hydrated && isAdmin}
           isAdmin={isAdmin}
           isReorderMode={isReorderMode}
           onStartReorder={startReorder}
