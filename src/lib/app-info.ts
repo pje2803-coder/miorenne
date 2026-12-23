@@ -14,4 +14,4 @@ export const APP_DESCRIPTION =
   "매혹적인 AI 캐릭터와 나누는 단 하나의 로맨스. 직접 만들고, 대화하세요.";
 
 /** Slug used for localStorage keys. Change this ONLY if you are intentionally resetting all user data. */
-export const APP_SLUG = "velvet";
+export const APP_SLUG = "miorenne";
