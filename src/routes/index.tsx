@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowUpDown,
-  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -14,14 +13,17 @@ import {
   Flag,
   GripVertical,
   Heart,
+  HelpCircle,
   LogIn,
   Move,
+  PencilLine,
   PenLine,
   Pin,
   Search,
   Sparkles,
   UserRound,
   X,
+  Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import { actions, chatsForWork, useAppState, type Work } from "@/lib/store";
@@ -346,10 +348,10 @@ function ExplorePage() {
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
-              className="inline-flex items-center gap-1 rounded-full border border-blue-600/40 bg-card/70 px-3 py-1.5 text-xs text-blue-300 shadow-sm transition-colors hover:border-blue-600/70 hover:bg-blue-600/10"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground shadow-sm transition-colors hover:border-rose-glow/60 hover:bg-card"
             >
-              <BookOpen className="size-3 text-rose-glow" />
-              로맨스 가이드
+              <HelpCircle className="size-3 text-rose-glow" />
+              작품가이드
             </a>
 
             {user ? (
@@ -360,8 +362,8 @@ function ExplorePage() {
               >
                 {user.role === "creator" ? (
                   <>
-                    <Sparkles className="size-3 text-rose-glow" />
-                    <span className="font-semibold text-blue-300">로즈 작가</span>
+                    <PencilLine className="size-3 text-rose-glow" />
+                    <span className="font-semibold text-rose-glow">렌느 작가</span>
                     </>
                 ) : (
                   <>
@@ -383,13 +385,13 @@ function ExplorePage() {
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  title={`보유 하트: ${hearts}개 (대화 전송당 1개 소진)`}
+                  title={`보유 재화: ${hearts}개 (대화 전송당 1개 소진)`}
                   onClick={() => setAttendanceOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-1.5 text-xs font-semibold text-sky-300 shadow-xs hover:bg-sky-500/20 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full border border-rose-glow/40 bg-rose-glow/10 px-2.5 py-1.5 text-xs font-semibold text-rose-glow shadow-xs hover:bg-rose-glow/20 transition-colors"
                 >
-                  <Heart className="size-3 fill-blue-600 text-blue-600" />
+                  <Zap className="size-3 fill-rose-glow text-rose-glow" />
                   <span>{hearts}개</span>
-                  <span className="text-sky-400 font-bold">+</span>
+                  <span className="text-rose-glow font-bold">+</span>
                 </button>
                 <Button
                   variant="outline"
@@ -405,9 +407,6 @@ function ExplorePage() {
           </div>
         </div>
 
-        <h1 className="mt-3 font-display text-xl font-bold leading-snug">
-          오늘 밤, <span className="text-gradient-rose">누구와 사랑에 빠질까요?</span>
-        </h1>
       </header>
 
       <div className="px-4 pb-3 space-y-2.5">

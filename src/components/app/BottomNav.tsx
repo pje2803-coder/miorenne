@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Compass, MessageCircleHeart, MoonStar, PenLine, UserRound } from "lucide-react";
+import { BookOpen, MessageCircleHeart, MoonStar, PenLine, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { to: "/", label: "탐색하기", icon: Compass },
-  { to: "/chats", label: "채팅하기", icon: MessageCircleHeart },
-  { to: "/readings", label: "타로·리딩", icon: MoonStar },
-  { to: "/create", label: "창작하기", icon: PenLine },
+  { to: "/", label: "작품보기", icon: BookOpen },
+  { to: "/chats", label: "대화하기", icon: MessageCircleHeart },
+  { to: "/readings", label: "준비중", icon: MoonStar },
+  { to: "/create", label: "나도작가", icon: PenLine },
   { to: "/my", label: "마이페이지", icon: UserRound },
 ] as const;
 
