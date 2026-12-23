@@ -392,7 +392,7 @@ function MyPage() {
                     size="sm"
                     variant="outline"
                     onClick={() => setAttendanceOpen(true)}
-                    className="h-6 rounded-full border-sky-500/40 bg-sky-500/10 px-2.5 text-[11px] text-sky-300 hover:bg-sky-500/20"
+                    className="h-6 rounded-full border-rose-glow/40 bg-rose-glow/10 px-2.5 text-[11px] text-rose-glow hover:bg-rose-glow/20"
                   >
                     🎁 충전하기
                   </Button>
@@ -409,7 +409,7 @@ function MyPage() {
 
               {user.role === "creator" ? (
                 <div className="rounded-xl border border-rose-glow/30 bg-rose-glow/5 p-3 text-xs leading-relaxed flex items-start gap-2.5">
-                  <ShieldCheck className="size-4 shrink-0 text-blue-500 mt-0.5" />
+                  <ShieldCheck className="size-4 shrink-0 text-rose-glow mt-0.5" />
                   <div>
                     <p className="font-semibold text-rose-glow">창작자(작가) 권한 활성화됨</p>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -447,7 +447,7 @@ function MyPage() {
                       게스트(손님) 이용 중
                     </h3>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-glow">
-                      <Heart className="size-3.5 fill-rose-glow text-blue-600" />
+                      <Heart className="size-3.5 fill-rose-glow text-rose-glow" />
                       남은 하트 {hearts}개
                     </span>
                   </div>
@@ -1067,7 +1067,7 @@ function MyPage() {
       {reports.length > 0 && (
         <section className="space-y-5 px-5 py-6 border-t border-border/40">
           <div className="flex items-center gap-2">
-            <Flag className="size-4 text-blue-600" />
+            <Flag className="size-4 text-rose-glow" />
             <h2 className="font-display text-lg font-bold">신고 내역</h2>
             <span className="text-sm text-muted-foreground">{reports.length}건</span>
           </div>
@@ -1077,7 +1077,7 @@ function MyPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${r.type === "chat" ? "border-sky-500/40 bg-sky-500/10 text-sky-400" : "border-rose-glow/40 bg-rose-glow/10 text-blue-500"}`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${r.type === "chat" ? "border-rose-glow/30 bg-rose-glow/10 text-rose-glow/80" : "border-rose-glow/40 bg-rose-glow/10 text-rose-glow"}`}>
                         {r.type === "chat" ? "채팅 메시지" : "작품"}
                       </span>
                       <span className="text-[10px] text-muted-foreground">

@@ -1095,7 +1095,7 @@ function ChatRoom({ work, chatId, choosePersonaAtEntry, greetingIndex = 1 }: { w
                             tooltip="의견 보내기"
                             label="의견 보내기"
                             onClick={() => window.open("mailto:blueroseromanse@gmail.com?subject=의견%20보내기&body=" + encodeURIComponent(`메시지 내용: ${m.content.slice(0, 200)}`), "_blank")}
-                            className={cn("size-7 text-sky-400/60 hover:text-sky-500 hover:bg-sky-500/10")}
+                            className={cn("size-7 text-rose-glow/60 hover:text-rose-glow hover:bg-rose-glow/10")}
                           >
                             <MessageCircle className="size-3.5" />
                           </MessageAction>

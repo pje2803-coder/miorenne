@@ -100,7 +100,7 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
       <DialogContent className="max-w-lg max-h-[85dvh] overflow-y-auto border-rose-glow/30 bg-popover">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base font-bold">
-            <Heart className="size-4 fill-blue-500 text-blue-500" />
+            <Heart className="size-4 fill-rose-glow text-rose-glow" />
             재화관리
             <span className="ml-auto text-[10px] font-normal rounded-full bg-rose-glow/20 border border-rose-glow/40 px-2 py-0.5 text-rose-glow">
               관리자 전용
@@ -148,7 +148,7 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
               <div>
                 <p className="text-xs text-muted-foreground">전체 보유 하트 합계</p>
                 <p className="text-2xl font-bold text-rose-glow tabular-nums">
-                  <Heart className="inline size-4 fill-blue-500 text-blue-500 mr-1 mb-0.5" />
+                  <Heart className="inline size-4 fill-rose-glow text-rose-glow mr-1 mb-0.5" />
                   {grandTotal.toLocaleString()}개
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function CurrencyManager({ open, onOpenChange }: CurrencyManagerProps) {
                 [
                   { key: "attendance", label: "출첵 광고", icon: <Sparkles className="size-3" />, count: attendStat?.total ?? 0 },
                   { key: "ad", label: "광고형 충전", icon: <Gift className="size-3" />, count: adStat?.total ?? 0 },
-                  { key: "paid", label: "직접 충전", icon: <Heart className="size-3 fill-blue-500 text-blue-500" />, count: paidStat?.total ?? 0 },
+                  { key: "paid", label: "직접 충전", icon: <Heart className="size-3 fill-rose-glow text-rose-glow" />, count: paidStat?.total ?? 0 },
                 ] as const
               ).map((t) => (
                 <button

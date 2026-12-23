@@ -128,7 +128,7 @@ export function AttendanceModal({
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-semibold flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-blue-500" />
+                    <Sparkles className="size-3.5 text-rose-glow" />
                     오늘 출석체크
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">하루 1회 · 광고 시청 후 +{ATTENDANCE_REWARD}회 충전</p>

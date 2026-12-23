@@ -844,7 +844,7 @@ export function WorkForm({
             <div className="flex items-center justify-between gap-4 rounded-2xl border border-lavender/20 bg-card/60 p-4">
               <div>
                 <Label htmlFor="work-pinned" className="text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
-                  <Pin className="size-3.5 text-blue-500" />
+                  <Pin className="size-3.5 text-rose-glow" />
                   <span>탐색하기 상단 고정</span>
                 </Label>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">

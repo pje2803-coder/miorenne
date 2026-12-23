@@ -315,9 +315,9 @@ export function WorkDetailDrawer({
                 <button
                   type="button"
                   onClick={() => actions.toggleLike(safeWork.id)}
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-colors ${safeWork.liked ? "border-rose-glow/60 bg-rose-glow/15 text-blue-500" : "border-border bg-card text-muted-foreground hover:text-blue-500"}`}
+                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-colors ${safeWork.liked ? "border-rose-glow/60 bg-rose-glow/15 text-rose-glow" : "border-border bg-card text-muted-foreground hover:text-rose-glow"}`}
                 >
-                  <Heart className={`size-6 transition-all ${safeWork.liked ? "fill-rose-glow text-blue-600 scale-110" : ""}`} />
+                  <Heart className={`size-6 transition-all ${safeWork.liked ? "fill-rose-glow text-rose-glow scale-110" : ""}`} />
                 </button>
                 <Button
                   variant="rose"

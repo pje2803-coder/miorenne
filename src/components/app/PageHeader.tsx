@@ -28,7 +28,7 @@ export function PageHeader({
               title={isCreator ? "창작자 계정 (무제한)" : `보유 하트: ${hearts}개`}
               className="flex items-center gap-1 rounded-full border border-rose-glow/30 bg-rose-glow/10 px-2.5 py-1 text-xs font-semibold text-rose-glow shrink-0 shadow-xs"
             >
-              <Heart className="size-3.5 fill-rose-glow text-blue-600" />
+              <Heart className="size-3.5 fill-rose-glow text-rose-glow" />
               <span>{isCreator ? "무제한" : `${hearts}개`}</span>
             </div>
           )}
