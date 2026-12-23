@@ -506,13 +506,18 @@ export function loadState(): AppState {
   }
   for (const official of OFFICIAL_WORKS) {
     if (!worksById.has(official.id)) worksById.set(official.id, official);
+    // localStorage에 저장된 수정본(isNew, isRecommended 등)을 official 원본보다 우선
+    else {
+      const stored = worksById.get(official.id)!;
+      worksById.set(official.id, { ...official, ...stored, avatar: stored.avatar || official.avatar });
+    }
   }
 
   // 비공개 작품 정리: 이전 버전에서 official.ts로 seeded된 비공개 작품 제거
   const PUBLIC_IDS = new Set([
-    "work-mx2tz8fp-8yj55c", "work-mwt0b0o5-935job", "work-mwkass1q-zzhf1j",
-    "work-mwsw2eua-jjopar", "work-mwsvwzha-pusxgn", "work-mwkaykgz-p7987f",
-    "work-mwsvjt5u-podzd1", "work-mwsvr61a-517bvu",
+    "work-mwkexjgq-wffrgz", "work-mwkfuqs9-hq2ln5", "work-mwkcur3u-brheit",
+    "work-mwkdxn5a-4830i2", "work-mwkffa72-gv2i0k", "work-mwlm9v19-sufka6",
+    "work-mwlsas09-jv87fz", "work-mwk5wnr5-5vbjby",
     "sample-moonlit-contract", "sample-bluemoon-bar",
   ]);
   for (const [id, work] of worksById.entries()) {
