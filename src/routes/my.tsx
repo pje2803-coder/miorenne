@@ -942,29 +942,27 @@ function MyPage() {
                         </button>
                         {/* 공식이 아닐 때만 뱃지 수정 Input 표시 */}
                         {!w.isOfficial && (
-                          <>
-                            <Input
-                              aria-label="카드 상단 뱃지 텍스트"
-                              value={w.customBadge ?? ""}
-                              onChange={(e) => {
-                                actions.saveWork({ ...w, customBadge: e.target.value });
-                              }}
-                              placeholder="내 작품"
-                              className="h-7 w-24 text-[11px] px-2 py-0"
-                              title="카드 상단 뱃지 텍스트 변경"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                actions.saveWork({ ...w });
-                                toast.success("저장했어요.");
-                              }}
-                              className="h-7 rounded-full border border-rose-glow/50 bg-rose-glow/15 text-rose-glow px-2.5 text-[11px] font-semibold hover:bg-rose-glow/25 transition-colors"
-                            >
-                              저장
-                            </button>
-                          </>
+                          <Input
+                            aria-label="카드 상단 뱃지 텍스트"
+                            value={w.customBadge ?? ""}
+                            onChange={(e) => {
+                              actions.saveWork({ ...w, customBadge: e.target.value });
+                            }}
+                            placeholder="내 작품"
+                            className="h-7 w-24 text-[11px] px-2 py-0"
+                            title="카드 상단 뱃지 텍스트 변경"
+                          />
                         )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            actions.saveWork({ ...w });
+                            toast.success("저장했어요.");
+                          }}
+                          className="h-7 rounded-full border border-rose-glow/50 bg-rose-glow/15 text-rose-glow px-2.5 text-[11px] font-semibold hover:bg-rose-glow/25 transition-colors"
+                        >
+                          저장
+                        </button>
                       </div>
                       <p className="truncate text-xs text-muted-foreground">{w.characterName}</p>
                     </div>
