@@ -342,7 +342,7 @@ function ExplorePage() {
       <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.svg" alt="MIORENNE" className="h-20 w-auto drop-shadow-md" />
+          <img src="/logo.png" alt="MIORENNE" className="h-20 w-auto drop-shadow-md" style={{mixBlendMode: "screen"}} />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
