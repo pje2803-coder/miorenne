@@ -64,7 +64,9 @@ export const Route = createFileRoute("/")({
 function ExplorePage() {
   const { works, chats, hydrated } = useAppState();
   const { isAdmin: _isAdmin, user, isCreator, hearts, isAdultVerified } = useAuth();
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(() =>
+    typeof window !== "undefined" ? isAdminModeEnabled() && (getCurrentUser()?.role === "creator") : false
+  );
   useEffect(() => {
     const check = () => setIsAdmin(isAdminModeEnabled() && getCurrentUser()?.role === "creator");
     check();

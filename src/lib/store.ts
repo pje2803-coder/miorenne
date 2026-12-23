@@ -603,14 +603,8 @@ function getState(): AppState {
 
 function persist(next: AppState, prev: AppState) {
   try {
-    if (next.works !== prev.works) {
-      // official 작품은 avatar(Base64)를 제외하고 저장 — 용량 절약
-      const OFFICIAL_IDS = new Set(OFFICIAL_WORKS.map(w => w.id));
-      const toSave = next.works.map(w =>
-        OFFICIAL_IDS.has(w.id) ? { ...w, avatar: "preset:rose" } : w
-      );
-      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(toSave));
-    }
+    if (next.works !== prev.works)
+      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(next.works));
     if (next.deletedIds !== prev.deletedIds)
       localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(next.deletedIds));
     if (next.chats !== prev.chats)
