@@ -51,7 +51,7 @@ const USERS_STORAGE_KEY = "miorenne.users.v1";
 const CURRENT_USER_STORAGE_KEY = "miorenne.auth.current-user.v1";
 const GUEST_HEARTS_STORAGE_KEY = "miorenne.guest-hearts.v1";
 const GUEST_FREE_HEARTS_STORAGE_KEY = "miorenne.guest-free-hearts.v1";
-const AUTH_EVENT_KEY = "velvet:auth-change";
+const AUTH_EVENT_KEY = "miorenne:auth-change";
 
 /** 만료된 무료 하트 제거 */
 function cleanExpiredFreeHearts(batches: FreeHeartBatch[] | undefined): FreeHeartBatch[] {
