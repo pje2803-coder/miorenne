@@ -6,7 +6,7 @@ const TABS = [
   { to: "/", label: "작품보기", icon: BookOpen },
   { to: "/chats", label: "대화하기", icon: MessageCircleHeart },
   { to: "/readings", label: "준비중", icon: MoonStar },
-  { to: "/create", label: "나도작가", icon: PenLine },
+  { to: "/create", label: "작품쓰기", icon: PenLine },
   { to: "/my", label: "마이페이지", icon: UserRound },
 ] as const;
 

@@ -115,7 +115,7 @@ function ChatsPage() {
 
   return (
     <main className="pb-28">
-      <PageHeader title="채팅하기" subtitle="그 사람은 아직 당신을 기다리고 있어요" />
+      <PageHeader title="대화하기" subtitle="그 사람은 아직 당신을 기다리고 있어요" />
       {hydrated && rows.length === 0 ? (
         <div className="flex flex-col items-center px-8 pt-24 text-center">
           <div className="flex size-16 items-center justify-center rounded-full bg-accent text-accent-foreground">

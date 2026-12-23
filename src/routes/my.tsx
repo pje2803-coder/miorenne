@@ -359,7 +359,7 @@ function MyPage() {
                       )}
                       {user.role === "creator" ? (
                         <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-amber-500 text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
-                          <Sparkles className="size-3 mr-1 inline" /> 공식 작가
+                          <Sparkles className="size-3 mr-1 inline" /> 렌느 작가
                         </Badge>
                       ) : (
                         <Badge variant="outline" className="shrink-0 text-muted-foreground text-[10px] px-2 py-0.5">독자 회원</Badge>
@@ -400,8 +400,8 @@ function MyPage() {
               )}
               {user.role === "creator" && (
                 <div className="flex items-center gap-1.5">
-                  <Heart className="size-3.5 fill-rose-glow text-blue-600" />
-                  <span className="text-xs font-semibold text-rose-glow">하트 무제한</span>
+                  <Heart className="size-3.5 fill-rose-glow text-rose-glow" />
+                  <span className="text-xs font-semibold text-rose-glow">⚡ 재화 무제한</span>
                 </div>
               )}
 
@@ -953,7 +953,16 @@ function MyPage() {
                               className="h-7 w-24 text-[11px] px-2 py-0"
                               title="카드 상단 뱃지 텍스트 변경"
                             />
-                            <span className="text-[10px] text-muted-foreground">뱃지</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                actions.saveWork({ ...w });
+                                toast.success("저장했어요.");
+                              }}
+                              className="h-7 rounded-full border border-rose-glow/50 bg-rose-glow/15 text-rose-glow px-2.5 text-[11px] font-semibold hover:bg-rose-glow/25 transition-colors"
+                            >
+                              저장
+                            </button>
                           </>
                         )}
                       </div>
@@ -968,7 +977,7 @@ function MyPage() {
                         actions.toggleWorkPin(w.id);
                         toast.success(w.isPinned ? "작품 고정을 해제했어요." : "작품을 상단에 고정했어요! 📌");
                       }}
-                      className={w.isPinned ? "text-blue-500 hover:text-rose-glow" : "text-muted-foreground hover:text-foreground"}
+                      className={w.isPinned ? "text-rose-glow hover:text-rose-glow/70" : "text-muted-foreground hover:text-foreground"}
                     >
                       <Pin className="size-4" />
                     </Button>
