@@ -550,7 +550,7 @@ function ExplorePage() {
         </div>
         )}
 
-        {showCategoryFilters && (
+        {(
         <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-border/50">          <button
             type="button"
             onClick={() => setSelectedCategory("all")}
@@ -940,7 +940,7 @@ function WorkCard({
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
       className={`group relative aspect-[3/4] overflow-hidden rounded-2xl text-left shadow-card ring-1 ring-border transition-all select-none ${
         isReorderMode
-          ? "animate-wiggle ring-2 ring-blue-600/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
+          ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
           : "animate-rise"
       }`}
     >
@@ -972,7 +972,7 @@ function WorkCard({
         {/* 작품 신고 블러 오버레이 */}
         {isWorkBlurred && !showBlurred && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-black/60 backdrop-blur-sm rounded-2xl">
-            <span className="rounded-full bg-blue-700/90 px-2.5 py-1 text-[10px] font-bold text-white flex items-center gap-1 shadow">
+            <span className="rounded-full bg-rose-glow/90 px-2.5 py-1 text-[10px] font-bold text-white flex items-center gap-1 shadow">
               <Flag className="size-3" /> 신고 처리된 작품
             </span>
             <button

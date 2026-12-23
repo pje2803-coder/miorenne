@@ -314,7 +314,7 @@ function MyPage() {
                             key={p.key}
                             type="button"
                             onClick={() => { updateAvatar(`preset:${p.key}`); setShowAvatarPicker(false); toast.success("프로필 사진이 변경됐어요."); }}
-                            className="overflow-hidden rounded-full border-2 border-transparent hover:border-blue-500 transition-colors"
+                            className="overflow-hidden rounded-full border-2 border-transparent hover:border-rose-glow transition-colors"
                           >
                             <img src={p.src} alt={p.label} className="size-8 object-cover" />
                           </button>
@@ -358,7 +358,7 @@ function MyPage() {
                         </button>
                       )}
                       {user.role === "creator" ? (
-                        <Badge className="shrink-0 bg-gradient-to-r from-blue-600 to-amber-500 text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
+                        <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-amber-500 text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
                           <Sparkles className="size-3 mr-1 inline" /> 공식 작가
                         </Badge>
                       ) : (
@@ -385,7 +385,7 @@ function MyPage() {
               {/* 행 2: 보유 하트 + 충전하기 */}
               {user.role !== "creator" && (
                 <div className="flex items-center gap-2">
-                  <Heart className="size-3.5 shrink-0 fill-rose-glow text-blue-600" />
+                  <Heart className="size-3.5 shrink-0 fill-rose-glow text-rose-glow" />
                   <span className="text-xs font-semibold text-rose-glow">보유 하트 {hearts}개</span>
                   <Button
                     type="button"
