@@ -1,0 +1,23 @@
+{
+  "name": "BLUE ROSE",
+  "short_name": "BLUE ROSE",
+  "description": "로맨스 AI 채팅",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140c0e",
+  "theme_color": "#140c0e",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

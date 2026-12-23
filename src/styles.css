@@ -1,0 +1,222 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@source "../node_modules/streamdown/dist/*.js";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Miorenne — warm dark with dusty rose and cream accents. */
+
+@theme inline {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-rose-glow: var(--rose-glow);
+  --color-lavender: var(--lavender);
+  --color-nav: var(--nav);
+  --color-chat-user: var(--chat-user);
+  --color-chat-user-foreground: var(--chat-user-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root,
+.dark {
+  --radius: 0.875rem;
+  --background: oklch(0.11 0.012 20);
+  --foreground: oklch(0.95 0.008 30);
+  --card: oklch(0.155 0.015 20);
+  --card-foreground: oklch(0.95 0.008 30);
+  --popover: oklch(0.14 0.012 20);
+  --popover-foreground: oklch(0.95 0.008 30);
+  --primary: #C4848A;
+  --primary-foreground: #ffffff;
+  --rose-glow: #C4848A;
+  --lavender: #E8C9B0;
+  --secondary: oklch(0.19 0.015 20);
+  --secondary-foreground: oklch(0.92 0.01 30);
+  --muted: oklch(0.18 0.012 20);
+  --muted-foreground: oklch(0.68 0.018 25);
+  --accent: oklch(0.22 0.03 20);
+  --accent-foreground: #F5EFE6;
+  --destructive: #A8686E;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.26 0.018 20);
+  --input: oklch(0.28 0.018 20);
+  --ring: #C4848A;
+  --nav: oklch(0.10 0.012 20 / 0.9);
+  --chat-user: #C4848A;
+  --chat-user-foreground: #ffffff;
+
+  --gradient-rose: linear-gradient(135deg, var(--primary), var(--lavender));
+  --gradient-veil: linear-gradient(to top, oklch(0.08 0.01 20 / 0.97) 0%, oklch(0.08 0.01 20 / 0.55) 45%, transparent 75%);
+  --gradient-aura: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 70%);
+  --shadow-rose: 0 12px 32px -12px color-mix(in oklab, var(--primary) 70%, transparent);
+  --shadow-card: 0 18px 40px -20px oklch(0 0 0 / 0.8);
+
+  --chart-1: #C4848A;
+  --chart-2: #E8C9B0;
+  --chart-3: #F5EFE6;
+  --chart-4: oklch(0.62 0.06 30);
+  --chart-5: oklch(0.55 0.04 20);
+  --sidebar: oklch(0.14 0.012 20);
+  --sidebar-foreground: oklch(0.95 0.008 30);
+  --sidebar-primary: #C4848A;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.22 0.03 20);
+  --sidebar-accent-foreground: #F5EFE6;
+  --sidebar-border: oklch(0.26 0.018 20);
+  --sidebar-ring: #C4848A;
+}
+
+@utility bg-gradient-rose {
+  background-image: var(--gradient-rose);
+}
+@utility bg-gradient-veil {
+  background-image: var(--gradient-veil);
+}
+@utility bg-aura {
+  background-image: var(--gradient-aura);
+}
+@utility shadow-rose {
+  box-shadow: var(--shadow-rose);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility text-gradient-rose {
+  background-image: var(--gradient-rose);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility animate-rise {
+  animation: rise-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes icon-wiggle {
+  0% {
+    transform: rotate(-0.8deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(0.8deg) scale(0.98);
+  }
+  100% {
+    transform: rotate(-0.8deg) scale(0.98);
+  }
+}
+@utility animate-wiggle {
+  animation: icon-wiggle 0.28s ease-in-out infinite alternate;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all;
+  }
+}
+
+/* ── 채팅 글자 크기 CSS 변수 ──────────────────────────────────── */
+/* 루트 div에서 --chat-font-size 를 설정하면 모든 말풍선 텍스트에 적용됨 */
+[style*="--chat-font-size"] .is-assistant,
+[style*="--chat-font-size"] .is-user {
+  font-size: var(--chat-font-size, 16px);
+}
+
+/* ── Capacitor / Android 모바일 최적화 ───────────────────────────────────── */
+
+/* 텍스트 드래그 선택 차단 (input/textarea/[contenteditable] 제외) */
+*:not(input):not(textarea):not([contenteditable]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input,
+textarea,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 길게 눌러서 뜨는 컨텍스트 메뉴 차단 */
+*:not(input):not(textarea):not(a) {
+  -webkit-touch-callout: none;
+}
+
+/* 상태바(Status Bar) safe-area 여백 */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  /* 하단은 BottomNav가 pb-safe 처리 중이므로 body에서는 제외 */
+}

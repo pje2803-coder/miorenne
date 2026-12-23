@@ -1,0 +1,11 @@
+# Roadmap
+- [x] Form text never lost when switching image tabs / uploading; live autosave of 창작하기 draft + '작성 내용 비우기'
+- [x] Chat room: '+ 새 대화' (keeps old chats), small '*행동*' / '"대사"' buttons right above the input (fix caret placement)
+- [x] Chat input: on phones/touch Enter = new line, send only via send button; PC Shift+Enter = new line
+- [x] My page: ONE API key field + recommended-model dropdown (replaces the 3-key slots)
+- [x] Form: '첫 이야기(도입부)' big textarea, new '사용자에게 보이는 캐릭터 정보' field shown in detail popup
+- [x] Replace preset avatars 1,2 with new images (keep old 2 samples — user said don't delete them)
+- [x] 5 official code-fixed works (서이준, 강도윤, 한태오, 백시우, 유하진)
+- [x] Detail popup: compact ~170px banner image (object-cover object-top), 14–15px text, title/tagline/first story visible at once — NO new images
+- [x] Chat bubbles: long-press 0.5s copies whole message + toast '메시지가 복사되었습니다.'; small copy icon bottom-right of character bubbles
+- [x] Tests, memory, verify, commit
