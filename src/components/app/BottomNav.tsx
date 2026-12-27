@@ -1,13 +1,13 @@
-import { Link, useRouterState } from "@tanstack/react-router";
 import { BookOpen, MessageCircleHeart, MoonStar, PenLine, UserRound } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { to: "/", label: "작품보기", icon: BookOpen },
-  { to: "/chats", label: "대화하기", icon: MessageCircleHeart },
-  { to: "/readings", label: "준비중", icon: MoonStar },
-  { to: "/create", label: "작품쓰기", icon: PenLine },
-  { to: "/my", label: "마이페이지", icon: UserRound },
+  { to: "/", label: "탐색", icon: BookOpen },
+  { to: "/chats", label: "대화", icon: MessageCircleHeart },
+  { to: "/readings", label: "리딩", icon: MoonStar },
+  { to: "/create", label: "창작", icon: PenLine },
+  { to: "/my", label: "마이", icon: UserRound },
 ] as const;
 
 export function BottomNav() {
@@ -18,9 +18,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-border bg-nav backdrop-blur-xl pb-safe"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-border/40 bg-nav/95 backdrop-blur-2xl pb-safe"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-5 px-2 py-1">
         {TABS.map(({ to, label, icon: Icon }) => {
           const active =
             to === "/"
@@ -29,18 +29,25 @@ export function BottomNav() {
                 pathname.startsWith(`${to}/`) ||
                 (to === "/create" && pathname.startsWith("/edit/"));
           const contents = (
-            <>
-              {active && (
-                <span className="absolute top-0 h-0.5 w-8 rounded-full bg-gradient-rose shadow-rose" />
-              )}
-              <Icon className="size-[22px]" strokeWidth={active ? 2.2 : 1.7} />
-              {label}
-            </>
+            <div className={cn(
+              "flex flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl transition-all duration-200",
+              active
+                ? "bg-primary/15"
+                : "hover:bg-white/5"
+            )}>
+              <Icon
+                className={cn("size-5 transition-colors", active ? "text-primary" : "text-muted-foreground")}
+                strokeWidth={active ? 2.4 : 1.6}
+              />
+              <span className={cn(
+                "text-[9px] font-semibold tracking-wide transition-colors",
+                active ? "text-primary" : "text-muted-foreground/70"
+              )}>
+                {label}
+              </span>
+            </div>
           );
-          const className = cn(
-            "relative flex h-16 flex-col items-center justify-center gap-1 px-0.5 text-center text-[9px] font-medium leading-tight transition-colors sm:text-[11px]",
-            active ? "text-rose-glow" : "text-muted-foreground hover:text-foreground",
-          );
+          const className = "relative flex items-center justify-center";
           return (
             <li key={to}>
               {to === "/readings" ? (
