@@ -149,8 +149,8 @@ function WorkDetailPage() {
         <h1 className="font-display text-xl font-bold leading-snug text-foreground">
           {safeWork.title}
         </h1>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-accent-foreground">
-          <Heart className="size-3.5 fill-current" /> {safeWork.characterName}
+        <p className="mt-1 text-sm text-accent-foreground">
+          {safeWork.characterName}
         </p>
       </div>
 
