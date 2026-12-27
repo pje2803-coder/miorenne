@@ -710,7 +710,7 @@ function ExplorePage() {
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
             <div className="px-4 mb-2">
               <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase">✦ 추천작</p>
-              <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-hide snap-x snap-mandatory">
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
                   return (
@@ -718,17 +718,17 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-36 aspect-[2/3] rounded-2xl overflow-hidden snap-start ring-1 ring-primary/30 shadow-lg"
+                      className="relative shrink-0 w-48 aspect-[2/3] rounded-3xl overflow-hidden snap-start ring-1 ring-primary/40 shadow-xl"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
                       ) : (
                         <div className="absolute inset-0 bg-gradient-rose" />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-2">
-                        <p className="text-[9px] font-semibold tracking-widest uppercase text-primary/90">{w.characterName}</p>
-                        <p className="text-[11px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-3">
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-primary">{w.characterName}</p>
+                        <p className="text-[13px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -1070,8 +1070,8 @@ function WorkCard({
           )}
         </span>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
-          <p className="truncate text-[10px] font-semibold tracking-widest uppercase text-primary/90">{work.characterName}</p>
-          <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug text-white line-clamp-2">
+          <p className="truncate text-[10px] font-bold tracking-widest uppercase text-primary/90">{work.characterName}</p>
+          <h2 className="mt-0.5 font-display text-[15px] font-bold leading-snug text-white line-clamp-2">
             {work.title}
           </h2>
           <p className="mt-0.5 text-[10px] leading-snug text-white/60 line-clamp-1">
