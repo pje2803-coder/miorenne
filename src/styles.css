@@ -70,10 +70,10 @@
   --card-foreground: oklch(0.95 0.008 30);
   --popover: oklch(0.15 0.018 20);
   --popover-foreground: oklch(0.95 0.008 30);
-  --primary: #C4848A;
+  --primary: #8B7EC8;
   --primary-foreground: #ffffff;
-  --rose-glow: #C4848A;
-  --lavender: #E8C9B0;
+  --rose-glow: #A99FD8;
+  --lavender: #E8E4F5;
   --secondary: oklch(0.19 0.015 20);
   --secondary-foreground: oklch(0.92 0.01 30);
   --muted: oklch(0.18 0.012 20);
