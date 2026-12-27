@@ -706,6 +706,36 @@ function ExplorePage() {
         </>
       ) : (
         <>
+          {/* 추천작 슬라이더 */}
+          {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
+            <div className="px-4 mb-2">
+              <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase">✦ 추천작</p>
+              <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-hide snap-x snap-mandatory">
+                {filteredWorks.filter(w => w.isRecommended).map((w) => {
+                  const src = resolveAvatar(w.avatar);
+                  return (
+                    <button
+                      key={w.id}
+                      type="button"
+                      onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
+                      className="relative shrink-0 w-36 aspect-[2/3] rounded-2xl overflow-hidden snap-start ring-1 ring-primary/30 shadow-lg"
+                    >
+                      {src ? (
+                        <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
+                      ) : (
+                        <div className="absolute inset-0 bg-gradient-rose" />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-2">
+                        <p className="text-[9px] font-semibold tracking-widest uppercase text-primary/90">{w.characterName}</p>
+                        <p className="text-[11px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           {officialList.length > 0 && (
             <>
               <SectionTitle
@@ -946,10 +976,10 @@ function WorkCard({
       onMouseUp={cancelLongPress}
       onMouseLeave={cancelLongPress}
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
-      className={`group relative aspect-[3/4] overflow-hidden rounded-2xl text-left shadow-card ring-1 ring-border transition-all select-none ${
+      className={`group relative aspect-[3/4] overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
         isReorderMode
           ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
-          : "animate-rise"
+          : "animate-rise hover:ring-primary/40 hover:shadow-lg"
       }`}
     >
       <button
@@ -1039,16 +1069,12 @@ function WorkCard({
             </div>
           )}
         </span>
-        <div className="absolute inset-x-0 bottom-0 p-3">
-          <div className="flex items-center gap-1">
-            <Heart className="size-3 fill-current shrink-0" />
-            <p className="truncate text-[11px] text-accent-foreground flex-1">{work.characterName}</p>
-            {onLike && null}
-          </div>
-          <h2 className="mt-0.5 font-display text-[15px] font-bold leading-snug text-foreground line-clamp-2">
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
+          <p className="truncate text-[10px] font-semibold tracking-widest uppercase text-primary/90">{work.characterName}</p>
+          <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug text-white line-clamp-2">
             {work.title}
           </h2>
-          <p className="mt-1 text-[11px] leading-snug text-muted-foreground line-clamp-2">
+          <p className="mt-0.5 text-[10px] leading-snug text-white/60 line-clamp-1">
             {work.tagline}
           </p>
         </div>
