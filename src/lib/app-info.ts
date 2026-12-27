@@ -4,7 +4,7 @@
  */
 
 /** The service name as displayed in UI, page titles, and social tags. */
-export const APP_NAME = "MIORENNE";
+export const APP_NAME = "Dear Nine";
 
 /** Short tagline used in page <title> elements: "Page · APP_NAME" */
 export const APP_TITLE_SUFFIX = `· ${APP_NAME}`;
