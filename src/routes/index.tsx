@@ -452,11 +452,15 @@ function ExplorePage() {
               onClick={() => setSelectedCategory(selectedCategory === cat ? "all" : cat)}
               className={`h-8 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
                 selectedCategory === cat
-                  ? "border-primary/70 bg-primary/20 text-primary font-semibold shadow-sm"
+                  ? cat === "new"
+                    ? "border-rose-glow bg-rose-glow/20 text-rose-glow font-semibold"
+                    : cat === "recommended"
+                    ? "border-lavender bg-lavender/20 text-lavender font-semibold"
+                    : "border-amber-400 bg-amber-400/20 text-amber-300 font-semibold"
                   : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
               }`}
             >
-              {cat === "new" ? "🌙 신작" : cat === "recommended" ? "✦ 추천작" : "♛ 인기작"}
+              {cat === "new" ? "🌙 신작" : cat === "recommended" ? "✦ 추천작" : "👑 인기작"}
             </button>
           ))}
           <span className="text-border/60 shrink-0 text-xs">|</span>
@@ -529,7 +533,7 @@ function ExplorePage() {
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
                       style={{ width: "220px", flexShrink: 0 }}
-                      className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-2 border-primary/60 shadow-xl"
+                      className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-[3px] border-primary shadow-2xl ring-1 ring-primary/40"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -538,8 +542,8 @@ function ExplorePage() {
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-3">
-                        <p className="text-[10px] font-bold tracking-widest uppercase text-lavender mb-0.5">{w.characterName}</p>
-                        <p className="text-[13px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-[#F5EFE6] mb-0.5">{w.characterName}</p>
+                        <p className="text-[14px] font-bold text-white line-clamp-2 leading-snug drop-shadow-lg">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -852,34 +856,24 @@ function WorkCard({
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
       </button>
 
-      {/* 관리자 토글 버튼 — overflow-hidden 밖, 카드 최상위 div 기준 absolute */}
+      {/* 관리자 토글 버튼 — 카드 하단 가로 한 줄 */}
       {canManage && !isReorderMode && (
-        <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-20">
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
-          >✨신작</button>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-lavender/60"}`}
-          >⭐추천</button>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-rose-glow/60 text-white border-rose-glow/80" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/40"}`}
-          >🔥인기</button>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
-          >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-500/60"}`}
-          >{work.isPinned ? "📌고정" : "📌고정?"}</button>
+        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-center gap-0.5 pb-1 px-1 bg-black/30 backdrop-blur-sm">
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/50 text-zinc-300 border-zinc-600/60"}`}
+          >신작</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-black/50 text-zinc-300 border-zinc-600/60"}`}
+          >추천</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPopular ? "bg-amber-500/80 text-white border-amber-400" : "bg-black/50 text-zinc-300 border-zinc-600/60"}`}
+          >인기</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/50 text-zinc-300 border-zinc-600/60"}`}
+          >{work.isPrivate ? "비공개" : "공개"}</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-black/50 text-zinc-300 border-zinc-600/60"}`}
+          >{work.isPinned ? "고정" : "핀"}</button>
         </div>
       )}
 
