@@ -87,7 +87,6 @@ function ExplorePage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedRating, setSelectedRating] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<"all" | "new" | "recommended" | "popular">("all");
-  const [showAgeFilters, setShowAgeFilters] = useState(false);
   const [attendanceOpen, setAttendanceOpen] = useState(false);
   const attendanceState = useAttendanceState();
   const [termsOpen, setTermsOpen] = useState(false);
@@ -426,99 +425,73 @@ function ExplorePage() {
 
       </header>
 
-      <div className="px-4 pb-3 space-y-2.5">
-        {/* 연령 버튼 + 검색창 한 줄 */}
-        <div className="flex items-center gap-2">
-          {/* 연령 필터 토글 버튼 */}
-          <button
-            type="button"
-            onClick={() => setShowAgeFilters((v) => !v)}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
-              showAgeFilters
-                ? "border-lavender/60 bg-lavender/10 text-lavender"
-                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
-            }`}
-          >
-            연령 ·{" "}
-            <span className="font-semibold text-lavender">
-              {effectiveSelectedRating === null
-                ? "전체"
-                : effectiveSelectedRating === "15"
-                  ? "15세"
-                  : "19세"}
-            </span>
-            <ChevronDown className={`size-3.5 transition-transform ${showAgeFilters ? "rotate-180" : ""}`} />
-          </button>
-
-          {/* 검색창 — 항상 연령 옆에 표시 */}
+      <div className="px-4 pb-3">
+        {/* 필터 한 줄 — 연령 · 분류 · 검색 항상 표시 */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
+          {/* 연령 */}
+          {(["all", "15", "19"] as const).map((r) => (
+            <button
+              key={r}
+              type="button"
+              onClick={() => setSelectedRating(r === "all" ? null : r)}
+              className={`h-8 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                (r === "all" ? effectiveSelectedRating === null : effectiveSelectedRating === r)
+                  ? "border-primary/70 bg-primary/20 text-primary font-semibold shadow-sm"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              {r === "all" ? "전체" : r === "15" ? "15세" : "19세"}
+            </button>
+          ))}
+          <span className="text-border/60 shrink-0 text-xs">|</span>
+          {/* 분류 */}
+          {(["new", "recommended", "popular"] as const).map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(selectedCategory === cat ? "all" : cat)}
+              className={`h-8 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                selectedCategory === cat
+                  ? "border-primary/70 bg-primary/20 text-primary font-semibold shadow-sm"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              {cat === "new" ? "🌙 신작" : cat === "recommended" ? "✦ 추천작" : "♛ 인기작"}
+            </button>
+          ))}
+          <span className="text-border/60 shrink-0 text-xs">|</span>
+          {/* 검색 */}
           {!searchOpen ? (
             <button
               type="button"
               aria-label="검색 열기"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender transition-colors"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
             >
-              <Search className="size-4" />
+              <Search className="size-3.5" />
             </button>
           ) : (
-            <div className="relative flex-1 animate-in fade-in slide-in-from-left-2 duration-200">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <div className="relative flex-1 min-w-[120px] animate-in fade-in duration-150">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
               <Input
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onBlur={() => { if (!query) setSearchOpen(false); }}
                 placeholder="검색"
-                className="h-9 rounded-lg border-border bg-card pl-8 pr-7 text-sm w-40"
+                className="h-8 rounded-lg border-border bg-card pl-7 pr-6 text-xs w-full"
               />
               <button
                 type="button"
                 aria-label="검색 닫기"
                 onClick={() => { setQuery(""); setSearchOpen(false); }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-accent"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-accent"
               >
                 <X className="size-3" />
               </button>
             </div>
           )}
         </div>
-
-        {showAgeFilters && (
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {(["all", "15", "19"] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => setSelectedRating(r === "all" ? null : r)}
-                  className={`h-8 shrink-0 rounded-lg border px-3.5 text-xs font-medium transition-colors ${
-                    (r === "all" ? effectiveSelectedRating === null : effectiveSelectedRating === r)
-                      ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-sm"
-                      : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
-                  }`}
-                >
-                  {r === "all" ? "전체" : r === "15" ? "15세" : "19세"}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 border-t border-border/50 pt-1">
-              {(["all", "new", "recommended", "popular"] as const).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`h-7 shrink-0 rounded-lg border px-3 text-[11px] font-medium transition-colors ${
-                    selectedCategory === cat
-                      ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-xs"
-                      : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
-                  }`}
-                >
-                  {cat === "all" ? "전체 작품" : cat === "new" ? "✨ 신작" : cat === "recommended" ? "⭐ 추천작" : "🔥 인기작"}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* 취향 저격 추천 섹션 */}
@@ -817,7 +790,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[2/3] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
+        className="relative aspect-[1/2] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
       >
         {src ? (
           <img
