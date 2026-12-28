@@ -16,7 +16,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-5xl border-t border-[#C4848A]/30 backdrop-blur-2xl pb-safe"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-2xl border-t border-[#C4848A]/30 backdrop-blur-2xl pb-safe"
       style={{ backgroundColor: "#C4848A" }}
     >
       <ul className="grid grid-cols-4 px-2 py-1">

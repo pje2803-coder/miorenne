@@ -271,7 +271,7 @@ function ExplorePage() {
   const authorList = displayList.filter((w) => !w.isOfficial);
 
   function renderWorkGrid(list: Work[]) {
-    const AD_EVERY = 6; // 카드 6개마다 광고 1개
+    const AD_AFTER = 6; // 카드 6개 후 광고 1개
     const items: React.ReactNode[] = [];
     list.forEach((w, i) => {
       items.push(
@@ -316,14 +316,25 @@ function ExplorePage() {
           } : undefined}
         />
       );
-      // 카드 AD_EVERY개마다 광고 삽입
-      if (!isReorderMode && (i + 1) % AD_EVERY === 0 && i < list.length - 1) {
-        items.push(
-          <AdSlotContainer key={`ad-${w.id}-${i}`} slotType="infeed" />
+    });
+
+    // 광고를 그리드 밖 전체 너비 블록으로 삽입 (AD_AFTER개마다)
+    const result: React.ReactNode[] = [];
+    for (let i = 0; i < items.length; i += AD_AFTER) {
+      result.push(
+        <div key={`grid-${i}`} className="grid grid-cols-3 gap-3">
+          {items.slice(i, i + AD_AFTER)}
+        </div>
+      );
+      if (i + AD_AFTER < items.length) {
+        result.push(
+          <div key={`ad-${i}`} className="col-span-3 w-full">
+            <AdSlotContainer slotType="infeed" />
+          </div>
         );
       }
-    });
-    return items;
+    }
+    return result;
   }
 
   // 취향 추천 작품: 온보딩 장르/성격 키워드와 태그가 겹치는 작품 우선 노출
@@ -521,10 +532,10 @@ function ExplorePage() {
               </span>
             }
           />
-          <section className="grid grid-cols-2 gap-3 px-4">
+          <section className="px-4 space-y-3">
             {!hydrated &&
-              Array.from({ length: 4 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
+              Array.from({ length: 3 }).map((_, i) => (
+                <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
               ))}
             {hydrated && renderWorkGrid(displayList)}
           </section>
@@ -582,10 +593,14 @@ function ExplorePage() {
                   ) : undefined
                 }
               />
-              <section className="grid grid-cols-3 gap-3 px-4">
-                {!hydrated && Array.from({ length: 3 }).map((_, i) => (
-                  <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
-                ))}
+              <section className="px-4 space-y-3">
+                {!hydrated && (
+                  <div className="grid grid-cols-3 gap-3">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
+                    ))}
+                  </div>
+                )}
                 {hydrated && renderWorkGrid([...officialList, ...authorList])}
               </section>
             </>
@@ -801,7 +816,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[1/1] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
+        className="relative aspect-[3/5] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
       >
         {src ? (
           <img
