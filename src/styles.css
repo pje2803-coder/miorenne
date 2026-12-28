@@ -9,7 +9,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Miorenne — warm dark with dusty rose and cream accents. */
+/* Dear Nine — warm dark with dusty rose and cream accents. */
 
 @theme inline {
   --font-sans: "Pretendard Variable", -apple-system, system-ui, sans-serif;

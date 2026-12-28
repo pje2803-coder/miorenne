@@ -1,5 +1,4 @@
 import { Compass, MessageCircleHeart, Sparkles, PenLine, UserRound } from "lucide-react";
-import { Compass, MessageCircleHeart, Sparkles, PenLine, UserRound } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 

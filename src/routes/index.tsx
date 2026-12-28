@@ -63,7 +63,7 @@ export const Route = createFileRoute("/")({
 
 function ExplorePage() {
   const { works, chats, hydrated } = useAppState();
-  const { isAdmin: _isAdmin, user, isCreator, hearts, isAdultVerified } = useAuth();
+  const { isAdmin: _isAdmin, user, isCreator, hearts } = useAuth();
   const [isAdmin, setIsAdmin] = useState(() =>
     typeof window !== "undefined" ? isAdminModeEnabled() && (getCurrentUser()?.role === "creator") : false
   );
@@ -86,7 +86,6 @@ function ExplorePage() {
   const [selectedRating, setSelectedRating] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<"all" | "new" | "recommended" | "popular">("all");
   const [showAgeFilters, setShowAgeFilters] = useState(false);
-  const [showCategoryFilters, setShowCategoryFilters] = useState(false);
   const [attendanceOpen, setAttendanceOpen] = useState(false);
   const attendanceState = useAttendanceState();
   const [termsOpen, setTermsOpen] = useState(false);
@@ -153,7 +152,6 @@ function ExplorePage() {
     if (!hydrated) return [];
     const list = [...official, ...others];
     return list.filter((w) => {
-      if (!isAdmin && !isAdultVerified && (w.ageRating ?? "15") === "19") return false;
       if (w.isPrivate && !isAdmin) return false;
       // Reported works are temporarily blinded for everyone (until the report is withdrawn).
       if (w.isReported && !isAdmin) return false;
@@ -161,7 +159,7 @@ function ExplorePage() {
     });
   }, [official, others, isAdmin, hydrated]);
 
-  const effectiveSelectedRating = !isAdmin && selectedRating === "19" ? null : selectedRating;
+  const effectiveSelectedRating = selectedRating;
 
   const filteredWorks = useMemo(() => {
     let list = visibleWorks;
@@ -267,7 +265,7 @@ function ExplorePage() {
 
   const displayList = isReorderMode && reorderedList.length > 0 ? reorderedList : filteredWorks;
 
-  // 블루로즈(오리지널) 작품 / 작가 작품 분리
+  // 디어나인(오리지널) 작품 / 작가 작품 분리
   const officialList = displayList.filter((w) => w.isOfficial);
   const authorList = displayList.filter((w) => !w.isOfficial);
 
@@ -354,9 +352,9 @@ function ExplorePage() {
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground shadow-sm transition-colors hover:border-rose-glow/60 hover:bg-card"
+              className="inline-flex items-center gap-1 rounded-xl border border-lavender/50 bg-lavender/10 px-3 py-1.5 text-xs text-lavender shadow-sm transition-colors hover:bg-lavender/20"
             >
-              <HelpCircle className="size-3 text-rose-glow" />
+              <HelpCircle className="size-3 text-lavender" />
               작품가이드
             </a>
 
@@ -364,12 +362,12 @@ function ExplorePage() {
               <>
               <Link
                 to="/my"
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-rose-glow/60 transition-colors"
+                className="inline-flex items-center gap-1 rounded-xl border border-lavender/50 bg-lavender/10 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-lavender/70 transition-colors"
               >
                 {user.role === "creator" ? (
                   <>
-                    <PencilLine className="size-3 text-rose-glow" />
-                    <span className="font-semibold text-rose-glow">렌느 작가</span>
+                    <PencilLine className="size-3 text-lavender" />
+                    <span className="font-semibold text-lavender">렌느 작가</span>
                     </>
                 ) : (
                   <>
@@ -382,7 +380,7 @@ function ExplorePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setAttendanceOpen(true)}
-                className="h-8 rounded-full border-rose-glow/40 bg-rose-glow/10 px-3 text-xs text-rose-glow hover:bg-rose-glow/20"
+                className="h-8 rounded-xl border-lavender/50 bg-lavender/10 px-3 text-xs text-lavender hover:bg-lavender/20"
               >
                 ⚡ 재화
               </Button>
@@ -393,19 +391,19 @@ function ExplorePage() {
                   type="button"
                   title={`보유 재화: ${hearts}개 (대화 전송당 1개 소진)`}
                   onClick={() => setAttendanceOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-rose-glow/40 bg-rose-glow/10 px-2.5 py-1.5 text-xs font-semibold text-rose-glow shadow-xs hover:bg-rose-glow/20 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-xl border border-lavender/50 bg-lavender/10 px-2.5 py-1.5 text-xs font-semibold text-lavender shadow-xs hover:bg-lavender/20 transition-colors"
                 >
-                  <Zap className="size-3 fill-rose-glow text-rose-glow" />
+                  <Zap className="size-3 fill-lavender text-lavender" />
                   <span>{hearts}개</span>
-                  <span className="text-rose-glow font-bold">+</span>
+                  <span className="text-lavender font-bold">+</span>
                 </button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAuthOpen(true)}
-                  className="h-8 rounded-full border-rose-glow/40 bg-card/70 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/10 hover:border-rose-glow/70"
+                  className="h-8 rounded-xl border-lavender/50 bg-card/70 px-2.5 text-xs text-lavender hover:bg-lavender/10 hover:border-lavender/70"
                 >
-                  <LogIn className="size-3 mr-0.5 text-rose-glow" />
+                  <LogIn className="size-3 mr-0.5 text-lavender" />
                   로그인
                 </Button>
               </div>
@@ -429,7 +427,7 @@ function ExplorePage() {
               type="button"
               aria-label="검색어 지우기"
               onClick={() => setQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-accent"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted-foreground hover:bg-accent"
             >
               <X className="size-4" />
             </button>
@@ -443,52 +441,24 @@ function ExplorePage() {
             onClick={() => setShowAgeFilters((v) => !v)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
               showAgeFilters
-                ? "border-rose-glow/60 bg-rose-glow/10 text-pink-100"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
+                ? "border-lavender/60 bg-lavender/10 text-lavender"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             연령 ·{" "}
-            <span className="font-semibold text-rose-glow">
-              {effectiveSelectedRating === null
-                ? "전체"
-                : effectiveSelectedRating === "all"
-                  ? "전체이용가"
-                  : effectiveSelectedRating === "15"
-                    ? "15세"
-                    : "19세"}
+            <span className="font-semibold text-lavender">
+              {effectiveSelectedRating === "19" ? "19세" : "전체"}
             </span>
             <ChevronDown className={`size-3.5 transition-transform ${showAgeFilters ? "rotate-180" : ""}`} />
           </button>
-          <button
-            type="button"
-            onClick={() => setShowCategoryFilters((v) => !v)}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
-              showCategoryFilters
-                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
-            }`}
-          >
-            신작 ·{" "}
-            <span className="font-semibold text-rose-glow">
-              {selectedCategory === "all"
-                ? "전체"
-                : selectedCategory === "new"
-                  ? "신작"
-                  : selectedCategory === "recommended"
-                    ? "추천작"
-                    : "인기작"}
-            </span>
-            <ChevronDown className={`size-3.5 transition-transform ${showCategoryFilters ? "rotate-180" : ""}`} />
-          </button>
-
           {/* 키워드 버튼 (같은 줄) */}
           <button
             type="button"
             onClick={() => setShowKeywordFilters((v) => !v)}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
               showKeywordFilters || selectedKeywords.length > 0
-                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
+                ? "border-lavender/60 bg-lavender/10 text-lavender"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             🏷️ 키워드{selectedKeywords.length > 0 ? ` · ${selectedKeywords.length}개 선택` : ""}
@@ -505,54 +475,30 @@ function ExplorePage() {
           )}
         </div>
 
-        {showAgeFilters && (
+{showAgeFilters && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setSelectedRating(null)}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
+            className={`h-8 shrink-0 rounded-xl border px-3.5 text-xs font-medium transition-colors ${
               effectiveSelectedRating === null
-                ? "border-rose-glow/60 bg-rose-glow/20 text-pink-100 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-sm"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             전체
           </button>
           <button
             type="button"
-            onClick={() => setSelectedRating("all")}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              effectiveSelectedRating === "all"
-                ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-emerald-400/40 hover:text-emerald-200"
+            onClick={() => setSelectedRating("19")}
+            className={`h-8 shrink-0 rounded-xl border px-3.5 text-xs font-medium transition-colors ${
+              effectiveSelectedRating === "19"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-sm"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
-            전체이용가
+            19세
           </button>
-          <button
-            type="button"
-            onClick={() => setSelectedRating("15")}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              effectiveSelectedRating === "15"
-                ? "border-amber-400/60 bg-amber-500/20 text-amber-200 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-amber-400/40 hover:text-amber-200"
-            }`}
-          >
-            15세
-          </button>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => setSelectedRating("19")}
-              className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-                effectiveSelectedRating === "19"
-                  ? "border-purple-400/60 bg-purple-500/20 text-purple-200 font-semibold shadow-sm"
-                  : "border-border bg-card text-muted-foreground hover:border-purple-400/40 hover:text-purple-200"
-              }`}
-            >
-              19세
-            </button>
-          )}
         </div>
         )}
 
@@ -560,10 +506,10 @@ function ExplorePage() {
         <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-border/50">          <button
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
+            className={`h-7 shrink-0 rounded-xl border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "all"
-                ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             전체 작품
@@ -571,10 +517,10 @@ function ExplorePage() {
           <button
             type="button"
             onClick={() => setSelectedCategory("new")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
+            className={`h-7 shrink-0 rounded-xl border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "new"
-                ? "border-rose-glow/60 bg-rose-glow/20 text-foreground font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             ✨ 신작
@@ -582,10 +528,10 @@ function ExplorePage() {
           <button
             type="button"
             onClick={() => setSelectedCategory("recommended")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
+            className={`h-7 shrink-0 rounded-xl border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "recommended"
-                ? "border-amber-400/60 bg-amber-500/20 text-amber-200 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-amber-300/40 hover:text-amber-100"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             ⭐ 추천작
@@ -593,10 +539,10 @@ function ExplorePage() {
           <button
             type="button"
             onClick={() => setSelectedCategory("popular")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
+            className={`h-7 shrink-0 rounded-xl border px-3 text-[11px] font-medium transition-colors ${
               selectedCategory === "popular"
-                ? "border-purple-400/60 bg-purple-500/20 text-purple-200 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-purple-300/40 hover:text-purple-100"
+                ? "border-lavender/60 bg-lavender/20 text-lavender font-semibold shadow-xs"
+                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
             }`}
           >
             🔥 인기작
@@ -621,10 +567,10 @@ function ExplorePage() {
                             active ? prev.filter((k) => k !== kw) : [...prev, kw]
                           );
                         }}
-                        className={`h-7 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
+                        className={`h-7 rounded-xl border px-2.5 text-[11px] font-medium transition-colors ${
                           active
                             ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold"
-                            : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
+                            : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
                         }`}
                       >
                         {kw}
@@ -718,7 +664,7 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-[72vw] max-w-xs aspect-[3/4] rounded-3xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-2xl"
+                      className="relative shrink-0 w-[58vw] max-w-[240px] aspect-[3/4] rounded-3xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-2xl"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -727,7 +673,7 @@ function ExplorePage() {
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[11px] font-bold tracking-widest uppercase text-primary mb-1">{w.characterName}</p>
+                        <p className="text-[11px] font-bold tracking-widest uppercase text-lavender mb-1">{w.characterName}</p>
                         <p className="text-[18px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
                       </div>
                     </button>
@@ -739,7 +685,7 @@ function ExplorePage() {
           {officialList.length > 0 && (
             <>
               <SectionTitle
-                title="MIORENNE 작품"
+                title="DEAR NINE 작품"
                 caption={`${officialList.length}개`}
                 action={
                   isAdmin ? (
@@ -767,7 +713,7 @@ function ExplorePage() {
             </>
           )}
 
-          {authorList.length > 0 && (
+          {user && authorList.length > 0 && (
             <>
               <SectionTitle title="작가 작품" caption={`${authorList.length}개`} />
               <section className="grid grid-cols-2 gap-3 px-4">
@@ -1074,7 +1020,7 @@ function WorkCard({
 
       {/* 이미지 밖 텍스트 */}
       <button type="button" onClick={handleClick} className="px-2 pt-2 pb-1 text-left">
-        <p className="truncate text-[10px] font-bold tracking-widest uppercase text-primary/80">{work.characterName}</p>
+        <p className="truncate text-[10px] font-bold tracking-widest uppercase text-lavender">{work.characterName}</p>
         <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug text-foreground line-clamp-2">
           {work.title}
         </h2>

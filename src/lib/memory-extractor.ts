@@ -169,7 +169,7 @@ export async function extractAndStoreMemory(params: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "https://velvet-night.local",
-        "X-Title": "Miorenne Memory Extractor",
+        "X-Title": "Dear Nine Memory Extractor",
       },
       body: JSON.stringify({
         model,

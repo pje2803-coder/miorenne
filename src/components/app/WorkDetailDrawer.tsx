@@ -215,7 +215,7 @@ export function WorkDetailDrawer({
                 {safeWork.title}
               </DrawerTitle>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-accent-foreground">
-                <Heart className="size-3.5 fill-current" /> {safeWork.characterName}
+                {safeWork.characterName}
               </p>
             </div>
 

@@ -475,7 +475,6 @@ export function loadState(): AppState {
   const canonicalData = readJson<unknown>(STORAGE_KEYS.works, []);
   const canonicalRecords = collectLegacyRecords(canonicalData);
   const legacyWorks = discoverLegacyWorks();
-  const hasExistingWorkData = rawCanonicalData !== null || legacyWorks.length > 0;
   const worksById = new Map<string, Work>();
   const mergeRecovered = (work: Work, preferOnTie = false) => {
     const current = worksById.get(work.id);
@@ -501,15 +500,21 @@ export function loadState(): AppState {
     : [];
   const deleted = new Set(deletedIds);
   const seedNeeded = !localStorage.getItem(STORAGE_KEYS.seeded);
-  if (seedNeeded && !hasExistingWorkData) {
-    // sample works seeding disabled - no longer seed samples to new users
-  }
+  if (seedNeeded) localStorage.setItem(STORAGE_KEYS.seeded, "1");
   for (const official of OFFICIAL_WORKS) {
     if (!worksById.has(official.id)) worksById.set(official.id, official);
     // localStorage에 저장된 수정본(isNew, isRecommended 등)을 official 원본보다 우선
     else {
       const stored = worksById.get(official.id)!;
-      worksById.set(official.id, { ...official, ...stored, avatar: stored.avatar || official.avatar });
+      worksById.set(official.id, {
+        ...official,
+        ...stored,
+        avatar: stored.avatar || official.avatar,
+        ageRating: official.ageRating,
+        isNew: stored.isNew ?? official.isNew,
+        isRecommended: stored.isRecommended ?? official.isRecommended,
+        isPopular: stored.isPopular ?? official.isPopular,
+      });
     }
   }
 
@@ -518,10 +523,15 @@ export function loadState(): AppState {
     "work-mwkexjgq-wffrgz", "work-mwkfuqs9-hq2ln5", "work-mwkcur3u-brheit",
     "work-mwkdxn5a-4830i2", "work-mwkffa72-gv2i0k", "work-mwlm9v19-sufka6",
     "work-mwlsas09-jv87fz", "work-mwk5wnr5-5vbjby",
-    "sample-moonlit-contract", "sample-bluemoon-bar",
+  ]);
+  // 15세 시드/샘플 작품은 이 사이트(19세 전용)에서 완전히 제거한다.
+  const SEED_IDS = new Set([
+    ...SEED_WORKS.map((seed) => seed.id),
+    "sample-moonlit-contract",
+    "sample-bluemoon-bar",
   ]);
   for (const [id, work] of worksById.entries()) {
-    if (!work.createdByMe && !PUBLIC_IDS.has(id)) {
+    if (SEED_IDS.has(id) || (!work.createdByMe && !PUBLIC_IDS.has(id))) {
       worksById.delete(id);
     }
   }
@@ -529,9 +539,6 @@ export function loadState(): AppState {
   const isAdminNow = localStorage.getItem("miorenne.admin.v1") === "1";
   if (isAdminNow) {
     fetchDraftWorksFromSupabase();
-  }
-  for (const seed of SEED_WORKS) {
-    if (!worksById.has(seed.id)) worksById.set(seed.id, seed);
   }
 
   const savedOrder = readJson<string[] | null>(STORAGE_KEYS.worksOrder, null);
