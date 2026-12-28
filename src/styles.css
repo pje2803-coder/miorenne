@@ -64,9 +64,9 @@
 :root,
 .dark {
   --radius: 0.875rem;
-  --background: oklch(0.22 0.04 20);
+  --background: oklch(0.30 0.045 20);
   --foreground: oklch(0.96 0.008 30);
-  --card: oklch(0.27 0.035 20);
+  --card: oklch(0.36 0.04 20);
   --card-foreground: oklch(0.96 0.008 30);
   --popover: oklch(0.20 0.022 20);
   --popover-foreground: oklch(0.96 0.008 30);
@@ -85,7 +85,7 @@
   --border: oklch(0.30 0.020 20);
   --input: oklch(0.32 0.020 20);
   --ring: #D4909A;
-  --nav: oklch(0.22 0.04 20 / 0.95);
+  --nav: oklch(0.30 0.045 20 / 0.95);
   --chat-user: #D4909A;
   --chat-user-foreground: #ffffff;
 
