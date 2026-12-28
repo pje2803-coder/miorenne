@@ -349,7 +349,7 @@ function ExplorePage() {
       <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.png" alt="Dear Nine" className="h-20 w-auto drop-shadow-md" style={{mixBlendMode: "screen"}} />
+          <img src="/logo.png" alt="Dear Nine" className="h-28 w-auto drop-shadow-md" style={{mixBlendMode: "screen"}} />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
@@ -368,7 +368,7 @@ function ExplorePage() {
                 {user.role === "creator" ? (
                   <>
                     <PencilLine className="size-3 text-lavender" />
-                    <span className="font-semibold text-lavender">렌느 작가</span>
+                    <span className="font-semibold text-lavender">디어 작가</span>
                     </>
                 ) : (
                   <>
@@ -415,43 +415,9 @@ function ExplorePage() {
       </header>
 
       <div className="px-4 pb-3 space-y-2.5">
-        {/* 검색 아이콘 — 클릭 시 Input 확장 */}
-        <div className="flex items-center">
-          {!searchOpen && (
-            <button
-              type="button"
-              aria-label="검색 열기"
-              onClick={() => setSearchOpen(true)}
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender transition-colors"
-            >
-              <Search className="size-4" />
-            </button>
-          )}
-          {searchOpen && (
-            <div className="relative flex-1 animate-in fade-in slide-in-from-top-2 duration-200">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                autoFocus
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onBlur={() => { if (!query) setSearchOpen(false); }}
-                placeholder="작품, 캐릭터, 태그 검색"
-                className="h-9 rounded-lg border-border bg-card pl-9 pr-8 text-sm"
-              />
-              <button
-                type="button"
-                aria-label="검색 닫기"
-                onClick={() => { setQuery(""); setSearchOpen(false); }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-0.5 text-muted-foreground hover:bg-accent"
-              >
-                <X className="size-3.5" />
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* 연령 / 분류 필터: ▼ 키로 숨김 */}
-        <div className="flex items-center gap-2 pt-1 overflow-x-auto">
+        {/* 연령 버튼 + 검색창 한 줄 */}
+        <div className="flex items-center gap-2">
+          {/* 연령 필터 토글 버튼 */}
           <button
             type="button"
             onClick={() => setShowAgeFilters((v) => !v)}
@@ -465,25 +431,44 @@ function ExplorePage() {
             <span className="font-semibold text-lavender">
               {effectiveSelectedRating === null
                 ? "전체"
-                : effectiveSelectedRating === "all"
-                  ? "전체이용가"
-                  : effectiveSelectedRating === "15"
-                    ? "15세"
-                    : "19세"}
+                : effectiveSelectedRating === "15"
+                  ? "15세"
+                  : "19세"}
             </span>
             <ChevronDown className={`size-3.5 transition-transform ${showAgeFilters ? "rotate-180" : ""}`} />
           </button>
-          <button
-            type="button"
-            onClick={() => { setSelectedCategory("all"); setSelectedRating(null); }}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
-              selectedCategory === "all" && effectiveSelectedRating === null
-                ? "border-lavender/60 bg-lavender/10 text-lavender font-semibold"
-                : "border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender"
-            }`}
-          >
-            전체 작품
-          </button>
+
+          {/* 검색창 — 항상 연령 옆에 표시 */}
+          {!searchOpen ? (
+            <button
+              type="button"
+              aria-label="검색 열기"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-lavender/40 hover:text-lavender transition-colors"
+            >
+              <Search className="size-4" />
+            </button>
+          ) : (
+            <div className="relative flex-1 animate-in fade-in slide-in-from-left-2 duration-200">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                autoFocus
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onBlur={() => { if (!query) setSearchOpen(false); }}
+                placeholder="검색"
+                className="h-9 rounded-lg border-border bg-card pl-8 pr-7 text-sm w-40"
+              />
+              <button
+                type="button"
+                aria-label="검색 닫기"
+                onClick={() => { setQuery(""); setSearchOpen(false); }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-accent"
+              >
+                <X className="size-3" />
+              </button>
+            </div>
+          )}
         </div>
 
         {showAgeFilters && (
@@ -959,12 +944,12 @@ function WorkCard({
       </button>
 
       {/* 이미지 밖 텍스트 */}
-      <button type="button" onClick={handleClick} className="px-2 pt-2 pb-1 text-left">
-        <p className="truncate text-[10px] font-bold tracking-widest uppercase text-[11px] font-bold text-lavender">{work.characterName}</p>
+      <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
+        <p className="truncate text-[11px] font-bold tracking-widest uppercase text-rose-300">{work.characterName}</p>
         <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-lavender line-clamp-2">
           {work.title}
         </h2>
-      </button>
+      </div>
 
       {/* Reorder Directional Keypad Overlay */}
       {isReorderMode && (
