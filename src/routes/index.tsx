@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  DoorOpen,
   Eye,
   EyeOff,
   Flag,
@@ -415,7 +416,7 @@ function ExplorePage() {
                   onClick={() => setAuthOpen(true)}
                   className="h-8 rounded-lg border-lavender/50 bg-card/70 px-2.5 text-xs text-lavender hover:bg-lavender/10 hover:border-lavender/70"
                 >
-                  <LogIn className="size-3 mr-0.5 text-lavender" />
+                  <DoorOpen className="size-3 mr-0.5 text-lavender" />
                   로그인
                 </Button>
               </div>
@@ -545,7 +546,7 @@ function ExplorePage() {
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
             <div className="mb-4">
-              <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase px-4">✦ 추천작</p>
+              <p className="text-sm font-bold text-primary/90 mb-2 tracking-widest uppercase px-4">✦ 추천작</p>
               <div className="flex gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
@@ -554,7 +555,7 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      style={{ width: "220px", flexShrink: 0 }}
+                      style={{ width: "140px", flexShrink: 0 }}
                       className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-2 border-primary/60 shadow-xl"
                     >
                       {src ? (

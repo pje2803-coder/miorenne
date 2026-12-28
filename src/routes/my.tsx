@@ -359,7 +359,7 @@ function MyPage() {
                       )}
                       {user.role === "creator" ? (
                         <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-lavender text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
-                          <Sparkles className="size-3 mr-1 inline" /> 렌느 작가
+                          <Sparkles className="size-3 mr-1 inline" /> 디어 작가
                         </Badge>
                       ) : (
                         <Badge variant="outline" className="shrink-0 text-muted-foreground text-[10px] px-2 py-0.5">독자 회원</Badge>
@@ -505,7 +505,8 @@ function MyPage() {
           )}
         </div>
 
-        {/* 설정 카드 (채팅창 모드 + 관리자 전용 API 키/모델) */}
+        {/* 설정 카드 — 로그인 사용자에게만 표시 */}
+        {user && (
         <div className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-border/70 pb-3">
             <div className="flex items-center gap-2">
@@ -514,71 +515,10 @@ function MyPage() {
               </div>
               <div>
                 <h2 className="font-bold text-foreground text-sm">설정</h2>
-                <p className="text-[11px] text-muted-foreground">채팅창 테마 및 AI 연결 설정</p>
+                <p className="text-[11px] text-muted-foreground">AI 연결 설정</p>
               </div>
             </div>
             <span className="text-[11px] font-mono text-muted-foreground/70">Preferences</span>
-          </div>
-
-          {/* 채팅창 모드 (다크 / 화이트) - 모든 사용자에게 표시 */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label className="flex items-center gap-2 text-sm font-semibold">
-                <Palette className="size-4 text-rose-glow" /> 채팅창 모드
-              </Label>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-glow">
-                {theme === "light" ? (
-                  <>
-                    <Sun className="size-3 text-lavender" /> 화이트 모드
-                  </>
-                ) : (
-                  <>
-                    <Moon className="size-3 text-rose-glow" /> 다크 모드
-                  </>
-                )}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              캐릭터 대화방의 배경과 말풍선 화면 모드를 선택하세요.
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => handleThemeChange("dark")}
-                className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
-                  theme === "dark"
-                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
-                    : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
-                }`}
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-zinc-900 border border-zinc-700 text-rose-glow shadow-sm">
-                  <Moon className="size-4" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-foreground">다크 모드</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">딥 퍼플 · 벨벳 나이트 감성</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleThemeChange("light")}
-                className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
-                  theme === "light"
-                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
-                    : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
-                }`}
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-amber-50 border border-lavender text-lavender shadow-sm">
-                  <Sun className="size-4" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-foreground">화이트 모드</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">소프트 화이트 · 눈이 편안한 밝은 테마</p>
-                </div>
-              </button>
-            </div>
           </div>
 
           {/* API 키 · 모델 설정 — 관리자만 표시 */}
@@ -699,6 +639,7 @@ function MyPage() {
             </div>
           )}
         </div>
+        )}
       </section>
 
       {/* 내가 등록한 작품 — 현재 비활성화 */}
