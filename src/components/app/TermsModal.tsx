@@ -80,7 +80,7 @@ export function TermsContent() {
       </Section>
 
       <Section title="제2조 (이용 대상)">
-        <p>본 서비스는 만 15세 이상 사용자를 대상으로 합니다. 만 15세 미만은 이용하실 수 없습니다.</p>
+        <p>본 서비스는 만 19세 이상 성인만 이용하실 수 있습니다. 미성년자는 이용하실 수 없습니다.</p>
       </Section>
 
       <Section title="제3조 (서비스 이용)">
@@ -104,6 +104,11 @@ export function TermsContent() {
       <Section title="제6조 (준거법 및 관할)">
         <p>본 약관은 대한민국 법률에 따라 해석되며, 분쟁 발생 시 서비스 운영자 소재지 관할 법원을 전속 관할로 합니다.</p>
       </Section>
+
+      <Section title="제7조 (이용문의)">
+        <p>서비스 이용 관련 문의는 아래 이메일로 접수해 주세요.</p>
+        <p className="mt-1"><a href="mailto:o9vzn1ett@gmail.com" className="text-[#F5EFE6] underline">o9vzn1ett@gmail.com</a></p>
+      </Section>
     </>
   );
 }
@@ -113,7 +118,7 @@ export function PrivacyContent() {
     <>
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
-      <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-sm font-medium text-sky-300 leading-relaxed">
+      <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium text-[#F5EFE6] leading-relaxed">
         🔒 DEAR NINE는 회원가입 정보(이메일, 닉네임)를 보안 서버에 저장합니다. 대화 내역, 작품 설정 등 앱 데이터는 사용자의 기기 브라우저 내부에만 저장되며 외부로 전송되지 않습니다.
       </div>
 
@@ -142,7 +147,8 @@ export function PrivacyContent() {
       </Section>
 
       <Section title="제5조 (문의)">
-        <p>개인정보 관련 문의는 서비스 내 신고 기능 또는 공개 채널을 통해 접수해 주세요.</p>
+        <p>개인정보 관련 문의는 아래 이메일로 접수해 주세요.</p>
+        <p className="mt-1"><a href="mailto:o9vzn1ett@gmail.com" className="text-[#F5EFE6] underline">o9vzn1ett@gmail.com</a></p>
       </Section>
     </>
   );
@@ -153,14 +159,15 @@ export function PolicyContent() {
     <>
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
-      <div className="rounded-xl border border-lavender/30 bg-lavender/5 px-4 py-3 text-sm font-medium text-lavender leading-relaxed">
-        🚫 본 서비스는 만 15세 이상 이용가 서비스입니다.
+      <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium text-[#F5EFE6] leading-relaxed">
+        🔞 본 서비스는 만 19세 이상 성인 이용가 서비스입니다.
       </div>
 
       <Section title="1. 연령 기준 및 콘텐츠 등급">
         <ul className="list-disc list-inside space-y-0.5 ml-1">
-          <li><strong className="text-foreground">전체 이용가(ALL)</strong>: 모든 연령대가 이용 가능한 순수 로맨스 콘텐츠</li>
+          <li><strong className="text-foreground">19세 이용가</strong>: 성인 로맨스 및 성적 표현이 포함된 콘텐츠</li>
           <li><strong className="text-foreground">15세 이용가</strong>: 가벼운 로맨틱 표현, 갈등·긴장감이 포함된 스토리</li>
+          <li><strong className="text-foreground">전체 이용가(ALL)</strong>: 모든 연령대가 이용 가능한 순수 로맨스 콘텐츠</li>
         </ul>
       </Section>
 
