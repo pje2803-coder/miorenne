@@ -16,7 +16,8 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-5xl border-t border-border/40 bg-nav/95 backdrop-blur-2xl pb-safe"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-5xl border-t border-border/40 backdrop-blur-2xl pb-safe"
+      style={{ backgroundColor: "#FEFCFD" }}
     >
       <ul className="grid grid-cols-4 px-2 py-1">
         {TABS.map(({ to, label, icon }) => {

@@ -529,7 +529,7 @@ function ExplorePage() {
               취향 재설정
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-3">
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-3 lg:grid-cols-3">
             {tasteWorks.map((work) => {
               const avatar = resolveAvatar(work.avatar);
               return (
@@ -589,7 +589,7 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-[58vw] max-w-[240px] aspect-[3/4] rounded-3xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-2xl"
+                      className="relative shrink-0 w-[40vw] max-w-[180px] aspect-[3/4] rounded-2xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-xl"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -597,9 +597,9 @@ function ExplorePage() {
                         <div className="absolute inset-0 bg-gradient-rose" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[11px] font-bold tracking-widest uppercase text-lavender mb-1">{w.characterName}</p>
-                        <p className="text-[18px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                      <div className="absolute inset-x-0 bottom-0 p-3">
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-lavender mb-0.5">{w.characterName}</p>
+                        <p className="text-[14px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -628,7 +628,7 @@ function ExplorePage() {
                   ) : undefined
                 }
               />
-              <section className="grid grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-3">
+              <section className="grid grid-cols-3 gap-3 px-4">
                 {!hydrated &&
                   Array.from({ length: 2 }).map((_, i) => (
                     <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
@@ -641,7 +641,7 @@ function ExplorePage() {
           {user && authorList.length > 0 && (
             <>
               <SectionTitle title="작가 작품" caption={`${authorList.length}개`} />
-              <section className="grid grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-3">
+              <section className="grid grid-cols-3 gap-3 px-4">
                 {hydrated && renderWorkGrid(authorList)}
               </section>
             </>

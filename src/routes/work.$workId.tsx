@@ -75,7 +75,7 @@ function WorkDetailPage() {
 
   return (
     <>
-    <main className="pb-28">
+    <main className="pb-28 mx-auto max-w-md">
       {/* 뒤로 가기 */}
       <div className="sticky top-0 z-10 flex items-center gap-2 bg-background/80 backdrop-blur-md px-4 py-3 border-b border-border/40">
         <Button asChild variant="ghost" size="sm">
