@@ -510,10 +510,14 @@ export function loadState(): AppState {
         ...official,
         ...stored,
         avatar: stored.avatar || official.avatar,
+        // official.ts의 큐레이션 플래그는 항상 우선 — localStorage 캐시로 덮어쓰지 않음
         ageRating: official.ageRating,
-        isNew: stored.isNew ?? official.isNew,
-        isRecommended: stored.isRecommended ?? official.isRecommended,
-        isPopular: stored.isPopular ?? official.isPopular,
+        isNew: official.isNew,
+        isRecommended: official.isRecommended,
+        isPopular: official.isPopular,
+        // 관리자가 직접 토글한 경우만 override (isPrivate, isPinned)
+        isPrivate: stored.isPrivate ?? official.isPrivate,
+        isPinned: stored.isPinned ?? official.isPinned,
       });
     }
   }
