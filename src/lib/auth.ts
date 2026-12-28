@@ -534,14 +534,17 @@ function subscribeAuth(callback: () => void): () => void {
 export function useAuth() {
   const [user, setUser] = useState<UserAccount | null>(null);
   const [adminMode, setAdminMode] = useState(false);
+  const [guestAdultConfirmed, setGuestAdultConfirmed] = useState(false);
 
   useEffect(() => {
     setUser(getCurrentUser());
     setAdminMode(isAdminModeEnabled());
+    setGuestAdultConfirmed(localStorage.getItem("miorenne.adult-confirmed.v1") === "1");
 
     const handler = () => {
       setUser(getCurrentUser());
       setAdminMode(isAdminModeEnabled());
+      setGuestAdultConfirmed(localStorage.getItem("miorenne.adult-confirmed.v1") === "1");
     };
     window.addEventListener(AUTH_EVENT_KEY, handler);
     window.addEventListener("storage", handler);
@@ -553,10 +556,7 @@ export function useAuth() {
   const freeHearts = user ? getTotalFreeHearts(cleanExpiredFreeHearts(user.freeHearts)) : getTotalFreeHearts(getFreeHeartBatches());
   const hearts = user ? ((user.hearts ?? DEFAULT_HEARTS) + freeHearts) : (getGuestHearts() + freeHearts);
   const isAdultVerified = Boolean(
-    user?.role === "creator" ||
-      user?.adultVerified ||
-      (typeof localStorage !== "undefined" &&
-        localStorage.getItem("miorenne.adult-confirmed.v1") === "1"),
+    user?.role === "creator" || user?.adultVerified || guestAdultConfirmed,
   );
   const isCreator = user?.role === "creator";
   const isAdmin = Boolean(isCreator && adminMode);
