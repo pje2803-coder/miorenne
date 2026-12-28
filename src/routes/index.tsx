@@ -510,52 +510,6 @@ function ExplorePage() {
       </div>
 
       {/* 취향 저격 추천 섹션 */}
-      {onboardingData && tasteWorks.length > 0 && (
-        <section className="px-5 mb-6">
-          <div className="mb-3 flex items-center justify-between">
-            <div>
-              <p className="text-xs font-semibold text-primary/80 mb-0.5">취향 저격 추천 ✨</p>
-              <div className="flex flex-wrap gap-1">
-                {[...onboardingData.genres, ...onboardingData.personalities].filter((k) => k !== "#기타").slice(0, 5).map((k) => (
-                  <span key={k} className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-medium text-primary/90">{k}</span>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => resetOnboarding()}
-              className="text-[10px] text-muted-foreground hover:text-foreground transition-colors shrink-0 ml-2"
-            >
-              취향 재설정
-            </button>
-          </div>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-3 lg:grid-cols-3">
-            {tasteWorks.map((work) => {
-              const avatar = resolveAvatar(work.avatar);
-              return (
-                <button
-                  key={work.id}
-                  type="button"
-                  onClick={() => setSelected(work)}
-                  className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card text-left transition-all hover:border-primary/40 hover:shadow-md"
-                  style={{ aspectRatio: "3/4" }}
-                >
-                  {avatar ? (
-                    <img src={avatar} alt={work.characterName} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                  ) : (
-                    <div className="size-full bg-gradient-to-br from-slate-800 to-slate-900" />
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2.5">
-                    <p className="truncate text-xs font-semibold text-white">{work.characterName}</p>
-                    <p className="truncate text-[10px] text-white/70">{work.title}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       {isReorderMode ? (
         <>
           <SectionTitle
@@ -579,9 +533,9 @@ function ExplorePage() {
         <>
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
-            <div className="px-4 mb-4">
-              <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase">✦ 추천작</p>
-              <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
+            <div className="mb-4">
+              <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase px-4">✦ 추천작</p>
+              <div className="flex gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
                   return (
@@ -589,7 +543,8 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-[55vw] max-w-[220px] aspect-[3/4] rounded-2xl overflow-hidden snap-center ring-[3px] ring-primary/70 shadow-2xl"
+                      style={{ width: "160px", flexShrink: 0 }}
+                      className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-2 border-primary/60 shadow-xl"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -599,7 +554,7 @@ function ExplorePage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-3">
                         <p className="text-[10px] font-bold tracking-widest uppercase text-lavender mb-0.5">{w.characterName}</p>
-                        <p className="text-[15px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                        <p className="text-[13px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -846,7 +801,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[2/3] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-3xl"
+        className="relative aspect-[2/3] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
       >
         {src ? (
           <img
