@@ -525,12 +525,16 @@ export function loadState(): AppState {
     "work-mwlsas09-jv87fz", "work-mwk5wnr5-5vbjby",
   ]);
   // 15세 시드/샘플 작품은 이 사이트(19세 전용)에서 완전히 제거한다.
-  const SEED_IDS = new Set([
-    ...SEED_WORKS.map((seed) => seed.id),
-    "sample-moonlit-contract",
-    "sample-bluemoon-bar",
-  ]);
+  const OFFICIAL_IDS = new Set(OFFICIAL_WORKS.map((w) => w.id));
+  const SEED_IDS = new Set(
+    [
+      ...SEED_WORKS.map((seed) => seed.id),
+      "sample-moonlit-contract",
+      "sample-bluemoon-bar",
+    ].filter((id) => !OFFICIAL_IDS.has(id) && !PUBLIC_IDS.has(id)),
+  );
   for (const [id, work] of worksById.entries()) {
+    if (OFFICIAL_IDS.has(id)) continue;
     if (SEED_IDS.has(id) || (!work.createdByMe && !PUBLIC_IDS.has(id))) {
       worksById.delete(id);
     }

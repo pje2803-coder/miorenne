@@ -3,7 +3,7 @@ import type { AgeRating } from "@/lib/store";
 export const AGE_RATINGS: { value: AgeRating; label: string; shortLabel: string }[] = [
   { value: "all", label: "전체 이용가", shortLabel: "전체" },
   { value: "15", label: "15세 이용가", shortLabel: "15세" },
-  // 19세 이용가는 서비스에서 제공하지 않으므로 목록에서 제외
+  { value: "19", label: "19세 이용가", shortLabel: "19세" },
 ];
 
 export function normalizeAgeRating(value: unknown): AgeRating {
