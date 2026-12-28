@@ -552,7 +552,12 @@ export function useAuth() {
   }, []);
   const freeHearts = user ? getTotalFreeHearts(cleanExpiredFreeHearts(user.freeHearts)) : getTotalFreeHearts(getFreeHeartBatches());
   const hearts = user ? ((user.hearts ?? DEFAULT_HEARTS) + freeHearts) : (getGuestHearts() + freeHearts);
-  const isAdultVerified = Boolean(user?.role === "creator" || user?.adultVerified);
+  const isAdultVerified = Boolean(
+    user?.role === "creator" ||
+      user?.adultVerified ||
+      (typeof localStorage !== "undefined" &&
+        localStorage.getItem("miorenne.adult-confirmed.v1") === "1"),
+  );
   const isCreator = user?.role === "creator";
   const isAdmin = Boolean(isCreator && adminMode);
 

@@ -274,9 +274,9 @@ function PaidTable({ stat }: { stat: ReturnType<typeof buildPaidStats> }) {
   return (
     <div className="space-y-3">
       <div>
-        <p className="text-sm font-semibold text-amber-300">직접 충전 (유료 하트)</p>
+        <p className="text-sm font-semibold text-lavender">직접 충전 (유료 하트)</p>
         <p className="text-xs text-muted-foreground">만료일 없는 유료 하트 보유 현황</p>
-        <p className="mt-1 text-lg font-bold tabular-nums text-amber-300">
+        <p className="mt-1 text-lg font-bold tabular-nums text-lavender">
           현재 보유 합계: {stat.total.toLocaleString()}개
         </p>
       </div>
@@ -296,7 +296,7 @@ function PaidTable({ stat }: { stat: ReturnType<typeof buildPaidStats> }) {
                 <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-0 px-3 py-2 hover:bg-muted/20">
                   <span className="truncate">{r.nickname}</span>
                   <span className="truncate text-muted-foreground">{r.username}</span>
-                  <span className="text-right font-semibold tabular-nums text-amber-300">{r.hearts}</span>
+                  <span className="text-right font-semibold tabular-nums text-lavender">{r.hearts}</span>
                 </div>
               ))}
           </div>

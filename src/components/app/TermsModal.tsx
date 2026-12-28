@@ -76,7 +76,7 @@ export function TermsContent() {
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
       <Section title="제1조 (목적)">
-        <p>본 약관은 BLUE ROSE(이하 '서비스')가 제공하는 AI 로맨스 채팅 서비스의 이용 조건 및 절차, 이용자와 서비스 간의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.</p>
+        <p>본 약관은 DEAR NINE(이하 '서비스')가 제공하는 AI 로맨스 채팅 서비스의 이용 조건 및 절차, 이용자와 서비스 간의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.</p>
       </Section>
 
       <Section title="제2조 (이용 대상)">
@@ -114,7 +114,7 @@ export function PrivacyContent() {
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
       <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-sm font-medium text-sky-300 leading-relaxed">
-        🔒 BLUE ROSE는 회원가입 정보(이메일, 닉네임)를 보안 서버에 저장합니다. 대화 내역, 작품 설정 등 앱 데이터는 사용자의 기기 브라우저 내부에만 저장되며 외부로 전송되지 않습니다.
+        🔒 DEAR NINE는 회원가입 정보(이메일, 닉네임)를 보안 서버에 저장합니다. 대화 내역, 작품 설정 등 앱 데이터는 사용자의 기기 브라우저 내부에만 저장되며 외부로 전송되지 않습니다.
       </div>
 
       <Section title="제1조 (수집하는 개인정보)">
@@ -153,7 +153,7 @@ export function PolicyContent() {
     <>
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
-      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm font-medium text-amber-300 leading-relaxed">
+      <div className="rounded-xl border border-lavender/30 bg-lavender/5 px-4 py-3 text-sm font-medium text-lavender leading-relaxed">
         🚫 본 서비스는 만 15세 이상 이용가 서비스입니다.
       </div>
 

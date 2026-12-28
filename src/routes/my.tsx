@@ -70,7 +70,7 @@ export const Route = createFileRoute("/my")({
         name: "description",
         content: "OpenRouter API 키와 AI 모델을 설정하고, 내가 만든 작품을 관리하세요.",
       },
-      { property: "og:title", content: "마이페이지 · Blue Rose" },
+      { property: "og:title", content: "마이페이지 · Dear Nine" },
       { property: "og:description", content: "API 키, 모델 설정과 내 작품 관리." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -358,7 +358,7 @@ function MyPage() {
                         </button>
                       )}
                       {user.role === "creator" ? (
-                        <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-amber-500 text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
+                        <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-lavender text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
                           <Sparkles className="size-3 mr-1 inline" /> 렌느 작가
                         </Badge>
                       ) : (
@@ -529,7 +529,7 @@ function MyPage() {
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-glow">
                 {theme === "light" ? (
                   <>
-                    <Sun className="size-3 text-amber-400" /> 화이트 모드
+                    <Sun className="size-3 text-lavender" /> 화이트 모드
                   </>
                 ) : (
                   <>
@@ -570,7 +570,7 @@ function MyPage() {
                     : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
                 }`}
               >
-                <div className="flex size-10 items-center justify-center rounded-full bg-amber-50 border border-amber-200 text-amber-500 shadow-sm">
+                <div className="flex size-10 items-center justify-center rounded-full bg-amber-50 border border-lavender text-lavender shadow-sm">
                   <Sun className="size-4" />
                 </div>
                 <div>
@@ -712,7 +712,7 @@ function MyPage() {
                 st === "PENDING" ? "승인 대기" : st === "REJECTED" ? "반려됨" : "게시 중";
               const statusColor =
                 st === "PENDING"
-                  ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                  ? "bg-lavender/15 text-lavender border-lavender/30"
                   : st === "REJECTED"
                   ? "bg-destructive/15 text-destructive border-destructive/30"
                   : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
@@ -839,9 +839,9 @@ function MyPage() {
             <button
               type="button"
               onClick={() => setCurrencyManagerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-lavender/40 bg-lavender/10 px-3 py-1 text-xs font-semibold text-lavender hover:bg-lavender/20 transition-colors"
             >
-              <Heart className="size-3.5 fill-amber-400 text-amber-400" /> 재화관리
+              <Heart className="size-3.5 fill-lavender text-lavender" /> 재화관리
             </button>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-glow/10 border border-rose-glow/30 px-3 py-1 text-xs font-semibold text-rose-glow">
               <Sparkles className="size-3.5" /> 작가(관리자) 권한 상시 활성화됨
@@ -912,7 +912,7 @@ function MyPage() {
                           </span>
                         )}
                         {w.status === "PENDING" && (
-                          <span className="rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 px-1.5 py-0 text-[9px] font-semibold">
+                          <span className="rounded-full bg-lavender/15 text-lavender border border-lavender/30 px-1.5 py-0 text-[9px] font-semibold">
                             승인 대기
                           </span>
                         )}
@@ -988,7 +988,7 @@ function MyPage() {
                         actions.toggleWorkVisibility(w.id);
                         toast.success(w.isPrivate ? "작품을 공개로 전환했어요." : "작품을 비공개로 전환했어요.");
                       }}
-                      className={w.isPrivate ? "text-amber-400 hover:text-amber-300" : "text-muted-foreground hover:text-foreground"}
+                      className={w.isPrivate ? "text-lavender hover:text-lavender" : "text-muted-foreground hover:text-foreground"}
                     >
                       {w.isPrivate ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </Button>
@@ -1016,13 +1016,13 @@ function MyPage() {
             <div className="mt-6">
               <div className="flex items-center gap-2 mb-3">
                 <h3 className="font-display text-base font-bold">작품 승인 관리</h3>
-                <span className="rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 text-xs font-semibold">
+                <span className="rounded-full bg-lavender/20 text-lavender border border-lavender/30 px-2 py-0.5 text-xs font-semibold">
                   대기 {pendingWorks.length}건
                 </span>
               </div>
               <div className="space-y-3">
                 {pendingWorks.map((w) => (
-                  <div key={w.id} className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-3 space-y-2">
+                  <div key={w.id} className="rounded-2xl border border-lavender/20 bg-lavender/5 p-3 space-y-2">
                     <div className="flex items-center gap-2.5">
                       <CharacterAvatar avatar={w.avatar} name={w.characterName} className="size-10 shrink-0" />
                       <div className="min-w-0 flex-1">
@@ -1227,7 +1227,7 @@ function MyPage() {
           <span className="opacity-30">|</span>
           <button type="button" onClick={() => openTerms("policy")} className="hover:text-foreground transition-colors hover:underline underline-offset-2">운영정책</button>
         </div>
-        <p>© {new Date().getFullYear()} BLUE ROSE. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} DEAR NINE. All rights reserved.</p>
         {/* 숨겨진 관리자 진입 */}
         <div
           className="mt-1 h-4 w-full cursor-default select-none"

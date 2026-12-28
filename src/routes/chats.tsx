@@ -25,12 +25,12 @@ import {
 export const Route = createFileRoute("/chats")({
   head: () => ({
     meta: [
-      { title: "채팅하기 · Blue Rose" },
+      { title: "채팅하기 · Dear Nine" },
       {
         name: "description",
         content: "그동안 나눈 대화를 이어가세요. 그 사람은 아직 당신을 기다리고 있어요.",
       },
-      { property: "og:title", content: "채팅하기 · Blue Rose" },
+      { property: "og:title", content: "채팅하기 · Dear Nine" },
       { property: "og:description", content: "그동안 나눈 대화를 이어가세요." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

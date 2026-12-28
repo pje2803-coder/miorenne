@@ -12,7 +12,7 @@ export const Route = createFileRoute("/guide/$articleId")({
         { title: article ? `${article.title} · ${APP_NAME}` : `가이드 · ${APP_NAME}` },
         {
           name: "description",
-          content: article?.summary ?? "블루로즈 로맨스 가이드",
+          content: article?.summary ?? "디어나인 로맨스 가이드",
         },
         {
           property: "og:title",

@@ -451,20 +451,20 @@ export function WorkForm({
         </p>
 
         {/* 창작 가이드라인 안내 박스 */}
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 overflow-hidden">
+        <div className="rounded-2xl border border-lavender/30 bg-lavender/5 overflow-hidden">
           <button
             type="button"
             onClick={() => setGuideOpen((v) => !v)}
             className="flex w-full items-center justify-between px-4 py-3 text-left"
           >
-            <span className="text-sm font-semibold text-amber-300">📋 창작 가이드라인 (등록 전 필독)</span>
-            {guideOpen ? <ChevronUp className="size-4 text-amber-400" /> : <ChevronDown className="size-4 text-amber-400" />}
+            <span className="text-sm font-semibold text-lavender">📋 창작 가이드라인 (등록 전 필독)</span>
+            {guideOpen ? <ChevronUp className="size-4 text-lavender" /> : <ChevronDown className="size-4 text-lavender" />}
           </button>
           {guideOpen && (
-            <ul className="border-t border-amber-500/20 px-4 pb-4 pt-3 text-xs leading-relaxed text-amber-200/80 space-y-1.5">
+            <ul className="border-t border-lavender/20 px-4 pb-4 pt-3 text-xs leading-relaxed text-lavender/80 space-y-1.5">
               <li>🚫 실존 인물(연예인·공인·일반인 등)의 이름·초상권·명예를 무단 도용하는 콘텐츠는 금지됩니다.</li>
               <li>🚫 타인의 소설·웹툰 등 저작물을 무단 복제하거나 거의 그대로 사용하는 행위는 금지됩니다.</li>
-              <li>🚫 본 서비스는 <strong className="text-amber-200">15세 이상 이용가</strong> 기준으로 운영되며, 등급을 넘어서는 선정적이거나 과도한 폭력 콘텐츠는 등록할 수 없습니다.</li>
+              <li>🚫 본 서비스는 <strong className="text-lavender">15세 이상 이용가</strong> 기준으로 운영되며, 등급을 넘어서는 선정적이거나 과도한 폭력 콘텐츠는 등록할 수 없습니다.</li>
               <li>🚫 모든 등장인물은 성인(20세 이상)으로 설정해야 하며, 연령 기준을 벗어나는 부적절한 로맨스 연출은 절대 금지됩니다.</li>
               <li>🚫 상대방이 거부·거절 의사를 표한 상황에서의 강제적이거나 일방적인 신체 접촉 묘사 및 미화는 금지됩니다.</li>
               <li>⚠️ 위 금지 항목은 모든 작품에 예외 없이 적용됩니다.</li>

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
       { title: `이용약관 · ${APP_NAME}` },
-      { name: "description", content: "BLUE ROSE AI 로맨스 채팅 서비스의 이용약관입니다." },
+      { name: "description", content: "DEAR NINE AI 로맨스 채팅 서비스의 이용약관입니다." },
       { name: "robots", content: "index, follow" },
     ],
   }),

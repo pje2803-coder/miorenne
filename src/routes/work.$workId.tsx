@@ -87,7 +87,7 @@ function WorkDetailPage() {
         {isAdmin && (
           <div className="ml-auto flex items-center gap-1">
             <button type="button" onClick={() => { setMemoDraft(safeWork.adminMemo ?? ""); setMemoOpen(true); }}
-              className="flex items-center rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-amber-500/25 transition-colors">
+              className="flex items-center rounded-full bg-lavender/15 text-lavender border border-lavender/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-lavender/25 transition-colors">
               <StickyNote className="size-3 mr-0.5" />{safeWork.adminMemo ? "✓" : ""}
             </button>
             <button type="button" onClick={() => { actions.toggleWorkPin(safeWork.id); toast.success(safeWork.isPinned ? "고정 해제" : "고정됨 📌"); }}

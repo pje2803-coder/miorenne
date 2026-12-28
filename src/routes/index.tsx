@@ -1031,7 +1031,7 @@ function WorkCard({
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-amber-500/80 text-white border-amber-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-400/60"}`}
+                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-lavender/60"}`}
               >⭐추천</button>
               <button
                 type="button"

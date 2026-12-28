@@ -25,7 +25,7 @@ export function ageRatingBadgeClass(value: unknown): string {
     case "19":
       return "border-purple-400/50 bg-purple-500/20 text-purple-300";
     default:
-      return "border-amber-400/40 bg-amber-500/15 text-amber-300";
+      return "border-lavender/40 bg-lavender/15 text-lavender";
   }
 }
 

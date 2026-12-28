@@ -7,7 +7,7 @@ export const Route = createFileRoute("/policy")({
   head: () => ({
     meta: [
       { title: `운영정책 · ${APP_NAME}` },
-      { name: "description", content: "BLUE ROSE의 연령 기준, 금지 콘텐츠, 신고 처리 기준을 안내합니다." },
+      { name: "description", content: "DEAR NINE의 연령 기준, 금지 콘텐츠, 신고 처리 기준을 안내합니다." },
       { name: "robots", content: "index, follow" },
     ],
   }),

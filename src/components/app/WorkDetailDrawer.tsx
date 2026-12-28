@@ -86,7 +86,7 @@ export function WorkDetailDrawer({
                   <button
                     type="button"
                     onClick={() => { setMemoDraft(safeWork.adminMemo ?? ""); setMemoOpen(true); }}
-                    className="flex items-center gap-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-amber-500/25 transition-colors"
+                    className="flex items-center gap-0.5 rounded-full bg-lavender/15 text-lavender border border-lavender/30 px-2 py-0.5 text-[10px] font-semibold hover:bg-lavender/25 transition-colors"
                   >
                     📝{safeWork.adminMemo ? " ✓" : ""}
                   </button>
@@ -168,12 +168,12 @@ export function WorkDetailDrawer({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-7 gap-1 px-2 text-[11px] text-amber-400 hover:text-amber-300"
+                  className="h-7 gap-1 px-2 text-[11px] text-lavender hover:text-lavender"
                   onClick={() => { setUserMemoDraft(safeWork?.userMemo ?? ""); setUserMemoOpen(true); }}
                   title="메모"
                 >
                   <StickyNote className="size-3.5" />
-                  {safeWork?.userMemo && <span className="size-1.5 rounded-full bg-amber-400" />}
+                  {safeWork?.userMemo && <span className="size-1.5 rounded-full bg-lavender" />}
                 </Button>
               )}
             </div>

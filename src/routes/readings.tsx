@@ -24,9 +24,9 @@ import {
 export const Route = createFileRoute("/readings")({
   head: () => ({
     meta: [
-      { title: "타로·전생 리딩 · Blue Rose" },
+      { title: "타로·전생 리딩 · Dear Nine" },
       { name: "description", content: "별빛과 오래된 인연이 들려주는 낭만의 리딩." },
-      { property: "og:title", content: "타로·전생 리딩 · Blue Rose" },
+      { property: "og:title", content: "타로·전생 리딩 · Dear Nine" },
       { property: "og:description", content: "별빛과 오래된 인연이 들려주는 낭만의 리딩." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

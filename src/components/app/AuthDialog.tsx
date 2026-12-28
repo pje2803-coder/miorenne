@@ -80,7 +80,7 @@ export function AuthDialog({
         <div className="relative h-[460px]">
           <img
             src="/login-bg.png"
-            alt="Blue Rose"
+            alt="Dear Nine"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 px-6 pb-6 pt-16"
