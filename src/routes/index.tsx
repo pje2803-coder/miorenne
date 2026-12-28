@@ -795,7 +795,7 @@ function WorkCard({
   likeCount?: number;
   isLiked?: boolean;
   onLike?: (e: React.MouseEvent) => void;
-  onToggle?: (id: string, field: "isNew" | "isRecommended" | "isPopular" | "isPrivate") => void;
+  onToggle?: (id: string, field: "isNew" | "isRecommended" | "isPopular" | "isPrivate" | "isPinned") => void;
 }) {
   const src = resolveAvatar(work.avatar);
   const { reports } = useReportsState();
@@ -942,6 +942,11 @@ function WorkCard({
             onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
             className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
           >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-500/60"}`}
+          >{work.isPinned ? "📌고정" : "📌고정?"}</button>
         </div>
       )}
 

@@ -32,12 +32,24 @@ export function BottomNav() {
               "flex flex-col items-center justify-center py-3 px-3 rounded-2xl transition-all duration-200",
               active ? "bg-primary/15" : "hover:bg-white/5"
             )}>
-              <span className={cn(
-                "text-[13px] font-bold tracking-wide transition-colors",
-                active ? "text-primary" : "text-muted-foreground/70"
-              )}>
-                {label}
-              </span>
+              {to === "/" ? (
+                <div className="flex items-center gap-1">
+                  <img src="/crown.png" alt="" className="h-4 w-auto opacity-80" />
+                  <span className={cn(
+                    "text-[13px] font-bold tracking-wide transition-colors",
+                    active ? "text-primary" : "text-muted-foreground/70"
+                  )}>
+                    {label}
+                  </span>
+                </div>
+              ) : (
+                <span className={cn(
+                  "text-[13px] font-bold tracking-wide transition-colors",
+                  active ? "text-primary" : "text-muted-foreground/70"
+                )}>
+                  {label}
+                </span>
+              )}
             </div>
           );
           const className = "relative flex items-center justify-center";
