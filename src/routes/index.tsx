@@ -915,33 +915,35 @@ function WorkCard({
           {work.isPopular && (
             <span className="text-[13px] drop-shadow backdrop-blur">🔥</span>
           )}
-          {canManage && !isReorderMode && (
-            <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-10">
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
-              >✨신작</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-lavender/60"}`}
-              >⭐추천</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-purple-500/80 text-white border-purple-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-purple-400/60"}`}
-              >🔥인기</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
-              >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
-            </div>
-          )}
         </span>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
       </button>
+
+      {/* 관리자 토글 버튼 — overflow-hidden 밖, 카드 최상위 div 기준 absolute */}
+      {canManage && !isReorderMode && (
+        <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-20">
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
+          >✨신작</button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-lavender/60"}`}
+          >⭐추천</button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-rose-glow/60 text-white border-rose-glow/80" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/40"}`}
+          >🔥인기</button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
+          >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
+        </div>
+      )}
 
       {/* 이미지 밖 텍스트 */}
       <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
