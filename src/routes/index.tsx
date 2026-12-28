@@ -543,7 +543,7 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      style={{ width: "160px", flexShrink: 0 }}
+                      style={{ width: "220px", flexShrink: 0 }}
                       className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-2 border-primary/60 shadow-xl"
                     >
                       {src ? (
@@ -801,7 +801,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[2/3] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
+        className="relative aspect-[1/1] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
       >
         {src ? (
           <img
