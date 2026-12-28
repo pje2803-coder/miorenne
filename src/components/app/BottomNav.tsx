@@ -39,12 +39,12 @@ export function BottomNav() {
                     alt=""
                     className={cn(
                       "h-5 w-auto transition-opacity",
-                      active ? "opacity-100" : "opacity-50"
+                      active ? "opacity-100" : "opacity-60"
                     )}
                   />
                   <span className={cn(
                     "text-[11px] font-bold tracking-wide transition-colors",
-                    active ? "text-primary" : "text-muted-foreground/70"
+                    active ? "text-primary" : "text-[#C4848A]"
                   )}>
                     {label}
                   </span>

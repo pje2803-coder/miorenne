@@ -579,9 +579,9 @@ function ExplorePage() {
         <>
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
-            <div className="px-4 mb-2">
+            <div className="px-4 mb-4">
               <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase">✦ 추천작</p>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
+              <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
                   return (
@@ -589,7 +589,7 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-[40vw] max-w-[180px] aspect-[3/4] rounded-2xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-xl"
+                      className="relative shrink-0 w-[55vw] max-w-[220px] aspect-[3/4] rounded-2xl overflow-hidden snap-center ring-[3px] ring-primary/70 shadow-2xl"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -599,7 +599,7 @@ function ExplorePage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-3">
                         <p className="text-[10px] font-bold tracking-widest uppercase text-lavender mb-0.5">{w.characterName}</p>
-                        <p className="text-[14px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                        <p className="text-[15px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -607,11 +607,11 @@ function ExplorePage() {
               </div>
             </div>
           )}
-          {officialList.length > 0 && (
+          {(officialList.length > 0 || (user && authorList.length > 0)) && (
             <>
               <SectionTitle
                 title="DEAR NINE 작품"
-                caption={`${officialList.length}개`}
+                caption={`${officialList.length + authorList.length}개`}
                 action={
                   isAdmin ? (
                     <Button
@@ -620,7 +620,6 @@ function ExplorePage() {
                       size="sm"
                       onClick={startReorder}
                       className="h-7 rounded-full border-rose-glow/40 bg-rose-glow/10 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/20 hover:border-rose-glow/70"
-                      title="작품 카드를 꾹 누르거나 이 버튼을 클릭하여 순서를 편집할 수 있어요"
                     >
                       <ArrowUpDown className="size-3 mr-1 text-rose-glow" />
                       순서 편집
@@ -629,20 +628,10 @@ function ExplorePage() {
                 }
               />
               <section className="grid grid-cols-3 gap-3 px-4">
-                {!hydrated &&
-                  Array.from({ length: 2 }).map((_, i) => (
-                    <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
-                  ))}
-                {hydrated && renderWorkGrid(officialList)}
-              </section>
-            </>
-          )}
-
-          {user && authorList.length > 0 && (
-            <>
-              <SectionTitle title="작가 작품" caption={`${authorList.length}개`} />
-              <section className="grid grid-cols-3 gap-3 px-4">
-                {hydrated && renderWorkGrid(authorList)}
+                {!hydrated && Array.from({ length: 3 }).map((_, i) => (
+                  <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
+                ))}
+                {hydrated && renderWorkGrid([...officialList, ...authorList])}
               </section>
             </>
           )}
@@ -857,7 +846,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[3/4] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-3xl"
+        className="relative aspect-[2/3] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-3xl"
       >
         {src ? (
           <img
