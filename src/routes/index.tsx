@@ -529,7 +529,7 @@ function ExplorePage() {
               취향 재설정
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {tasteWorks.map((work) => {
               const avatar = resolveAvatar(work.avatar);
               return (
@@ -628,7 +628,7 @@ function ExplorePage() {
                   ) : undefined
                 }
               />
-              <section className="grid grid-cols-2 gap-3 px-4">
+              <section className="grid grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-4">
                 {!hydrated &&
                   Array.from({ length: 2 }).map((_, i) => (
                     <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
@@ -641,7 +641,7 @@ function ExplorePage() {
           {user && authorList.length > 0 && (
             <>
               <SectionTitle title="작가 작품" caption={`${authorList.length}개`} />
-              <section className="grid grid-cols-2 gap-3 px-4">
+              <section className="grid grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-4">
                 {hydrated && renderWorkGrid(authorList)}
               </section>
             </>

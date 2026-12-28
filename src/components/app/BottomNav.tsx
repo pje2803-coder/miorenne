@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 const TABS = [
   { to: "/", label: "탐색" },
   { to: "/chats", label: "대화" },
-  { to: "/readings", label: "리딩" },
   { to: "/create", label: "창작" },
   { to: "/my", label: "마이" },
 ] as const;
@@ -17,9 +16,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주요 메뉴"
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-border/40 bg-nav/95 backdrop-blur-2xl pb-safe"
+      className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-5xl border-t border-border/40 bg-nav/95 backdrop-blur-2xl pb-safe"
     >
-      <ul className="grid grid-cols-5 px-2 py-1">
+      <ul className="grid grid-cols-4 px-2 py-1">
         {TABS.map(({ to, label }) => {
           const active =
             to === "/"
@@ -55,15 +54,9 @@ export function BottomNav() {
           const className = "relative flex items-center justify-center";
           return (
             <li key={to}>
-              {to === "/readings" ? (
-                <a href={to} aria-current={active ? "page" : undefined} className={className}>
-                  {contents}
-                </a>
-              ) : (
-                <Link to={to} className={className}>
-                  {contents}
-                </Link>
-              )}
+              <Link to={to} className={className}>
+                {contents}
+              </Link>
             </li>
           );
         })}
