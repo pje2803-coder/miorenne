@@ -12,8 +12,8 @@
 /* Dear Nine — warm dark with dusty rose and cream accents. */
 
 @theme inline {
-  --font-sans: "Pretendard Variable", -apple-system, system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Raleway", "Pretendard Variable", -apple-system, system-ui, sans-serif;
+  --font-display: "Raleway", "Gowun Batang", serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -64,14 +64,14 @@
 :root,
 .dark {
   --radius: 0.875rem;
-  --background: oklch(0.30 0.045 20);
-  --foreground: oklch(0.96 0.008 30);
-  --card: oklch(0.36 0.04 20);
+  --background: #A76F79;
+  --foreground: #FFF8F3;
+  --card: #8F5E68;
   --card-foreground: oklch(0.96 0.008 30);
   --popover: oklch(0.20 0.022 20);
   --popover-foreground: oklch(0.96 0.008 30);
-  --primary: #D4909A;
-  --primary-foreground: #ffffff;
+  --primary: #C98D96;
+  --primary-foreground: #FFF8F3;
   --rose-glow: #D4909A;
   --lavender: #F5EDE4;
   --secondary: oklch(0.24 0.018 20);
@@ -85,7 +85,7 @@
   --border: oklch(0.30 0.020 20);
   --input: oklch(0.32 0.020 20);
   --ring: #D4909A;
-  --nav: oklch(0.30 0.045 20 / 0.95);
+  --nav: #C98D96;
   --chat-user: #D4909A;
   --chat-user-foreground: #ffffff;
 

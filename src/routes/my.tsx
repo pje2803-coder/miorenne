@@ -352,11 +352,11 @@ function MyPage() {
                   ) : (
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-foreground text-base truncate">{user.nickname}</span>
-                      {user.role !== "creator" && (
+                      
                         <button type="button" onClick={() => { setNicknameDraft(user.nickname); setEditingNickname(true); }} className="shrink-0 text-muted-foreground/70 hover:text-foreground transition-colors" aria-label="닉네임 수정">
                           <Pencil className="size-3" />
                         </button>
-                      )}
+
                       {user.role === "creator" ? (
                         <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-lavender text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
                           <Sparkles className="size-3 mr-1 inline" /> 디어 작가
@@ -383,7 +383,7 @@ function MyPage() {
               </div>
 
               {/* 행 2: 보유 하트 + 충전하기 */}
-              {user.role !== "creator" && (
+              
                 <div className="flex items-center gap-2">
                   <Heart className="size-3.5 shrink-0 fill-rose-glow text-rose-glow" />
                   <span className="text-xs font-semibold text-rose-glow">보유 하트 {hearts}개</span>
@@ -397,7 +397,7 @@ function MyPage() {
                     🎁 충전하기
                   </Button>
                 </div>
-              )}
+
               {user.role === "creator" && (
                 <div className="flex items-center gap-1.5">
                   <Heart className="size-3.5 fill-rose-glow text-rose-glow" />

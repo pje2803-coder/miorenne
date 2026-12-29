@@ -2,10 +2,10 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
 const TABS = [
-  { to: "/",       label: "탐색", icon: "/crown.png"     },
-  { to: "/chats",  label: "대화", icon: "/butterfly.png" },
-  { to: "/create", label: "창작", icon: "/sparkle.png"   },
-  { to: "/my",     label: "마이", icon: "/ribbon.png"    },
+  { to: "/",       label: "탐색", icon: "/icon-works.png"     },
+  { to: "/chats",  label: "대화", icon: "/icon-chat.png" },
+  { to: "/create", label: "창작", icon: "/icon-write.png"   },
+  { to: "/my",     label: "마이", icon: "/icon-my.png"    },
 ] as const;
 
 export function BottomNav() {

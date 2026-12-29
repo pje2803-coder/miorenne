@@ -618,8 +618,13 @@ function getState(): AppState {
 
 function persist(next: AppState, prev: AppState) {
   try {
-    if (next.works !== prev.works)
-      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(next.works));
+    if (next.works !== prev.works) {
+      // official 작품의 Base64 avatar는 용량이 커서 저장 제외 (로드 시 official.ts에서 복구)
+      const worksToSave = next.works.map(w =>
+        w.isOfficial ? { ...w, avatar: w.avatar?.startsWith("data:") ? "" : w.avatar } : w
+      );
+      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(worksToSave));
+    }
     if (next.deletedIds !== prev.deletedIds)
       localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(next.deletedIds));
     if (next.chats !== prev.chats)

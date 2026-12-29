@@ -360,13 +360,13 @@ function ExplorePage() {
       <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.png" alt="Dear Nine" className="h-28 w-auto drop-shadow-md" style={{mixBlendMode: "screen"}} />
+          <img src="/logo.png" alt="Dear Nine" className="h-32 w-auto drop-shadow-md" />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
-              className="inline-flex items-center gap-1 rounded-lg border border-lavender/50 bg-lavender/10 px-3 py-1.5 text-xs text-lavender shadow-sm transition-colors hover:bg-lavender/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-3 py-1.5 text-xs text-[#FFF8F3]/70 shadow-sm transition-colors hover:bg-[#8F5E68]/30"
             >
-              <HelpCircle className="size-3 text-lavender" />
+              <HelpCircle className="size-3 text-[#FFF8F3]/70" />
               작품가이드
             </a>
 
@@ -374,12 +374,12 @@ function ExplorePage() {
               <>
               <Link
                 to="/my"
-                className="inline-flex items-center gap-1 rounded-lg border border-lavender/50 bg-lavender/10 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-lavender/70 transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-[#FFF8F3]/30 transition-colors"
               >
                 {user.role === "creator" ? (
                   <>
-                    <PencilLine className="size-3 text-lavender" />
-                    <span className="font-semibold text-lavender">디어 작가</span>
+                    <PencilLine className="size-3 text-[#FFF8F3]/70" />
+                    <span className="font-semibold text-[#FFF8F3]/70">디어 작가</span>
                     </>
                 ) : (
                   <>
@@ -392,7 +392,7 @@ function ExplorePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setAttendanceOpen(true)}
-                className="h-8 rounded-lg border-lavender/50 bg-lavender/10 px-3 text-xs text-lavender hover:bg-lavender/20"
+                className="h-8 rounded-lg border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-3 text-xs text-[#FFF8F3]/70 hover:bg-[#8F5E68]/30"
               >
                 ⚡ 재화
               </Button>
@@ -403,19 +403,19 @@ function ExplorePage() {
                   type="button"
                   title={`보유 재화: ${hearts}개 (대화 전송당 1개 소진)`}
                   onClick={() => setAttendanceOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-lavender/50 bg-lavender/10 px-2.5 py-1.5 text-xs font-semibold text-lavender shadow-xs hover:bg-lavender/20 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-2.5 py-1.5 text-xs font-semibold text-[#FFF8F3]/70 shadow-xs hover:bg-[#8F5E68]/30 transition-colors"
                 >
-                  <Zap className="size-3 fill-lavender text-lavender" />
+                  <Zap className="size-3 fill-lavender text-[#FFF8F3]/70" />
                   <span>{hearts}개</span>
-                  <span className="text-lavender font-bold">+</span>
+                  <span className="text-[#FFF8F3]/70 font-bold">+</span>
                 </button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAuthOpen(true)}
-                  className="h-8 rounded-lg border-lavender/50 bg-card/70 px-2.5 text-xs text-lavender hover:bg-lavender/10 hover:border-lavender/70"
+                  className="h-8 rounded-lg border-[#FFF8F3]/30 bg-card/70 px-2.5 text-xs text-[#FFF8F3]/70 hover:bg-[#8F5E68]/30 hover:border-[#FFF8F3]/30"
                 >
-                  <DoorOpen className="size-3 mr-0.5 text-lavender" />
+                  <DoorOpen className="size-3 mr-0.5 text-[#FFF8F3]/70" />
                   로그인
                 </Button>
               </div>
@@ -455,7 +455,7 @@ function ExplorePage() {
                   ? cat === "new"
                     ? "border-rose-glow bg-rose-glow/20 text-rose-glow font-semibold"
                     : cat === "recommended"
-                    ? "border-lavender bg-lavender/20 text-lavender font-semibold"
+                    ? "border-lavender bg-[#8F5E68]/30 text-[#FFF8F3]/70 font-semibold"
                     : "border-amber-400 bg-amber-400/20 text-amber-300 font-semibold"
                   : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
               }`}
@@ -859,7 +859,7 @@ function WorkCard({
       {/* 이미지 밖 텍스트 */}
       <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
         <p className="truncate text-[11px] font-bold tracking-widest uppercase text-rose-300">{work.characterName}</p>
-        <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-lavender line-clamp-2">
+        <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-[#FFF8F3]/70 line-clamp-2">
           {work.title}
         </h2>
       </div>
@@ -871,7 +871,7 @@ function WorkCard({
             className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-card text-zinc-400 border-zinc-600/60"}`}
           >신작</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-lavender/80 text-white border-lavender" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-[#8F5E68]/30 text-white border-lavender" : "bg-card text-zinc-400 border-zinc-600/60"}`}
           >추천</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
             className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPopular ? "bg-amber-500/80 text-white border-amber-400" : "bg-card text-zinc-400 border-zinc-600/60"}`}

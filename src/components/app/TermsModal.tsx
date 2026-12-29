@@ -107,7 +107,7 @@ export function TermsContent() {
 
       <Section title="제7조 (이용문의)">
         <p>서비스 이용 관련 문의는 아래 이메일로 접수해 주세요.</p>
-        <p className="mt-1"><a href="mailto:o9vzn1ett@gmail.com" className="text-[#F5EFE6] underline">o9vzn1ett@gmail.com</a></p>
+        <p className="mt-1"><a href="mailto:dearnineofficial@gmail.com" className="text-[#F5EFE6] underline">dearnineofficial@gmail.com</a></p>
       </Section>
     </>
   );
@@ -132,13 +132,13 @@ export function PrivacyContent() {
 
       <Section title="제3조 (광고 서비스)">
         <p>
-          본 서비스는 <a className="underline text-sky-300" href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noreferrer">구글 애드센스(Google AdSense)</a>{" "}
-          또는 <a className="underline text-sky-300" href="https://adfit.kakao.com/legal/page/terms" target="_blank" rel="noreferrer">카카오 애드핏(Kakao AdFit)</a> 광고를 표시할 수 있으며,
+          본 서비스는 <a className="underline text-[#F7E8E5]" href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noreferrer">구글 애드센스(Google AdSense)</a>{" "}
+          또는 <a className="underline text-[#F7E8E5]" href="https://adfit.kakao.com/legal/page/terms" target="_blank" rel="noreferrer">카카오 애드핏(Kakao AdFit)</a> 광고를 표시할 수 있으며,
           각 광고 플랫폼은 쿠키 등을 통해 별도의 데이터를 수집할 수 있습니다.
           맞춤 광고가 싫다면{" "}
-          <a className="underline text-sky-300" href="https://adssettings.google.com/?hl=ko" target="_blank" rel="noreferrer">구글 광고 설정</a>에서 끌 수 있고,
+          <a className="underline text-[#F7E8E5]" href="https://adssettings.google.com/?hl=ko" target="_blank" rel="noreferrer">구글 광고 설정</a>에서 끌 수 있고,
           자세한 내용은{" "}
-          <a className="underline text-sky-300" href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">구글 파트너 사이트 정책</a>을 확인하세요.
+          <a className="underline text-[#F7E8E5]" href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">구글 파트너 사이트 정책</a>을 확인하세요.
         </p>
       </Section>
 
@@ -148,7 +148,7 @@ export function PrivacyContent() {
 
       <Section title="제5조 (문의)">
         <p>개인정보 관련 문의는 아래 이메일로 접수해 주세요.</p>
-        <p className="mt-1"><a href="mailto:o9vzn1ett@gmail.com" className="text-[#F5EFE6] underline">o9vzn1ett@gmail.com</a></p>
+        <p className="mt-1"><a href="mailto:dearnineofficial@gmail.com" className="text-[#F5EFE6] underline">dearnineofficial@gmail.com</a></p>
       </Section>
     </>
   );
