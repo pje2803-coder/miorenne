@@ -357,10 +357,10 @@ function ExplorePage() {
 
   return (
     <main className="pb-28">
-      <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
+      <header className="px-5 pb-3 pt-10 ">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.png" alt="Dear Nine" className="h-32 w-auto drop-shadow-md" />
+          <img src="/logo.png" alt="Dear Nine" className="h-40 w-auto drop-shadow-md" />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
@@ -513,7 +513,7 @@ function ExplorePage() {
           <section className="px-4 space-y-3">
             {!hydrated &&
               Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
+                <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
               ))}
             {hydrated && renderWorkGrid(displayList)}
           </section>
@@ -522,8 +522,8 @@ function ExplorePage() {
         <>
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
-            <div className="mb-4">
-              <p className="text-sm font-bold text-primary/90 mb-2 tracking-widest uppercase px-4">✦ 추천작</p>
+            <div className="mb-2">
+              <p className="text-sm font-bold mb-1" style="color:#F7E8E5 tracking-widest uppercase px-4">✦ 추천작</p>
               <div className="flex gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
@@ -575,7 +575,7 @@ function ExplorePage() {
                 {!hydrated && (
                   <div className="grid grid-cols-3 gap-3">
                     {Array.from({ length: 3 }).map((_, i) => (
-                      <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
+                      <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
                     ))}
                   </div>
                 )}
@@ -858,10 +858,13 @@ function WorkCard({
 
       {/* 이미지 밖 텍스트 */}
       <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
-        <p className="truncate text-[11px] font-bold tracking-widest uppercase text-rose-300">{work.characterName}</p>
-        <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-[#FFF8F3]/70 line-clamp-2">
-          {work.title}
-        </h2>
+        <div className="rounded-xl border-2 p-2" style={{ borderColor: "#C98D96", background: "#8F5E68" }}>
+          <p className="truncate text-[10px] font-bold tracking-widest uppercase" style={{ color: "#F7E8E5" }}>{work.characterName}</p>
+          <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug line-clamp-2" style={{ color: "#FFF8F3" }}>
+            {work.title}
+          </h2>
+          {work.tagline && <p className="mt-0.5 text-[10px] leading-snug line-clamp-1" style={{ color: "#F0D5CF" }}>{work.tagline}</p>}
+        </div>
       </div>
 
       {/* 관리자 토글 버튼 — 텍스트 아래 가로 한 줄 */}
