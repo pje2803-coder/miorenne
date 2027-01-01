@@ -784,14 +784,10 @@ function WorkCard({
       onMouseUp={cancelLongPress}
       onMouseLeave={cancelLongPress}
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
-<<<<<<< HEAD
       className={`group relative aspect-[3/4] overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
-=======
-      className={`group relative flex flex-col overflow-hidden rounded-3xl text-left shadow-card transition-all select-none ${
->>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
         isReorderMode
           ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
-          : "animate-rise hover:ring-1 hover:ring-primary/40 hover:shadow-lg"
+          : "animate-rise hover:ring-primary/40 hover:shadow-lg"
       }`}
     >
       <button
