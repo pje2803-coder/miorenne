@@ -794,11 +794,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-<<<<<<< HEAD
         className="absolute inset-0 size-full text-left transition-transform active:scale-[0.98]"
-=======
-        className="relative aspect-[3/4] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
->>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
       >
         {src ? (
           <img
@@ -857,7 +853,6 @@ function WorkCard({
             <span className="text-[13px] drop-shadow backdrop-blur">🔥</span>
           )}
         </span>
-<<<<<<< HEAD
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
           <p className="truncate text-[11px] font-bold tracking-widest uppercase text-primary/90">{work.characterName}</p>
           <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-white line-clamp-2">
@@ -865,42 +860,6 @@ function WorkCard({
           </h2>
         </div>
       </button>
-=======
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
-      </button>
-
-      {/* 이미지 밖 텍스트 */}
-      <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
-        <div className="rounded-xl border-2 p-2" style={{ borderColor: "#C98D96", background: "#8F5E68" }}>
-          <p className="truncate text-[10px] font-bold tracking-widest uppercase" style={{ color: "#F7E8E5" }}>{work.characterName}</p>
-          <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug line-clamp-2" style={{ color: "#FFF8F3" }}>
-            {work.title}
-          </h2>
-          {work.tagline && <p className="mt-0.5 text-[10px] leading-snug line-clamp-1" style={{ color: "#F0D5CF" }}>{work.tagline}</p>}
-        </div>
-      </div>
-
-      {/* 관리자 토글 버튼 — 텍스트 아래 가로 한 줄 */}
-      {canManage && !isReorderMode && (
-        <div className="flex items-center justify-center gap-0.5 px-1 pb-1 flex-wrap">
-          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-card text-zinc-400 border-zinc-600/60"}`}
-          >신작</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-[#8F5E68]/30 text-white border-lavender" : "bg-card text-zinc-400 border-zinc-600/60"}`}
-          >추천</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPopular ? "bg-amber-500/80 text-white border-amber-400" : "bg-card text-zinc-400 border-zinc-600/60"}`}
-          >인기</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
-          >{work.isPrivate ? "비공개" : "공개"}</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
-            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
-          >{work.isPinned ? "고정" : "핀"}</button>
-        </div>
-      )}
->>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
 
       {/* Reorder Directional Keypad Overlay */}
       {isReorderMode && (
