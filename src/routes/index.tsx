@@ -312,10 +312,7 @@ function ExplorePage() {
           onLike={undefined}
           onToggle={isAdmin ? (id, field) => {
             const work = works.find(wk => wk.id === id);
-            if (work) {
-              const current = work[field as keyof typeof work];
-              actions.saveWork({ ...work, [field]: !current });
-            }
+            if (work) actions.saveWork({ ...work, [field]: !work[field as keyof typeof work] });
           } : undefined}
         />
       );
@@ -360,10 +357,10 @@ function ExplorePage() {
 
   return (
     <main className="pb-28">
-      <header className="px-5 pb-3 pt-10 ">
+      <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.png" alt="Dear Nine" className="h-40 w-auto drop-shadow-md" />
+          <img src="/logo.png" alt="Dear Nine" className="h-32 w-auto drop-shadow-md" />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
@@ -516,7 +513,7 @@ function ExplorePage() {
           <section className="px-4 space-y-3">
             {!hydrated &&
               Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
+                <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
               ))}
             {hydrated && renderWorkGrid(displayList)}
           </section>
@@ -525,8 +522,8 @@ function ExplorePage() {
         <>
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
-            <div className="mb-2">
-              <p className="text-sm font-bold mb-1" style="color:#F7E8E5 tracking-widest uppercase px-4">✦ 추천작</p>
+            <div className="mb-4">
+              <p className="text-sm font-bold text-primary/90 mb-2 tracking-widest uppercase px-4">✦ 추천작</p>
               <div className="flex gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
@@ -578,7 +575,7 @@ function ExplorePage() {
                 {!hydrated && (
                   <div className="grid grid-cols-3 gap-3">
                     {Array.from({ length: 3 }).map((_, i) => (
-                      <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
+                      <Skeleton key={i} className="aspect-[3/5] rounded-2xl" />
                     ))}
                   </div>
                 )}
@@ -787,17 +784,17 @@ function WorkCard({
       onMouseUp={cancelLongPress}
       onMouseLeave={cancelLongPress}
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
-      className={`group relative aspect-[3/4] overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
+      className={`group relative flex flex-col overflow-hidden rounded-3xl text-left shadow-card transition-all select-none ${
         isReorderMode
           ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
-          : "animate-rise hover:ring-primary/40 hover:shadow-lg"
+          : "animate-rise hover:ring-1 hover:ring-primary/40 hover:shadow-lg"
       }`}
     >
       <button
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="absolute inset-0 size-full text-left transition-transform active:scale-[0.98]"
+        className="relative aspect-[3/4] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
       >
         {src ? (
           <img
@@ -856,13 +853,37 @@ function WorkCard({
             <span className="text-[13px] drop-shadow backdrop-blur">🔥</span>
           )}
         </span>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
-          <p className="truncate text-[11px] font-bold tracking-widest uppercase text-primary/90">{work.characterName}</p>
-          <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-white line-clamp-2">
-            {work.title}
-          </h2>
-        </div>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
       </button>
+
+      {/* 이미지 밖 텍스트 */}
+      <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
+        <p className="truncate text-[11px] font-bold tracking-widest uppercase text-rose-300">{work.characterName}</p>
+        <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-[#FFF8F3]/70 line-clamp-2">
+          {work.title}
+        </h2>
+      </div>
+
+      {/* 관리자 토글 버튼 — 텍스트 아래 가로 한 줄 */}
+      {canManage && !isReorderMode && (
+        <div className="flex items-center justify-center gap-0.5 px-1 pb-1 flex-wrap">
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >신작</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-[#8F5E68]/30 text-white border-lavender" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >추천</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPopular ? "bg-amber-500/80 text-white border-amber-400" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >인기</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >{work.isPrivate ? "비공개" : "공개"}</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >{work.isPinned ? "고정" : "핀"}</button>
+        </div>
+      )}
 
       {/* Reorder Directional Keypad Overlay */}
       {isReorderMode && (
