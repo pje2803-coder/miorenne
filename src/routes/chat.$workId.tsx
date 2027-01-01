@@ -172,9 +172,9 @@ class ChatRouteErrorBoundary extends Component<{ children: ReactNode }, { error:
 export const Route = createFileRoute("/chat/$workId")({
   head: () => ({
     meta: [
-      { title: "대화 중 · Blue Rose" },
+      { title: "대화 중 · Dear Nine" },
       { name: "description", content: "단 둘만의 로맨스 대화." },
-      { property: "og:title", content: "대화 중 · Blue Rose" },
+      { property: "og:title", content: "대화 중 · Dear Nine" },
       { property: "og:description", content: "단 둘만의 로맨스 대화." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -930,10 +930,10 @@ function ChatRoom({ work, chatId, choosePersonaAtEntry, greetingIndex = 1 }: { w
                       {m.isBlurred && !unblurredMessages.has(m.id) ? (
                         <div className={cn(
                           "rounded-2xl border px-4 py-3 space-y-1.5 text-right",
-                          isLight ? "border-amber-200 bg-amber-50/60 text-slate-600" : "border-amber-500/30 bg-amber-900/20 text-muted-foreground"
+                          isLight ? "border-lavender bg-amber-50/60 text-slate-600" : "border-lavender/30 bg-amber-900/20 text-muted-foreground"
                         )}>
                           <p className="text-xs font-semibold flex items-center justify-end gap-1.5">
-                            <Eye className="size-3.5 text-amber-500" />
+                            <Eye className="size-3.5 text-lavender" />
                             부적절한 표현이 감지된 메시지예요.
                           </p>
                           <button

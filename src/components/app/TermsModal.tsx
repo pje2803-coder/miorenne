@@ -76,11 +76,11 @@ export function TermsContent() {
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
       <Section title="제1조 (목적)">
-        <p>본 약관은 BLUE ROSE(이하 '서비스')가 제공하는 AI 로맨스 채팅 서비스의 이용 조건 및 절차, 이용자와 서비스 간의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.</p>
+        <p>본 약관은 DEAR NINE(이하 '서비스')가 제공하는 AI 로맨스 채팅 서비스의 이용 조건 및 절차, 이용자와 서비스 간의 권리·의무 및 책임 사항을 규정함을 목적으로 합니다.</p>
       </Section>
 
       <Section title="제2조 (이용 대상)">
-        <p>본 서비스는 만 15세 이상 사용자를 대상으로 합니다. 만 15세 미만은 이용하실 수 없습니다.</p>
+        <p>본 서비스는 만 19세 이상 성인만 이용하실 수 있습니다. 미성년자는 이용하실 수 없습니다.</p>
       </Section>
 
       <Section title="제3조 (서비스 이용)">
@@ -104,6 +104,11 @@ export function TermsContent() {
       <Section title="제6조 (준거법 및 관할)">
         <p>본 약관은 대한민국 법률에 따라 해석되며, 분쟁 발생 시 서비스 운영자 소재지 관할 법원을 전속 관할로 합니다.</p>
       </Section>
+
+      <Section title="제7조 (이용문의)">
+        <p>서비스 이용 관련 문의는 아래 이메일로 접수해 주세요.</p>
+        <p className="mt-1"><a href="mailto:dearnineofficial@gmail.com" className="text-[#F5EFE6] underline">dearnineofficial@gmail.com</a></p>
+      </Section>
     </>
   );
 }
@@ -113,8 +118,8 @@ export function PrivacyContent() {
     <>
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
-      <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3 text-sm font-medium text-sky-300 leading-relaxed">
-        🔒 BLUE ROSE는 회원가입 정보(이메일, 닉네임)를 보안 서버에 저장합니다. 대화 내역, 작품 설정 등 앱 데이터는 사용자의 기기 브라우저 내부에만 저장되며 외부로 전송되지 않습니다.
+      <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium text-[#F5EFE6] leading-relaxed">
+        🔒 DEAR NINE는 회원가입 정보(이메일, 닉네임)를 보안 서버에 저장합니다. 대화 내역, 작품 설정 등 앱 데이터는 사용자의 기기 브라우저 내부에만 저장되며 외부로 전송되지 않습니다.
       </div>
 
       <Section title="제1조 (수집하는 개인정보)">
@@ -127,13 +132,13 @@ export function PrivacyContent() {
 
       <Section title="제3조 (광고 서비스)">
         <p>
-          본 서비스는 <a className="underline text-sky-300" href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noreferrer">구글 애드센스(Google AdSense)</a>{" "}
-          또는 <a className="underline text-sky-300" href="https://adfit.kakao.com/legal/page/terms" target="_blank" rel="noreferrer">카카오 애드핏(Kakao AdFit)</a> 광고를 표시할 수 있으며,
+          본 서비스는 <a className="underline text-[#F7E8E5]" href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noreferrer">구글 애드센스(Google AdSense)</a>{" "}
+          또는 <a className="underline text-[#F7E8E5]" href="https://adfit.kakao.com/legal/page/terms" target="_blank" rel="noreferrer">카카오 애드핏(Kakao AdFit)</a> 광고를 표시할 수 있으며,
           각 광고 플랫폼은 쿠키 등을 통해 별도의 데이터를 수집할 수 있습니다.
           맞춤 광고가 싫다면{" "}
-          <a className="underline text-sky-300" href="https://adssettings.google.com/?hl=ko" target="_blank" rel="noreferrer">구글 광고 설정</a>에서 끌 수 있고,
+          <a className="underline text-[#F7E8E5]" href="https://adssettings.google.com/?hl=ko" target="_blank" rel="noreferrer">구글 광고 설정</a>에서 끌 수 있고,
           자세한 내용은{" "}
-          <a className="underline text-sky-300" href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">구글 파트너 사이트 정책</a>을 확인하세요.
+          <a className="underline text-[#F7E8E5]" href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">구글 파트너 사이트 정책</a>을 확인하세요.
         </p>
       </Section>
 
@@ -142,7 +147,8 @@ export function PrivacyContent() {
       </Section>
 
       <Section title="제5조 (문의)">
-        <p>개인정보 관련 문의는 서비스 내 신고 기능 또는 공개 채널을 통해 접수해 주세요.</p>
+        <p>개인정보 관련 문의는 아래 이메일로 접수해 주세요.</p>
+        <p className="mt-1"><a href="mailto:dearnineofficial@gmail.com" className="text-[#F5EFE6] underline">dearnineofficial@gmail.com</a></p>
       </Section>
     </>
   );
@@ -153,14 +159,15 @@ export function PolicyContent() {
     <>
       <p className="text-xs text-muted-foreground">시행일: 2025년 1월 1일 · 최종 개정: 2026년 12월 10일</p>
 
-      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm font-medium text-amber-300 leading-relaxed">
-        🚫 본 서비스는 만 15세 이상 이용가 서비스입니다.
+      <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-medium text-[#F5EFE6] leading-relaxed">
+        🔞 본 서비스는 만 19세 이상 성인 이용가 서비스입니다.
       </div>
 
       <Section title="1. 연령 기준 및 콘텐츠 등급">
         <ul className="list-disc list-inside space-y-0.5 ml-1">
-          <li><strong className="text-foreground">전체 이용가(ALL)</strong>: 모든 연령대가 이용 가능한 순수 로맨스 콘텐츠</li>
+          <li><strong className="text-foreground">19세 이용가</strong>: 성인 로맨스 및 성적 표현이 포함된 콘텐츠</li>
           <li><strong className="text-foreground">15세 이용가</strong>: 가벼운 로맨틱 표현, 갈등·긴장감이 포함된 스토리</li>
+          <li><strong className="text-foreground">전체 이용가(ALL)</strong>: 모든 연령대가 이용 가능한 순수 로맨스 콘텐츠</li>
         </ul>
       </Section>
 

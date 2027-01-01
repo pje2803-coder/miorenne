@@ -73,8 +73,8 @@ export function AdultVerifyGate({ onVerified: _onVerified, variant = "page" }: A
       </div>
 
       {/* 법적 안내 */}
-      <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-left w-full">
-        <p className="text-[11px] text-amber-400/90 leading-relaxed">
+      <div className="rounded-xl border border-lavender/20 bg-lavender/5 px-4 py-3 text-left w-full">
+        <p className="text-[11px] text-lavender/90 leading-relaxed">
           <strong>🔒 법적 안내</strong><br />
           성인 콘텐츠 서비스는 청소년보호법 및 정보통신망법에 따라
           공인된 성인 본인확인이 필요합니다.

@@ -451,20 +451,20 @@ export function WorkForm({
         </p>
 
         {/* 창작 가이드라인 안내 박스 */}
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 overflow-hidden">
+        <div className="rounded-2xl border border-lavender/30 bg-lavender/5 overflow-hidden">
           <button
             type="button"
             onClick={() => setGuideOpen((v) => !v)}
             className="flex w-full items-center justify-between px-4 py-3 text-left"
           >
-            <span className="text-sm font-semibold text-amber-300">📋 창작 가이드라인 (등록 전 필독)</span>
-            {guideOpen ? <ChevronUp className="size-4 text-amber-400" /> : <ChevronDown className="size-4 text-amber-400" />}
+            <span className="text-sm font-semibold text-lavender">📋 창작 가이드라인 (등록 전 필독)</span>
+            {guideOpen ? <ChevronUp className="size-4 text-lavender" /> : <ChevronDown className="size-4 text-lavender" />}
           </button>
           {guideOpen && (
-            <ul className="border-t border-amber-500/20 px-4 pb-4 pt-3 text-xs leading-relaxed text-amber-200/80 space-y-1.5">
+            <ul className="border-t border-lavender/20 px-4 pb-4 pt-3 text-xs leading-relaxed text-lavender/80 space-y-1.5">
               <li>🚫 실존 인물(연예인·공인·일반인 등)의 이름·초상권·명예를 무단 도용하는 콘텐츠는 금지됩니다.</li>
               <li>🚫 타인의 소설·웹툰 등 저작물을 무단 복제하거나 거의 그대로 사용하는 행위는 금지됩니다.</li>
-              <li>🚫 본 서비스는 <strong className="text-amber-200">15세 이상 이용가</strong> 기준으로 운영되며, 등급을 넘어서는 선정적이거나 과도한 폭력 콘텐츠는 등록할 수 없습니다.</li>
+              <li>🚫 본 서비스는 <strong className="text-lavender">만 19세 이상 이용가</strong> 기준으로 운영되며, 성인 콘텐츠는 허용되나 아동·청소년이 등장하는 성적 묘사는 절대 금지됩니다.</li>
               <li>🚫 모든 등장인물은 성인(20세 이상)으로 설정해야 하며, 연령 기준을 벗어나는 부적절한 로맨스 연출은 절대 금지됩니다.</li>
               <li>🚫 상대방이 거부·거절 의사를 표한 상황에서의 강제적이거나 일방적인 신체 접촉 묘사 및 미화는 금지됩니다.</li>
               <li>⚠️ 위 금지 항목은 모든 작품에 예외 없이 적용됩니다.</li>
@@ -550,7 +550,7 @@ export function WorkForm({
             </p>
           </div>
           {/* 페르소나 1 */}
-          <fieldset className="space-y-3 rounded-xl border border-border/70 p-3">
+          <fieldset className="space-y-3 rounded-xl border border-[#C98D96]/70 p-3">
             <legend className="px-1 text-sm font-semibold">기본 유저 페르소나 1</legend>
             <PersonaImageInput value={draft.persona1Image} onChange={(image) => set("persona1Image", image)} />
             <Field label="이름" hint="선택 입력">
@@ -565,7 +565,7 @@ export function WorkForm({
           </fieldset>
           {/* 페르소나 2 — +추가 버튼으로 토글 */}
           {draft.persona2Name || draft.persona2Appearance || draft.persona2Personality || draft.persona2Image ? (
-            <fieldset className="space-y-3 rounded-xl border border-border/70 p-3">
+            <fieldset className="space-y-3 rounded-xl border border-[#C98D96]/70 p-3">
               <div className="flex items-center justify-between">
                 <legend className="px-1 text-sm font-semibold">기본 유저 페르소나 2</legend>
                 <button type="button" onClick={() => { set("persona2Name", ""); set("persona2Image", ""); set("persona2Appearance", ""); set("persona2Personality", ""); }} className="text-xs text-muted-foreground hover:text-destructive">삭제</button>
@@ -585,7 +585,7 @@ export function WorkForm({
             <button
               type="button"
               onClick={() => set("persona2Name", " ")}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 py-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#C98D96]/60 py-3 text-sm text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
             >
               + 페르소나 추가
             </button>
@@ -686,7 +686,7 @@ export function WorkForm({
           </button>
         )}
         {/* 챕터 1~3: 도입부 이후 단계별 전개 */}
-        <section className="space-y-4 rounded-2xl border border-border bg-card/60 p-4">
+        <section className="space-y-4 rounded-2xl border border-[#C98D96] bg-card/60 p-4">
           <div>
             <h2 className="text-sm font-semibold">📖 챕터 (도입부 이후 전개, 최대 3개)</h2>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -699,7 +699,7 @@ export function WorkForm({
             const timeKey = `chapter${n}StartsAt` as const;
             const bodyValue: string = (draft as any)[bodyKey] ?? "";
             return (
-              <div key={n} className="space-y-2 border-t border-border/50 pt-3 first:border-0 first:pt-0">
+              <div key={n} className="space-y-2 border-t border-[#C98D96]/50 pt-3 first:border-0 first:pt-0">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold text-muted-foreground">챕터 {n}</p>
                   <button
@@ -726,7 +726,7 @@ export function WorkForm({
                   value={(draft as any)[timeKey]}
                   onChange={(e) => set(timeKey as any, e.target.value)}
                   placeholder={`시작 시점 (예: 도입부 직후 / 3일 뒤 아침 / 함께 여행을 떠난 날)`}
-                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full rounded-lg border border-[#C98D96] bg-background px-3 py-2 text-xs placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-ring"
                 />
                 <Textarea
                   id={`chapter-body-${n}`}
@@ -748,7 +748,7 @@ export function WorkForm({
             placeholder={"[외모] …\n[성격] …\n[세계관] …\n[사용자와의 관계] …\n[말투 규칙] …"}
           />
         </Field>
-        <section className="space-y-3 rounded-2xl border border-border bg-card/60 p-4">
+        <section className="space-y-3 rounded-2xl border border-[#C98D96] bg-card/60 p-4">
           <div>
             <h2 className="text-sm font-semibold">이용가 등급 선택</h2>
             <p className="mt-1 text-xs text-muted-foreground">작품의 분위기와 표현에 맞는 등급을 골라 주세요.</p>
@@ -762,7 +762,7 @@ export function WorkForm({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => set("ageRating", rating.value)}
-                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? ageRatingBadgeClass(rating.value) : "border-border bg-background text-muted-foreground hover:bg-accent"}`}
+                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? ageRatingBadgeClass(rating.value) : "border-[#C98D96] bg-background text-muted-foreground hover:bg-accent"}`}
                 >
                   {rating.label}
                 </button>
@@ -772,7 +772,7 @@ export function WorkForm({
         </section>
 
         {/* 관계 발전 속도 선택 */}
-        <section className="space-y-3 rounded-2xl border border-border bg-card/60 p-4">
+        <section className="space-y-3 rounded-2xl border border-[#C98D96] bg-card/60 p-4">
           <div>
             <h2 className="text-sm font-semibold">관계 발전 속도</h2>
             <p className="mt-1 text-xs text-muted-foreground">캐릭터가 호감을 느끼고 마음을 여는 속도를 설정해 주세요.</p>
@@ -787,7 +787,7 @@ export function WorkForm({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => set("relationshipSpeed", speed)}
-                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? "border-rose-glow bg-rose-glow/20 text-rose-glow" : "border-border bg-background text-muted-foreground hover:bg-accent"}`}
+                  className={`min-h-11 rounded-xl border px-2 text-xs font-semibold transition-colors ${selected ? "border-rose-glow bg-rose-glow/20 text-rose-glow" : "border-[#C98D96] bg-background text-muted-foreground hover:bg-accent"}`}
                 >
                   {label}
                 </button>
@@ -886,7 +886,7 @@ export function WorkForm({
         </div>
 
         {/* 책임 동의 체크박스 */}
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border/60 bg-card/50 px-4 py-3">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#C98D96]/60 bg-card/50 px-4 py-3">
           <input
             type="checkbox"
             checked={agreed}

@@ -132,7 +132,7 @@ export function AttendanceModal({
                     오늘 출석체크
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">하루 1회 · 광고 시청 후 +{ATTENDANCE_REWARD}회 충전</p>
-                  <p className="text-[10px] text-amber-400 mt-1">⏰ 충전 후 7일간 유효</p>
+                  <p className="text-[10px] text-lavender mt-1">⏰ 충전 후 7일간 유효</p>
                 </div>
                 <Button
                   size="sm"

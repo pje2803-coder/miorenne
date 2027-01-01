@@ -475,7 +475,6 @@ export function loadState(): AppState {
   const canonicalData = readJson<unknown>(STORAGE_KEYS.works, []);
   const canonicalRecords = collectLegacyRecords(canonicalData);
   const legacyWorks = discoverLegacyWorks();
-  const hasExistingWorkData = rawCanonicalData !== null || legacyWorks.length > 0;
   const worksById = new Map<string, Work>();
   const mergeRecovered = (work: Work, preferOnTie = false) => {
     const current = worksById.get(work.id);
@@ -501,15 +500,25 @@ export function loadState(): AppState {
     : [];
   const deleted = new Set(deletedIds);
   const seedNeeded = !localStorage.getItem(STORAGE_KEYS.seeded);
-  if (seedNeeded && !hasExistingWorkData) {
-    // sample works seeding disabled - no longer seed samples to new users
-  }
+  if (seedNeeded) localStorage.setItem(STORAGE_KEYS.seeded, "1");
   for (const official of OFFICIAL_WORKS) {
     if (!worksById.has(official.id)) worksById.set(official.id, official);
     // localStorage에 저장된 수정본(isNew, isRecommended 등)을 official 원본보다 우선
     else {
       const stored = worksById.get(official.id)!;
-      worksById.set(official.id, { ...official, ...stored, avatar: stored.avatar || official.avatar });
+      worksById.set(official.id, {
+        ...official,
+        ...stored,
+        avatar: stored.avatar || official.avatar,
+        // official.ts의 큐레이션 플래그는 항상 우선 — localStorage 캐시로 덮어쓰지 않음
+        ageRating: official.ageRating,
+        isNew: official.isNew,
+        isRecommended: official.isRecommended,
+        isPopular: official.isPopular,
+        // 관리자가 직접 토글한 경우만 override (isPrivate, isPinned)
+        isPrivate: stored.isPrivate ?? official.isPrivate,
+        isPinned: stored.isPinned ?? official.isPinned,
+      });
     }
   }
 
@@ -518,10 +527,19 @@ export function loadState(): AppState {
     "work-mwkexjgq-wffrgz", "work-mwkfuqs9-hq2ln5", "work-mwkcur3u-brheit",
     "work-mwkdxn5a-4830i2", "work-mwkffa72-gv2i0k", "work-mwlm9v19-sufka6",
     "work-mwlsas09-jv87fz", "work-mwk5wnr5-5vbjby",
-    "sample-moonlit-contract", "sample-bluemoon-bar",
   ]);
+  // 15세 시드/샘플 작품은 이 사이트(19세 전용)에서 완전히 제거한다.
+  const OFFICIAL_IDS = new Set(OFFICIAL_WORKS.map((w) => w.id));
+  const SEED_IDS = new Set(
+    [
+      ...SEED_WORKS.map((seed) => seed.id),
+      "sample-moonlit-contract",
+      "sample-bluemoon-bar",
+    ].filter((id) => !OFFICIAL_IDS.has(id) && !PUBLIC_IDS.has(id)),
+  );
   for (const [id, work] of worksById.entries()) {
-    if (!work.createdByMe && !PUBLIC_IDS.has(id)) {
+    if (OFFICIAL_IDS.has(id)) continue;
+    if (SEED_IDS.has(id) || (!work.createdByMe && !PUBLIC_IDS.has(id))) {
       worksById.delete(id);
     }
   }
@@ -529,9 +547,6 @@ export function loadState(): AppState {
   const isAdminNow = localStorage.getItem("miorenne.admin.v1") === "1";
   if (isAdminNow) {
     fetchDraftWorksFromSupabase();
-  }
-  for (const seed of SEED_WORKS) {
-    if (!worksById.has(seed.id)) worksById.set(seed.id, seed);
   }
 
   const savedOrder = readJson<string[] | null>(STORAGE_KEYS.worksOrder, null);
@@ -603,8 +618,13 @@ function getState(): AppState {
 
 function persist(next: AppState, prev: AppState) {
   try {
-    if (next.works !== prev.works)
-      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(next.works));
+    if (next.works !== prev.works) {
+      // official 작품의 Base64 avatar는 용량이 커서 저장 제외 (로드 시 official.ts에서 복구)
+      const worksToSave = next.works.map(w =>
+        w.isOfficial ? { ...w, avatar: w.avatar?.startsWith("data:") ? "" : w.avatar } : w
+      );
+      localStorage.setItem(STORAGE_KEYS.works, JSON.stringify(worksToSave));
+    }
     if (next.deletedIds !== prev.deletedIds)
       localStorage.setItem(STORAGE_KEYS.deletedIds, JSON.stringify(next.deletedIds));
     if (next.chats !== prev.chats)

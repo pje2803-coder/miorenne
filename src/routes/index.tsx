@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  DoorOpen,
   Eye,
   EyeOff,
   Flag,
@@ -63,7 +64,7 @@ export const Route = createFileRoute("/")({
 
 function ExplorePage() {
   const { works, chats, hydrated } = useAppState();
-  const { isAdmin: _isAdmin, user, isCreator, hearts, isAdultVerified } = useAuth();
+  const { isAdmin: _isAdmin, user, isCreator, hearts } = useAuth();
   const [isAdmin, setIsAdmin] = useState(() =>
     typeof window !== "undefined" ? isAdminModeEnabled() && (getCurrentUser()?.role === "creator") : false
   );
@@ -83,10 +84,9 @@ function ExplorePage() {
   const [authOpen, setAuthOpen] = useState(false);
   const [selected, setSelected] = useState<Work | null>(null);
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [selectedRating, setSelectedRating] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<"all" | "new" | "recommended" | "popular">("all");
-  const [showAgeFilters, setShowAgeFilters] = useState(false);
-  const [showCategoryFilters, setShowCategoryFilters] = useState(false);
   const [attendanceOpen, setAttendanceOpen] = useState(false);
   const attendanceState = useAttendanceState();
   const [termsOpen, setTermsOpen] = useState(false);
@@ -153,7 +153,6 @@ function ExplorePage() {
     if (!hydrated) return [];
     const list = [...official, ...others];
     return list.filter((w) => {
-      if (!isAdmin && !isAdultVerified && (w.ageRating ?? "15") === "19") return false;
       if (w.isPrivate && !isAdmin) return false;
       // Reported works are temporarily blinded for everyone (until the report is withdrawn).
       if (w.isReported && !isAdmin) return false;
@@ -161,7 +160,7 @@ function ExplorePage() {
     });
   }, [official, others, isAdmin, hydrated]);
 
-  const effectiveSelectedRating = !isAdmin && selectedRating === "19" ? null : selectedRating;
+  const effectiveSelectedRating = selectedRating;
 
   const filteredWorks = useMemo(() => {
     let list = visibleWorks;
@@ -267,12 +266,12 @@ function ExplorePage() {
 
   const displayList = isReorderMode && reorderedList.length > 0 ? reorderedList : filteredWorks;
 
-  // 블루로즈(오리지널) 작품 / 작가 작품 분리
+  // 디어나인(오리지널) 작품 / 작가 작품 분리
   const officialList = displayList.filter((w) => w.isOfficial);
   const authorList = displayList.filter((w) => !w.isOfficial);
 
   function renderWorkGrid(list: Work[]) {
-    const AD_EVERY = 6; // 카드 6개마다 광고 1개
+    const AD_AFTER = 6; // 카드 6개 후 광고 1개
     const items: React.ReactNode[] = [];
     list.forEach((w, i) => {
       items.push(
@@ -317,14 +316,25 @@ function ExplorePage() {
           } : undefined}
         />
       );
-      // 카드 AD_EVERY개마다 광고 삽입
-      if (!isReorderMode && (i + 1) % AD_EVERY === 0 && i < list.length - 1) {
-        items.push(
-          <AdSlotContainer key={`ad-${w.id}-${i}`} slotType="infeed" />
+    });
+
+    // 광고를 그리드 밖 전체 너비 블록으로 삽입 (AD_AFTER개마다)
+    const result: React.ReactNode[] = [];
+    for (let i = 0; i < items.length; i += AD_AFTER) {
+      result.push(
+        <div key={`grid-${i}`} className="grid grid-cols-3 gap-3">
+          {items.slice(i, i + AD_AFTER)}
+        </div>
+      );
+      if (i + AD_AFTER < items.length) {
+        result.push(
+          <div key={`ad-${i}`} className="col-span-3 w-full">
+            <AdSlotContainer slotType="infeed" />
+          </div>
         );
       }
-    });
-    return items;
+    }
+    return result;
   }
 
   // 취향 추천 작품: 온보딩 장르/성격 키워드와 태그가 겹치는 작품 우선 노출
@@ -347,16 +357,16 @@ function ExplorePage() {
 
   return (
     <main className="pb-28">
-      <header className="px-5 pb-3 pt-10 bg-gradient-to-b from-black/60 to-transparent">
+      <header className="px-5 pb-3 pt-10 ">
         <div className="flex items-center justify-between gap-3">
           {/* 로고 */}
-          <img src="/logo.png" alt="Dear Nine" className="h-20 w-auto drop-shadow-md" style={{mixBlendMode: "screen"}} />
+          <img src="/logo.png" alt="Dear Nine" className="h-40 w-auto drop-shadow-md" />
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href="/guide"
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground shadow-sm transition-colors hover:border-rose-glow/60 hover:bg-card"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-3 py-1.5 text-xs text-[#FFF8F3]/70 shadow-sm transition-colors hover:bg-[#8F5E68]/30"
             >
-              <HelpCircle className="size-3 text-rose-glow" />
+              <HelpCircle className="size-3 text-[#FFF8F3]/70" />
               작품가이드
             </a>
 
@@ -364,12 +374,12 @@ function ExplorePage() {
               <>
               <Link
                 to="/my"
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-rose-glow/60 transition-colors"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-2.5 py-1.5 text-xs text-foreground shadow-sm hover:border-[#FFF8F3]/30 transition-colors"
               >
                 {user.role === "creator" ? (
                   <>
-                    <PencilLine className="size-3 text-rose-glow" />
-                    <span className="font-semibold text-rose-glow">렌느 작가</span>
+                    <PencilLine className="size-3 text-[#FFF8F3]/70" />
+                    <span className="font-semibold text-[#FFF8F3]/70">디어 작가</span>
                     </>
                 ) : (
                   <>
@@ -382,7 +392,7 @@ function ExplorePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setAttendanceOpen(true)}
-                className="h-8 rounded-full border-rose-glow/40 bg-rose-glow/10 px-3 text-xs text-rose-glow hover:bg-rose-glow/20"
+                className="h-8 rounded-lg border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-3 text-xs text-[#FFF8F3]/70 hover:bg-[#8F5E68]/30"
               >
                 ⚡ 재화
               </Button>
@@ -393,19 +403,19 @@ function ExplorePage() {
                   type="button"
                   title={`보유 재화: ${hearts}개 (대화 전송당 1개 소진)`}
                   onClick={() => setAttendanceOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-rose-glow/40 bg-rose-glow/10 px-2.5 py-1.5 text-xs font-semibold text-rose-glow shadow-xs hover:bg-rose-glow/20 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#FFF8F3]/30 bg-[#8F5E68]/30 px-2.5 py-1.5 text-xs font-semibold text-[#FFF8F3]/70 shadow-xs hover:bg-[#8F5E68]/30 transition-colors"
                 >
-                  <Zap className="size-3 fill-rose-glow text-rose-glow" />
+                  <Zap className="size-3 fill-lavender text-[#FFF8F3]/70" />
                   <span>{hearts}개</span>
-                  <span className="text-rose-glow font-bold">+</span>
+                  <span className="text-[#FFF8F3]/70 font-bold">+</span>
                 </button>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setAuthOpen(true)}
-                  className="h-8 rounded-full border-rose-glow/40 bg-card/70 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/10 hover:border-rose-glow/70"
+                  className="h-8 rounded-lg border-[#FFF8F3]/30 bg-card/70 px-2.5 text-xs text-[#FFF8F3]/70 hover:bg-[#8F5E68]/30 hover:border-[#FFF8F3]/30"
                 >
-                  <LogIn className="size-3 mr-0.5 text-rose-glow" />
+                  <DoorOpen className="size-3 mr-0.5 text-[#FFF8F3]/70" />
                   로그인
                 </Button>
               </div>
@@ -415,276 +425,80 @@ function ExplorePage() {
 
       </header>
 
-      <div className="px-4 pb-3 space-y-2.5">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="작품, 캐릭터, 태그, 한 줄 소개로 검색"
-            className="h-11 rounded-2xl border-border bg-card pl-9 pr-10 text-sm"
-          />
-          {query && (
+      <div className="px-4 pb-3">
+        {/* 필터 한 줄 — 연령 · 분류 · 검색 항상 표시 */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
+          {/* 연령 */}
+          {(["all", "15", "19"] as const).map((r) => (
             <button
+              key={r}
               type="button"
-              aria-label="검색어 지우기"
-              onClick={() => setQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-accent"
-            >
-              <X className="size-4" />
-            </button>
-          )}
-        </div>
-
-        {/* 연령 / 분류 필터: ▼ 키로 숨김 */}
-        <div className="flex items-center gap-2 pt-1 overflow-x-auto">
-          <button
-            type="button"
-            onClick={() => setShowAgeFilters((v) => !v)}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
-              showAgeFilters
-                ? "border-rose-glow/60 bg-rose-glow/10 text-pink-100"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
-            }`}
-          >
-            연령 ·{" "}
-            <span className="font-semibold text-rose-glow">
-              {effectiveSelectedRating === null
-                ? "전체"
-                : effectiveSelectedRating === "all"
-                  ? "전체이용가"
-                  : effectiveSelectedRating === "15"
-                    ? "15세"
-                    : "19세"}
-            </span>
-            <ChevronDown className={`size-3.5 transition-transform ${showAgeFilters ? "rotate-180" : ""}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowCategoryFilters((v) => !v)}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
-              showCategoryFilters
-                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
-            }`}
-          >
-            신작 ·{" "}
-            <span className="font-semibold text-rose-glow">
-              {selectedCategory === "all"
-                ? "전체"
-                : selectedCategory === "new"
-                  ? "신작"
-                  : selectedCategory === "recommended"
-                    ? "추천작"
-                    : "인기작"}
-            </span>
-            <ChevronDown className={`size-3.5 transition-transform ${showCategoryFilters ? "rotate-180" : ""}`} />
-          </button>
-
-          {/* 키워드 버튼 (같은 줄) */}
-          <button
-            type="button"
-            onClick={() => setShowKeywordFilters((v) => !v)}
-            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${
-              showKeywordFilters || selectedKeywords.length > 0
-                ? "border-rose-glow/60 bg-rose-glow/10 text-rose-glow"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
-            }`}
-          >
-            🏷️ 키워드{selectedKeywords.length > 0 ? ` · ${selectedKeywords.length}개 선택` : ""}
-            <ChevronDown className={`size-3.5 transition-transform ${showKeywordFilters ? "rotate-180" : ""}`} />
-          </button>
-          {selectedKeywords.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedKeywords([])}
-              className="text-[11px] text-muted-foreground hover:text-foreground transition-colors"
-            >
-              초기화
-            </button>
-          )}
-        </div>
-
-        {showAgeFilters && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <button
-            type="button"
-            onClick={() => setSelectedRating(null)}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              effectiveSelectedRating === null
-                ? "border-rose-glow/60 bg-rose-glow/20 text-pink-100 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
-            }`}
-          >
-            전체
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedRating("all")}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              effectiveSelectedRating === "all"
-                ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-200 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-emerald-400/40 hover:text-emerald-200"
-            }`}
-          >
-            전체이용가
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedRating("15")}
-            className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-              effectiveSelectedRating === "15"
-                ? "border-amber-400/60 bg-amber-500/20 text-amber-200 font-semibold shadow-sm"
-                : "border-border bg-card text-muted-foreground hover:border-amber-400/40 hover:text-amber-200"
-            }`}
-          >
-            15세
-          </button>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => setSelectedRating("19")}
-              className={`h-8 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors ${
-                effectiveSelectedRating === "19"
-                  ? "border-purple-400/60 bg-purple-500/20 text-purple-200 font-semibold shadow-sm"
-                  : "border-border bg-card text-muted-foreground hover:border-purple-400/40 hover:text-purple-200"
+              onClick={() => setSelectedRating(r === "all" ? null : r)}
+              className={`h-8 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                (r === "all" ? effectiveSelectedRating === null : effectiveSelectedRating === r)
+                  ? "border-primary/70 bg-primary/20 text-primary font-semibold shadow-sm"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
               }`}
             >
-              19세
+              {r === "all" ? "전체" : r === "15" ? "15세" : "19세"}
             </button>
+          ))}
+          <span className="text-border/60 shrink-0 text-xs">|</span>
+          {/* 분류 */}
+          {(["new", "recommended", "popular"] as const).map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(selectedCategory === cat ? "all" : cat)}
+              className={`h-8 shrink-0 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                selectedCategory === cat
+                  ? cat === "new"
+                    ? "border-rose-glow bg-rose-glow/20 text-rose-glow font-semibold"
+                    : cat === "recommended"
+                    ? "border-lavender bg-[#8F5E68]/30 text-[#FFF8F3]/70 font-semibold"
+                    : "border-amber-400 bg-amber-400/20 text-amber-300 font-semibold"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
+              }`}
+            >
+              {cat === "new" ? "🌙 신작" : cat === "recommended" ? "✦ 추천작" : "👑 인기작"}
+            </button>
+          ))}
+          <span className="text-border/60 shrink-0 text-xs">|</span>
+          {/* 검색 */}
+          {!searchOpen ? (
+            <button
+              type="button"
+              aria-label="검색 열기"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary transition-colors"
+            >
+              <Search className="size-3.5" />
+            </button>
+          ) : (
+            <div className="relative flex-1 min-w-[120px] animate-in fade-in duration-150">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                autoFocus
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onBlur={() => { if (!query) setSearchOpen(false); }}
+                placeholder="검색"
+                className="h-8 rounded-lg border-border bg-card pl-7 pr-6 text-xs w-full"
+              />
+              <button
+                type="button"
+                aria-label="검색 닫기"
+                onClick={() => { setQuery(""); setSearchOpen(false); }}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-accent"
+              >
+                <X className="size-3" />
+              </button>
+            </div>
           )}
         </div>
-        )}
-
-        {(
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 border-t border-border/50">          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
-              selectedCategory === "all"
-                ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
-            }`}
-          >
-            전체 작품
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("new")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
-              selectedCategory === "new"
-                ? "border-rose-glow/60 bg-rose-glow/20 text-foreground font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-foreground"
-            }`}
-          >
-            ✨ 신작
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("recommended")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
-              selectedCategory === "recommended"
-                ? "border-amber-400/60 bg-amber-500/20 text-amber-200 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-amber-300/40 hover:text-amber-100"
-            }`}
-          >
-            ⭐ 추천작
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("popular")}
-            className={`h-7 shrink-0 rounded-full border px-3 text-[11px] font-medium transition-colors ${
-              selectedCategory === "popular"
-                ? "border-purple-400/60 bg-purple-500/20 text-purple-200 font-semibold shadow-xs"
-                : "border-border bg-card text-muted-foreground hover:border-purple-300/40 hover:text-purple-100"
-            }`}
-          >
-            🔥 인기작
-          </button>
-        </div>
-        )}
-
-        {showKeywordFilters && (
-          <div className="space-y-2.5 pt-1 pb-1 border-t border-border/40">
-            {KEYWORD_GROUPS.map((group) => (
-              <div key={group.label}>
-                <p className="text-[10px] font-semibold text-muted-foreground mb-1.5 px-0.5">{group.label}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[...group.keywords].sort((a, b) => a.localeCompare(b, "ko")).map((kw) => {
-                    const active = selectedKeywords.includes(kw);
-                    return (
-                      <button
-                        key={kw}
-                        type="button"
-                        onClick={() => {
-                          setSelectedKeywords((prev) =>
-                            active ? prev.filter((k) => k !== kw) : [...prev, kw]
-                          );
-                        }}
-                        className={`h-7 rounded-full border px-2.5 text-[11px] font-medium transition-colors ${
-                          active
-                            ? "border-rose-glow/60 bg-rose-glow/20 text-rose-glow font-semibold"
-                            : "border-border bg-card text-muted-foreground hover:border-rose-glow/40 hover:text-rose-glow"
-                        }`}
-                      >
-                        {kw}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* 취향 저격 추천 섹션 */}
-      {onboardingData && tasteWorks.length > 0 && (
-        <section className="px-5 mb-6">
-          <div className="mb-3 flex items-center justify-between">
-            <div>
-              <p className="text-xs font-semibold text-primary/80 mb-0.5">취향 저격 추천 ✨</p>
-              <div className="flex flex-wrap gap-1">
-                {[...onboardingData.genres, ...onboardingData.personalities].filter((k) => k !== "#기타").slice(0, 5).map((k) => (
-                  <span key={k} className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-medium text-primary/90">{k}</span>
-                ))}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => resetOnboarding()}
-              className="text-[10px] text-muted-foreground hover:text-foreground transition-colors shrink-0 ml-2"
-            >
-              취향 재설정
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {tasteWorks.map((work) => {
-              const avatar = resolveAvatar(work.avatar);
-              return (
-                <button
-                  key={work.id}
-                  type="button"
-                  onClick={() => setSelected(work)}
-                  className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card text-left transition-all hover:border-primary/40 hover:shadow-md"
-                  style={{ aspectRatio: "3/4" }}
-                >
-                  {avatar ? (
-                    <img src={avatar} alt={work.characterName} className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                  ) : (
-                    <div className="size-full bg-gradient-to-br from-slate-800 to-slate-900" />
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2.5">
-                    <p className="truncate text-xs font-semibold text-white">{work.characterName}</p>
-                    <p className="truncate text-[10px] text-white/70">{work.title}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       {isReorderMode ? (
         <>
           <SectionTitle
@@ -696,10 +510,10 @@ function ExplorePage() {
               </span>
             }
           />
-          <section className="grid grid-cols-2 gap-3 px-4">
+          <section className="px-4 space-y-3">
             {!hydrated &&
-              Array.from({ length: 4 }).map((_, i) => (
-                <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
+              Array.from({ length: 3 }).map((_, i) => (
+                <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
               ))}
             {hydrated && renderWorkGrid(displayList)}
           </section>
@@ -708,9 +522,9 @@ function ExplorePage() {
         <>
           {/* 추천작 슬라이더 */}
           {filteredWorks.filter(w => w.isRecommended).length > 0 && !isReorderMode && (
-            <div className="px-4 mb-2">
-              <p className="text-xs font-semibold text-primary/80 mb-2 tracking-widest uppercase">✦ 추천작</p>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory">
+            <div className="mb-2">
+              <p className="text-sm font-bold mb-1" style="color:#F7E8E5 tracking-widest uppercase px-4">✦ 추천작</p>
+              <div className="flex gap-4 overflow-x-auto px-4 pb-3 scrollbar-hide snap-x snap-mandatory">
                 {filteredWorks.filter(w => w.isRecommended).map((w) => {
                   const src = resolveAvatar(w.avatar);
                   return (
@@ -718,7 +532,8 @@ function ExplorePage() {
                       key={w.id}
                       type="button"
                       onClick={() => navigate({ to: "/work/$workId", params: { workId: w.id } })}
-                      className="relative shrink-0 w-[72vw] max-w-xs aspect-[3/4] rounded-3xl overflow-hidden snap-center ring-1 ring-primary/50 shadow-2xl"
+                      style={{ width: "220px", flexShrink: 0 }}
+                      className="relative aspect-[3/4] rounded-2xl overflow-hidden snap-center border-[3px] border-primary shadow-2xl ring-1 ring-primary/40"
                     >
                       {src ? (
                         <img src={src} alt={w.characterName} className="absolute inset-0 size-full object-cover" />
@@ -726,9 +541,9 @@ function ExplorePage() {
                         <div className="absolute inset-0 bg-gradient-rose" />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[11px] font-bold tracking-widest uppercase text-primary mb-1">{w.characterName}</p>
-                        <p className="text-[18px] font-bold text-white line-clamp-2 leading-snug">{w.title}</p>
+                      <div className="absolute inset-x-0 bottom-0 p-3">
+                        <p className="text-[10px] font-bold tracking-widest uppercase text-[#F5EFE6] mb-0.5">{w.characterName}</p>
+                        <p className="text-[14px] font-bold text-white line-clamp-2 leading-snug drop-shadow-lg">{w.title}</p>
                       </div>
                     </button>
                   );
@@ -736,11 +551,11 @@ function ExplorePage() {
               </div>
             </div>
           )}
-          {officialList.length > 0 && (
+          {(officialList.length > 0 || (user && authorList.length > 0)) && (
             <>
               <SectionTitle
-                title="MIORENNE 작품"
-                caption={`${officialList.length}개`}
+                title="DEAR NINE 작품"
+                caption={`${officialList.length + authorList.length}개`}
                 action={
                   isAdmin ? (
                     <Button
@@ -749,7 +564,6 @@ function ExplorePage() {
                       size="sm"
                       onClick={startReorder}
                       className="h-7 rounded-full border-rose-glow/40 bg-rose-glow/10 px-2.5 text-xs text-rose-glow hover:bg-rose-glow/20 hover:border-rose-glow/70"
-                      title="작품 카드를 꾹 누르거나 이 버튼을 클릭하여 순서를 편집할 수 있어요"
                     >
                       <ArrowUpDown className="size-3 mr-1 text-rose-glow" />
                       순서 편집
@@ -757,21 +571,15 @@ function ExplorePage() {
                   ) : undefined
                 }
               />
-              <section className="grid grid-cols-2 gap-3 px-4">
-                {!hydrated &&
-                  Array.from({ length: 2 }).map((_, i) => (
-                    <Skeleton key={i} className="aspect-[3/4] rounded-2xl" />
-                  ))}
-                {hydrated && renderWorkGrid(officialList)}
-              </section>
-            </>
-          )}
-
-          {authorList.length > 0 && (
-            <>
-              <SectionTitle title="작가 작품" caption={`${authorList.length}개`} />
-              <section className="grid grid-cols-2 gap-3 px-4">
-                {hydrated && renderWorkGrid(authorList)}
+              <section className="px-4 space-y-3">
+                {!hydrated && (
+                  <div className="grid grid-cols-3 gap-3">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <Skeleton key={i} className="aspect-[2/3] rounded-2xl" />
+                    ))}
+                  </div>
+                )}
+                {hydrated && renderWorkGrid([...officialList, ...authorList])}
               </section>
             </>
           )}
@@ -787,7 +595,7 @@ function ExplorePage() {
       {isReorderMode && (
         <div className="fixed bottom-20 inset-x-4 z-50 flex items-center justify-between gap-3 rounded-2xl border border-rose-glow/50 bg-zinc-950/95 p-3.5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-rose-glow/20 text-rose-glow border border-rose-glow/30">
+            <div className="flex size-9 items-center justify-center rounded-lg bg-rose-glow/20 text-rose-glow border border-rose-glow/30">
               <Move className="size-4" />
             </div>
             <div>
@@ -804,7 +612,7 @@ function ExplorePage() {
               size="sm"
               variant="outline"
               onClick={handleCancelReorder}
-              className="h-8 rounded-xl border-border text-xs text-muted-foreground hover:text-foreground"
+              className="h-8 rounded-lg border-border text-xs text-muted-foreground hover:text-foreground"
             >
               취소
             </Button>
@@ -813,7 +621,7 @@ function ExplorePage() {
               size="sm"
               variant="rose"
               onClick={handleSaveReorder}
-              className="h-8 rounded-xl text-xs font-bold shadow-md"
+              className="h-8 rounded-lg text-xs font-bold shadow-md"
             >
               <Check className="size-3.5 mr-1" /> 순서 저장
             </Button>
@@ -924,7 +732,7 @@ function WorkCard({
   likeCount?: number;
   isLiked?: boolean;
   onLike?: (e: React.MouseEvent) => void;
-  onToggle?: (id: string, field: "isNew" | "isRecommended" | "isPopular" | "isPrivate") => void;
+  onToggle?: (id: string, field: "isNew" | "isRecommended" | "isPopular" | "isPrivate" | "isPinned") => void;
 }) {
   const src = resolveAvatar(work.avatar);
   const { reports } = useReportsState();
@@ -976,17 +784,25 @@ function WorkCard({
       onMouseUp={cancelLongPress}
       onMouseLeave={cancelLongPress}
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
+<<<<<<< HEAD
       className={`group relative aspect-[3/4] overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
+=======
+      className={`group relative flex flex-col overflow-hidden rounded-3xl text-left shadow-card transition-all select-none ${
+>>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
         isReorderMode
           ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
-          : "animate-rise hover:ring-primary/40 hover:shadow-lg"
+          : "animate-rise hover:ring-1 hover:ring-primary/40 hover:shadow-lg"
       }`}
     >
       <button
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
+<<<<<<< HEAD
         className="absolute inset-0 size-full text-left transition-transform active:scale-[0.98]"
+=======
+        className="relative aspect-[3/4] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-2xl"
+>>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
       >
         {src ? (
           <img
@@ -1044,31 +860,8 @@ function WorkCard({
           {work.isPopular && (
             <span className="text-[13px] drop-shadow backdrop-blur">🔥</span>
           )}
-          {canManage && !isReorderMode && (
-            <div className="absolute right-1.5 top-1.5 flex flex-col gap-0.5 z-10">
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-rose-glow/60"}`}
-              >✨신작</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isRecommended ? "bg-amber-500/80 text-white border-amber-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-amber-400/60"}`}
-              >⭐추천</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPopular ? "bg-purple-500/80 text-white border-purple-400" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-purple-400/60"}`}
-              >🔥인기</button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
-                className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold border backdrop-blur shadow-xs ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-black/40 text-zinc-300 border-zinc-600/60 hover:border-zinc-400/60"}`}
-              >{work.isPrivate ? "🔒비공개" : "👁공개"}</button>
-            </div>
-          )}
         </span>
+<<<<<<< HEAD
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
           <p className="truncate text-[11px] font-bold tracking-widest uppercase text-primary/90">{work.characterName}</p>
           <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-white line-clamp-2">
@@ -1076,6 +869,42 @@ function WorkCard({
           </h2>
         </div>
       </button>
+=======
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
+      </button>
+
+      {/* 이미지 밖 텍스트 */}
+      <div className="px-2 pt-2 pb-1 select-none pointer-events-none">
+        <div className="rounded-xl border-2 p-2" style={{ borderColor: "#C98D96", background: "#8F5E68" }}>
+          <p className="truncate text-[10px] font-bold tracking-widest uppercase" style={{ color: "#F7E8E5" }}>{work.characterName}</p>
+          <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug line-clamp-2" style={{ color: "#FFF8F3" }}>
+            {work.title}
+          </h2>
+          {work.tagline && <p className="mt-0.5 text-[10px] leading-snug line-clamp-1" style={{ color: "#F0D5CF" }}>{work.tagline}</p>}
+        </div>
+      </div>
+
+      {/* 관리자 토글 버튼 — 텍스트 아래 가로 한 줄 */}
+      {canManage && !isReorderMode && (
+        <div className="flex items-center justify-center gap-0.5 px-1 pb-1 flex-wrap">
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isNew"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isNew ? "bg-rose-glow/80 text-white border-rose-glow" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >신작</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isRecommended"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isRecommended ? "bg-[#8F5E68]/30 text-white border-lavender" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >추천</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPopular"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPopular ? "bg-amber-500/80 text-white border-amber-400" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >인기</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPrivate"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPrivate ? "bg-zinc-700/80 text-zinc-200 border-zinc-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >{work.isPrivate ? "비공개" : "공개"}</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); onToggle?.(work.id, "isPinned"); }}
+            className={`rounded-full px-1.5 py-0.5 text-[8px] font-semibold border ${work.isPinned ? "bg-amber-600/80 text-white border-amber-500" : "bg-card text-zinc-400 border-zinc-600/60"}`}
+          >{work.isPinned ? "고정" : "핀"}</button>
+        </div>
+      )}
+>>>>>>> ea5780ae71b87c166d36f7535842aebb5138bd53
 
       {/* Reorder Directional Keypad Overlay */}
       {isReorderMode && (
@@ -1086,7 +915,7 @@ function WorkCard({
           }}
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
-          className="absolute inset-x-2 bottom-2 z-30 rounded-xl bg-zinc-950/92 p-2 border border-rose-glow/40 flex flex-col items-center gap-1 shadow-2xl backdrop-blur-md"
+          className="absolute inset-x-2 bottom-2 z-30 rounded-lg bg-zinc-950/92 p-2 border border-rose-glow/40 flex flex-col items-center gap-1 shadow-2xl backdrop-blur-md"
         >
           <span className="text-[10px] font-bold text-rose-glow">위치 이동</span>
           <div className="grid grid-cols-3 gap-1">

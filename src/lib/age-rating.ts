@@ -3,7 +3,7 @@ import type { AgeRating } from "@/lib/store";
 export const AGE_RATINGS: { value: AgeRating; label: string; shortLabel: string }[] = [
   { value: "all", label: "전체 이용가", shortLabel: "전체" },
   { value: "15", label: "15세 이용가", shortLabel: "15세" },
-  // 19세 이용가는 서비스에서 제공하지 않으므로 목록에서 제외
+  { value: "19", label: "19세 이용가", shortLabel: "19세" },
 ];
 
 export function normalizeAgeRating(value: unknown): AgeRating {
@@ -25,7 +25,7 @@ export function ageRatingBadgeClass(value: unknown): string {
     case "19":
       return "border-purple-400/50 bg-purple-500/20 text-purple-300";
     default:
-      return "border-amber-400/40 bg-amber-500/15 text-amber-300";
+      return "border-lavender/40 bg-lavender/15 text-lavender";
   }
 }
 

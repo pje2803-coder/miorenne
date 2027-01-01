@@ -2,6 +2,7 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { setAdultVerified } from "@/lib/auth";
 import {
   onboardingStore,
   GENRE_CHIPS,
@@ -75,17 +76,17 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
               <div className="space-y-1.5">
                 <p className="text-[11px] font-semibold tracking-widest text-primary uppercase">연령 확인</p>
                 <h2 className="font-display text-xl font-bold leading-tight">
-                  BLUE ROSE에<br />오신 걸 환영해요 ✨
+                  오늘 밤도,<br />디어나인과 함께 ✦
                 </h2>
               </div>
-              <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 px-4 py-3 text-sm leading-relaxed text-amber-200">
-                본 서비스는 <strong>만 15세 이상 이용가</strong>입니다.<br />
+              <div className="rounded-lg bg-lavender/10 border border-lavender/40 px-4 py-3 text-sm leading-relaxed text-lavender">
+                본 서비스는 <strong>만 19세 이상 이용가</strong>입니다.<br />
                 이용 전 연령을 확인해 주세요.
               </div>
               {ageBlocked ? (
                 <div className="space-y-3">
                   <div className="rounded-2xl bg-destructive/10 border border-destructive/20 px-4 py-3 text-sm text-center leading-relaxed text-destructive">
-                    만 15세 미만은 이용하실 수 없습니다.<br />
+                    만 19세 미만은 이용하실 수 없습니다.<br />
                     보호자와 함께 이용해 주세요.
                   </div>
                   <Button
@@ -103,9 +104,9 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                     type="button"
                     variant="rose"
                     className="w-full"
-                    onClick={() => setStep(2)}
+                    onClick={() => { try { localStorage.setItem("miorenne.adult-confirmed.v1", "1"); } catch {} setAdultVerified(true); setStep(2); }}
                   >
-                    만 15세 이상입니다 →
+                    만 19세 이상입니다 →
                   </Button>
                   <Button
                     type="button"
@@ -113,7 +114,7 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                     className="w-full text-muted-foreground text-sm"
                     onClick={() => setAgeBlocked(true)}
                   >
-                    만 15세 미만입니다
+                    만 19세 미만입니다
                   </Button>
                 </div>
               )}
@@ -137,7 +138,7 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                     type="button"
                     onClick={() => toggleChip(genres, chip, setGenres)}
                     className={cn(
-                      "rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
+                      "rounded-lg border px-3 py-1.5 text-xs font-medium transition-all",
                       genres.includes(chip)
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-muted/50 text-muted-foreground hover:border-primary/50 hover:text-foreground"
@@ -154,7 +155,7 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setGenreOther(e.target.value)}
                   placeholder="직접 입력 (예: 무협, 사극)"
                   maxLength={30}
-                  className="w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs outline-none focus:border-primary"
                 />
               )}
               <Button
@@ -185,7 +186,7 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                     type="button"
                     onClick={() => toggleChip(personalities, chip, setPersonalities)}
                     className={cn(
-                      "rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
+                      "rounded-lg border px-3 py-1.5 text-xs font-medium transition-all",
                       personalities.includes(chip)
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-muted/50 text-muted-foreground hover:border-primary/50 hover:text-foreground"
@@ -202,7 +203,7 @@ export function OnboardingModal({ onClose }: { onClose: () => void }) {
                   onChange={(e) => setPersonalityOther(e.target.value)}
                   placeholder="직접 입력"
                   maxLength={30}
-                  className="w-full rounded-xl border border-border bg-muted/30 px-3 py-2 text-xs outline-none focus:border-primary"
+                  className="w-full rounded-lg border border-border bg-muted/30 px-3 py-2 text-xs outline-none focus:border-primary"
                 />
               )}
               <Button

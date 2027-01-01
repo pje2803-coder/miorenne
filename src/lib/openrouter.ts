@@ -366,7 +366,7 @@ export async function streamReply(opts: {
         Authorization: `Bearer ${opts.apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": window.location.origin,
-        "X-Title": "MIORENNE",
+        "X-Title": "Dear Nine",
       },
       body: JSON.stringify({
         model: opts.model,

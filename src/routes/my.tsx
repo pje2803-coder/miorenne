@@ -70,7 +70,7 @@ export const Route = createFileRoute("/my")({
         name: "description",
         content: "OpenRouter API 키와 AI 모델을 설정하고, 내가 만든 작품을 관리하세요.",
       },
-      { property: "og:title", content: "마이페이지 · Blue Rose" },
+      { property: "og:title", content: "마이페이지 · Dear Nine" },
       { property: "og:description", content: "API 키, 모델 설정과 내 작품 관리." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -352,14 +352,14 @@ function MyPage() {
                   ) : (
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-foreground text-base truncate">{user.nickname}</span>
-                      {user.role !== "creator" && (
+                      
                         <button type="button" onClick={() => { setNicknameDraft(user.nickname); setEditingNickname(true); }} className="shrink-0 text-muted-foreground/70 hover:text-foreground transition-colors" aria-label="닉네임 수정">
                           <Pencil className="size-3" />
                         </button>
-                      )}
+
                       {user.role === "creator" ? (
-                        <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-amber-500 text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
-                          <Sparkles className="size-3 mr-1 inline" /> 렌느 작가
+                        <Badge className="shrink-0 bg-gradient-to-r from-rose-glow to-lavender text-white font-semibold text-[10px] px-2 py-0.5 border-0 shadow-sm">
+                          <Sparkles className="size-3 mr-1 inline" /> 디어 작가
                         </Badge>
                       ) : (
                         <Badge variant="outline" className="shrink-0 text-muted-foreground text-[10px] px-2 py-0.5">독자 회원</Badge>
@@ -383,7 +383,7 @@ function MyPage() {
               </div>
 
               {/* 행 2: 보유 하트 + 충전하기 */}
-              {user.role !== "creator" && (
+              
                 <div className="flex items-center gap-2">
                   <Heart className="size-3.5 shrink-0 fill-rose-glow text-rose-glow" />
                   <span className="text-xs font-semibold text-rose-glow">보유 하트 {hearts}개</span>
@@ -397,7 +397,7 @@ function MyPage() {
                     🎁 충전하기
                   </Button>
                 </div>
-              )}
+
               {user.role === "creator" && (
                 <div className="flex items-center gap-1.5">
                   <Heart className="size-3.5 fill-rose-glow text-rose-glow" />
@@ -505,7 +505,8 @@ function MyPage() {
           )}
         </div>
 
-        {/* 설정 카드 (채팅창 모드 + 관리자 전용 API 키/모델) */}
+        {/* 설정 카드 — 로그인 사용자에게만 표시 */}
+        {user && (
         <div className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-border/70 pb-3">
             <div className="flex items-center gap-2">
@@ -514,71 +515,10 @@ function MyPage() {
               </div>
               <div>
                 <h2 className="font-bold text-foreground text-sm">설정</h2>
-                <p className="text-[11px] text-muted-foreground">채팅창 테마 및 AI 연결 설정</p>
+                <p className="text-[11px] text-muted-foreground">AI 연결 설정</p>
               </div>
             </div>
             <span className="text-[11px] font-mono text-muted-foreground/70">Preferences</span>
-          </div>
-
-          {/* 채팅창 모드 (다크 / 화이트) - 모든 사용자에게 표시 */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label className="flex items-center gap-2 text-sm font-semibold">
-                <Palette className="size-4 text-rose-glow" /> 채팅창 모드
-              </Label>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-glow">
-                {theme === "light" ? (
-                  <>
-                    <Sun className="size-3 text-amber-400" /> 화이트 모드
-                  </>
-                ) : (
-                  <>
-                    <Moon className="size-3 text-rose-glow" /> 다크 모드
-                  </>
-                )}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              캐릭터 대화방의 배경과 말풍선 화면 모드를 선택하세요.
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => handleThemeChange("dark")}
-                className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
-                  theme === "dark"
-                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
-                    : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
-                }`}
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-zinc-900 border border-zinc-700 text-rose-glow shadow-sm">
-                  <Moon className="size-4" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-foreground">다크 모드</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">딥 퍼플 · 벨벳 나이트 감성</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleThemeChange("light")}
-                className={`flex flex-col items-center gap-2.5 rounded-xl border p-3.5 text-center transition-all cursor-pointer ${
-                  theme === "light"
-                    ? "border-rose-glow bg-rose-glow/15 ring-2 ring-rose-glow/30 text-foreground font-semibold shadow-xs"
-                    : "border-border bg-card/60 text-muted-foreground hover:border-border/80 hover:bg-muted/40"
-                }`}
-              >
-                <div className="flex size-10 items-center justify-center rounded-full bg-amber-50 border border-amber-200 text-amber-500 shadow-sm">
-                  <Sun className="size-4" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-foreground">화이트 모드</p>
-                  <p className="text-[10px] text-muted-foreground mt-0.5">소프트 화이트 · 눈이 편안한 밝은 테마</p>
-                </div>
-              </button>
-            </div>
           </div>
 
           {/* API 키 · 모델 설정 — 관리자만 표시 */}
@@ -699,6 +639,7 @@ function MyPage() {
             </div>
           )}
         </div>
+        )}
       </section>
 
       {/* 내가 등록한 작품 — 현재 비활성화 */}
@@ -712,7 +653,7 @@ function MyPage() {
                 st === "PENDING" ? "승인 대기" : st === "REJECTED" ? "반려됨" : "게시 중";
               const statusColor =
                 st === "PENDING"
-                  ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                  ? "bg-lavender/15 text-lavender border-lavender/30"
                   : st === "REJECTED"
                   ? "bg-destructive/15 text-destructive border-destructive/30"
                   : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
@@ -839,9 +780,9 @@ function MyPage() {
             <button
               type="button"
               onClick={() => setCurrencyManagerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-lavender/40 bg-lavender/10 px-3 py-1 text-xs font-semibold text-lavender hover:bg-lavender/20 transition-colors"
             >
-              <Heart className="size-3.5 fill-amber-400 text-amber-400" /> 재화관리
+              <Heart className="size-3.5 fill-lavender text-lavender" /> 재화관리
             </button>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-glow/10 border border-rose-glow/30 px-3 py-1 text-xs font-semibold text-rose-glow">
               <Sparkles className="size-3.5" /> 작가(관리자) 권한 상시 활성화됨
@@ -912,7 +853,7 @@ function MyPage() {
                           </span>
                         )}
                         {w.status === "PENDING" && (
-                          <span className="rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 px-1.5 py-0 text-[9px] font-semibold">
+                          <span className="rounded-full bg-lavender/15 text-lavender border border-lavender/30 px-1.5 py-0 text-[9px] font-semibold">
                             승인 대기
                           </span>
                         )}
@@ -988,7 +929,7 @@ function MyPage() {
                         actions.toggleWorkVisibility(w.id);
                         toast.success(w.isPrivate ? "작품을 공개로 전환했어요." : "작품을 비공개로 전환했어요.");
                       }}
-                      className={w.isPrivate ? "text-amber-400 hover:text-amber-300" : "text-muted-foreground hover:text-foreground"}
+                      className={w.isPrivate ? "text-lavender hover:text-lavender" : "text-muted-foreground hover:text-foreground"}
                     >
                       {w.isPrivate ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </Button>
@@ -1016,13 +957,13 @@ function MyPage() {
             <div className="mt-6">
               <div className="flex items-center gap-2 mb-3">
                 <h3 className="font-display text-base font-bold">작품 승인 관리</h3>
-                <span className="rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 text-xs font-semibold">
+                <span className="rounded-full bg-lavender/20 text-lavender border border-lavender/30 px-2 py-0.5 text-xs font-semibold">
                   대기 {pendingWorks.length}건
                 </span>
               </div>
               <div className="space-y-3">
                 {pendingWorks.map((w) => (
-                  <div key={w.id} className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-3 space-y-2">
+                  <div key={w.id} className="rounded-2xl border border-lavender/20 bg-lavender/5 p-3 space-y-2">
                     <div className="flex items-center gap-2.5">
                       <CharacterAvatar avatar={w.avatar} name={w.characterName} className="size-10 shrink-0" />
                       <div className="min-w-0 flex-1">
@@ -1227,7 +1168,7 @@ function MyPage() {
           <span className="opacity-30">|</span>
           <button type="button" onClick={() => openTerms("policy")} className="hover:text-foreground transition-colors hover:underline underline-offset-2">운영정책</button>
         </div>
-        <p>© {new Date().getFullYear()} BLUE ROSE. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} DEAR NINE. All rights reserved.</p>
         {/* 숨겨진 관리자 진입 */}
         <div
           className="mt-1 h-4 w-full cursor-default select-none"

@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/edit/$workId")({
   head: () => ({
     meta: [
-      { title: "작품 수정 · Blue Rose" },
+      { title: "작품 수정 · Dear Nine" },
       { name: "description", content: "내가 만든 로맨스 작품을 다듬어 보세요." },
-      { property: "og:title", content: "작품 수정 · Blue Rose" },
+      { property: "og:title", content: "작품 수정 · Dear Nine" },
       { property: "og:description", content: "내가 만든 로맨스 작품을 다듬어 보세요." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "BLUE ROSE는 사용자 정보를 외부 서버에 저장하지 않습니다. 저장 위치, 광고 쿠키, 삭제 방법을 안내합니다.",
+          "DEAR NINE는 사용자 정보를 외부 서버에 저장하지 않습니다. 저장 위치, 광고 쿠키, 삭제 방법을 안내합니다.",
       },
       { name: "robots", content: "index, follow" },
     ],
