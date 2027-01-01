@@ -976,7 +976,7 @@ function WorkCard({
       onMouseUp={cancelLongPress}
       onMouseLeave={cancelLongPress}
       style={{ animationDelay: isReorderMode ? undefined : `${index * 60}ms` }}
-      className={`group relative flex flex-col overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
+      className={`group relative aspect-[3/4] overflow-hidden rounded-3xl text-left shadow-card ring-1 ring-border/60 transition-all select-none ${
         isReorderMode
           ? "animate-wiggle ring-2 ring-rose-glow/80 shadow-rose cursor-grab active:cursor-grabbing scale-[0.98]"
           : "animate-rise hover:ring-primary/40 hover:shadow-lg"
@@ -986,7 +986,7 @@ function WorkCard({
         type="button"
         onClick={handleClick}
         aria-label={`${work.title} 상세 보기`}
-        className="relative aspect-[3/4] w-full text-left transition-transform active:scale-[0.98] overflow-hidden rounded-3xl"
+        className="absolute inset-0 size-full text-left transition-transform active:scale-[0.98]"
       >
         {src ? (
           <img
@@ -1069,15 +1069,12 @@ function WorkCard({
             </div>
           )}
         </span>
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-2 pt-6" />
-      </button>
-
-      {/* 이미지 밖 텍스트 */}
-      <button type="button" onClick={handleClick} className="px-2 pt-2 pb-1 text-left">
-        <p className="truncate text-[10px] font-bold tracking-widest uppercase text-primary/80">{work.characterName}</p>
-        <h2 className="mt-0.5 font-display text-[14px] font-bold leading-snug text-foreground line-clamp-2">
-          {work.title}
-        </h2>
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-8">
+          <p className="truncate text-[11px] font-bold tracking-widest uppercase text-primary/90">{work.characterName}</p>
+          <h2 className="mt-0.5 font-display text-[16px] font-bold leading-snug text-white line-clamp-2">
+            {work.title}
+          </h2>
+        </div>
       </button>
 
       {/* Reorder Directional Keypad Overlay */}
