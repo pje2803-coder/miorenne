@@ -312,7 +312,10 @@ function ExplorePage() {
           onLike={undefined}
           onToggle={isAdmin ? (id, field) => {
             const work = works.find(wk => wk.id === id);
-            if (work) actions.saveWork({ ...work, [field]: !work[field as keyof typeof work] });
+            if (work) {
+              const current = work[field as keyof typeof work];
+              actions.saveWork({ ...work, [field]: !current });
+            }
           } : undefined}
         />
       );
